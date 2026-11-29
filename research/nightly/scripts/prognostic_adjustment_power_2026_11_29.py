@@ -74,8 +74,10 @@ def main() -> None:
     print("needed by a quarter; at 0.7, by half. The estimate stays unbiased, and a score that is")
     print("offset or on the wrong scale costs nothing because the analysis re-fits it - only")
     print("its correlation with the outcome matters. The gain depends entirely on how well")
-    print("individual decline can be predicted, which for clinical scales over 18 months is")
-    print("modest. Assumed correlations; synthetic data.")
+    print("individual decline can be predicted. Published Alzheimer's prognostic scores")
+    print("correlate 0.30-0.46 with change (doi 10.1002/trc2.70181), which by Part 1 saves")
+    print("roughly 9-20% of participants - useful, not transformative; online experiments,")
+    print("where the pre-period correlates about 0.7, save half. Synthetic data.")
 
 
 if __name__ == "__main__":

@@ -111,6 +111,8 @@ lenses:
   - id: trial-design
     name: Why trials fail and how to make them informative
     questions:
+      - What does a field outside medicine do when outcomes are slow and noisy (engineering stress tests, web experiments' pre-period adjustment, ecology's before-after-control-impact), and how much would it actually save given Alzheimer's real correlations?
+      - Could the effect be reported as extra pathology tolerated before impairment (a shift of the fragility curve), separating protection from removal?
       - Which trial failures were failures of the endpoint, the population, the timing or the dose rather than the idea?
       - How could N-of-1, adaptive, platform or biomarker-enriched designs test reversal claims faster and more honestly?
       - What outcome measure would detect real improvement (not slower decline) in 6 to 12 months?

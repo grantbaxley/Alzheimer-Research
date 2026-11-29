@@ -569,7 +569,7 @@ ideas:
     created: 2026-10-22
     lens: inversion
     goal: detect
-    status: investigating
+    status: parked
     mechanism: >-
       Cognitive reserve is invoked as redundancy - spare circuits that keep function as nodes fail
       - but it is usually measured by proxies (education) rather than a redundancy quantity, and no
@@ -617,6 +617,8 @@ ideas:
           to fix. Independent human support that redundancy is amyloid-sensitive (cross-sectional):
           Blujus 2025, posterior-hippocampal redundancy reduced by amyloid (doi:10.1016/j.ynirp.2025.100255).
           The matched-pathology predictive test still needs a real cohort (the `next`)."
+      - date: 2026-11-29
+        note: "Revisited on the trial-design night: PARKED. Network measures repeatedly soften the link between tau and cognition (several studies, as reported), but no study shows a redundancy measure predicting outcome at fixed amyloid or tau after adjusting for brain volume, education and age together. The closest test of this exact idea - resilience of resting-state networks to simulated targeted removal of hubs, in 100 healthy adults over five years - found that baseline resilience did not moderate the effect of cortical thickness on cognition; only its change did, in one of four domains (10.1162/imag.a.1065, abstract checked, details as reported). In prodromal disease, adding a grey-matter network measure to tau and hippocampal volume did not significantly improve prediction of rapid decline with an independent cut-off (AUC 0.64 to 0.67, p = 0.082, 10.1093/braincomms/fcac026, as reported). Re-open if a study shows added value beyond volume and education together, with replication."
 
   - id: restore-before-the-floor
     title: "Gate reversal trials on preserved neuronal substrate and read out a plastic compartment"
@@ -4328,3 +4330,110 @@ ideas:
     history:
       - date: 2026-11-26
         note: "Created on the repurposing night under the 'amyloid is wrong' constraint: the approved drug with the strongest non-amyloid rationale in Down syndrome, as judged by a research assistant. Sources as reported from abstracts; the arthritis comparison is cited by PMID as given by a second assistant and not re-checked."
+
+  - id: fragility-curve-endpoint
+    title: "Borrow earthquake engineering's fragility curve: measure a treatment as extra tau tolerated before impairment"
+    created: 2026-11-29
+    lens: trial-design
+    goal: slow
+    status: new
+    mechanism: >-
+      Engineers describe a structure by its fragility curve - the probability of damage at each
+      level of load - and judge a retrofit by how far it shifts the curve. The same curve exists in
+      Alzheimer's: the probability of impairment at each level of amyloid or tau. It flattens with
+      age (plaques predicted dementia with an odds ratio of 8.6 at 75 and 2.5 at 95,
+      10.1056/NEJMoa0806142) and its steepness differs between people. A treatment that protects
+      without clearing pathology would shift the curve to the right; reporting "tau tolerated
+      before impairment" separates protection from removal.
+    novelty: >-
+      A search found no Alzheimer's paper using fragility curves (as reported). Resilience studies
+      estimate related quantities, but none has proposed the curve's shift as a trial endpoint for
+      treatments that act downstream of pathology.
+    against: >-
+      Engineers test many identical specimens under measured load; people have one noisy scan each,
+      mixed pathologies, and selected autopsy cohorts, so individual curves are poorly identified.
+      A trial would need tau imaging in everyone and enough impairment events to fit two curves.
+    falsify: >-
+      Fit the curve to a published cohort's tau and impairment data. If the interval on its median
+      is wider than any plausible treatment shift (for example, more than half the tau range in
+      symptomatic people), the endpoint cannot be estimated at trial size and is dropped.
+    evidence: observational
+    safety: "A trial-endpoint proposal; no intervention. Not medical advice."
+    next: "Find a published table of impairment by tau-scan level, fit a lognormal curve, and report the interval on its median."
+    sources:
+      - "10.1056/NEJMoa0806142"
+      - "10.1001/jamaneurol.2019.5154"
+      - "10.1193/1.2720892"
+    history:
+      - date: 2026-11-29
+        note: "Created on the trial-design night under the 'field outside medicine' constraint. The autopsy and resilience figures are as reported by a research assistant from abstracts."
+
+  - id: home-run-in-slope-covariate
+    title: "Measure each person's slope at home before randomisation and adjust for it, as ecologists and web experiments do"
+    created: 2026-11-29
+    lens: trial-design
+    goal: detect
+    status: new
+    mechanism: >-
+      Ecology's before-after-control-impact designs estimate direction and size 1.3 to 1.8 times
+      better than after-only randomised designs (as reported), and web experiments halve the users
+      needed by adjusting for each user's pre-experiment behaviour. Alzheimer's trials have one
+      baseline score, not a baseline slope. A few months of frequent at-home testing before
+      randomisation would give each person a pre-period slope; if it correlates about 0.5 with
+      on-trial change, our model says a quarter fewer participants are needed.
+    novelty: >-
+      Digital-twin scores built from other cohorts correlate 0.30-0.46 with change
+      (10.1002/trc2.70181, checked). We found no trial that uses the participant's own
+      pre-randomisation slope from high-frequency testing as the adjustment.
+    against: >-
+      Slopes over a few months are dominated by noise and practice effects, which is exactly why
+      clinical scales are not used that way. A run-in adds time, cost and drop-out before anyone is
+      treated. Home tests may not track the clinical endpoint.
+    falsify: >-
+      In any cohort with high-frequency home testing before and repeated clinical scores after: if
+      the pre-period slope correlates below 0.3 with later change once the baseline level is in the
+      model, it adds nothing beyond existing adjustment and the idea is dead.
+    evidence: in-silico
+    safety: "A trial-design proposal; no intervention. Not medical advice."
+    next: "Look for any study reporting the correlation between a few months of home-test slope and later clinical change."
+    sources:
+      - "10.1002/trc2.70181"
+      - "10.1111/1365-2664.13499"
+      - "10.1145/2433396.2433413"
+    history:
+      - date: 2026-11-29
+        note: "Created and modelled on the trial-design night (scripts/prognostic_adjustment_power_2026_11_29.py): correlation 0.3, 0.5 and 0.7 cut participants by 9%, 25% and 49%; the estimate stays unbiased even with a miscalibrated score. Links to practice-curve-deviation-endpoint, which addresses the practice-effect objection."
+
+  - id: challenge-test-reserve-replication
+    title: "Replicate the brief cholinergic 'stress test' as a reserve measure before anyone builds on it"
+    created: 2026-11-29
+    lens: trial-design
+    goal: detect
+    status: new
+    mechanism: >-
+      Reliability engineers find weak units by stressing them to failure. The clinical analogue is
+      a single microdose of an anticholinergic drug: people who briefly fail a memory test under it
+      had more amyloid and gained amyloid faster over 27 months (58 completers, AUC 0.87,
+      10.1186/s13195-020-00599-1, as reported). If it replicates, it is a cheap probe of how close
+      someone is to failing - the reserve that tolerance-based ideas in this catalogue need.
+    novelty: >-
+      The test exists and has been used as a drug-development model; what is missing is
+      replication in a large amyloid-positive sample against the current best predictor (blood
+      p-tau217). The published classification rests on about 15 amyloid-positive people.
+    against: >-
+      Engineering stress tests work because a physical law links test stress to normal wear; a
+      cholinergic challenge probes one transmitter system and may be a new failure mode, not the
+      disease. Anticholinergic drugs carry real risks in older adults, which limits how hard
+      anyone can be stressed.
+    falsify: >-
+      In 100 or more amyloid-positive people without symptoms: if failing the challenge does not
+      predict decline beyond blood p-tau217 and age, the test adds nothing and is dropped.
+    evidence: observational
+    safety: "The challenge is a drug given under supervision in research only; anticholinergic drugs can cause confusion in older adults. Not medical advice."
+    next: "Search for any replication of the challenge in a larger amyloid-positive sample, or a registered one."
+    sources:
+      - "10.1186/s13195-020-00599-1"
+      - "10.1214/088342306000000321"
+    history:
+      - date: 2026-11-29
+        note: "Created on the trial-design night under the 'field outside medicine' constraint. Figures are as reported by a research assistant; the 2015 classification figures came only from a search summary."
