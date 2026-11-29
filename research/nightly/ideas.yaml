@@ -1559,7 +1559,7 @@ ideas:
     created: 2026-10-30
     lens: frontier-scan
     goal: slow
-    status: new
+    status: investigating
     mechanism: >-
       APP triplication makes amyloid near-universal in Down syndrome, and new data show the tau
       cascade is "condensed" - p-tau217 and tau-PET turn positive almost simultaneously ~4-6 years
@@ -1594,6 +1594,8 @@ ideas:
     history:
       - date: 2026-10-30
         note: "Created on frontier-scan night (Down syndrome / autosomal-dominant constraint), from the condensed-tau-cascade finding (Brain 2026, PMID 41240365) and the first DS anti-amyloid trials now registering."
+      - date: 2026-11-26
+        note: "Revisited on the repurposing night (constraint: assume the amyloid hypothesis is wrong); advanced to investigating. (1) The trials named here will not answer the question as framed: the donanemab trial (NCT06911944, about 60 people, not yet recruiting) has amyloid change at 12 months as its primary endpoint, an APP-lowering antisense trial was terminated after one participant, and a new APP-lowering RNA trial (NCT07636811, 58 people, recruiting) also measures amyloid (registry records, as reported). (2) Progression is common enough for a clinical endpoint: five-year progression to symptomatic disease is 21%, 41% and 58% from ages 40-44, 45-49 and 50+ (10.1001/jamanetworkopen.2022.25573, as reported); our model (scripts/ds_prevention_power_2026_11_26.py) gives about 104 people per arm to see a halving of progression in three years at ages 45-55. (3) Under the night's constraint the population is still the right one: an extra APP copy looks necessary (two people with partial trisomy without it had no Alzheimer's), but whether the toxic product is amyloid-beta or the APP fragment that enlarges endosomes is unresolved, and APP-lowering drugs would test the gene regardless. Safety remains the barrier: vessel amyloid is far commoner than in sporadic disease."
 
   - id: beta-synuclein-ultra-early-signal
     title: "Serum beta-synuclein as a presynaptic signal that may precede p-tau217 by ~two decades"
@@ -3504,6 +3506,8 @@ ideas:
     history:
       - date: 2026-11-19
         note: "Created on the causal-chain night. The two subgroup figures were re-checked against published summaries of the paper; the comparison between subgroups is ours and was not a planned trial analysis."
+      - date: 2026-11-26
+        note: "2026-11-26: a caution from the unblinding check. In the donanemab trial, dropping all assessments after brain swelling or an infusion reaction shrank the main benefit from 2.9 to 2.1 points (FDA briefing document, as reported), about 28% smaller; our model puts the share explainable by measured observer bias at roughly a quarter. Any absolute-slice comparison across tau stages should use the censored estimate where available."
 
   - id: benefit-timing-shape-test
     title: "Read the shape of benefit over time to tell plaque mass from a fast switch"
@@ -4210,3 +4214,117 @@ ideas:
     history:
       - date: 2026-11-25
         note: "Created and modelled on the inversion night (scripts/marker_order_artifact_2026_11_25.py). With two markers rising at the same age in 88 patients and 43 controls, curve separation reported a lead of ten years or more in 4% of studies for identical markers, 11% when one marker was less noisy, and 43% when one carried a constant offset; matched cut-offs showed the same bias; fitted turning points showed none."
+
+  - id: unblinding-share-of-benefit
+    title: "About a quarter of the antibody benefit may be unblinding - read the censored estimate, not the headline"
+    created: 2026-11-26
+    lens: repurposing
+    goal: understand
+    status: investigating
+    mechanism: >-
+      Plaque-removing antibodies cause visible events (brain swelling on scans, infusion
+      reactions) in a quarter or more of treated people, and the main outcome is partly an
+      interview rating. Where trials had both blinded and unblinded assessors, unblinded ones made
+      treatments look better by 0.23 standard deviations on average (10.1503/cmaj.120744). Applied
+      to the share of people with a visible event, that predicts roughly a quarter to a third of
+      the reported benefit is bias - and the one published analysis that dropped assessments after
+      such events shrank the donanemab benefit by about 28%.
+    novelty: >-
+      Critics argue unblinding could explain all of the benefit; defenders cite censored analyses
+      as "consistent". Putting the measured size of observer bias against the share of people who
+      could guess, and showing it predicts the size of the shrinkage actually seen, is our
+      synthesis.
+    against: >-
+      Raters were kept separate from safety information, so the bias may be smaller than in the
+      trials behind the 0.23 figure, which were mostly not drug trials. Dropping people after an
+      event breaks randomisation and may itself bias the estimate either way. The lecanemab
+      censored number has not been published.
+    falsify: >-
+      A principal-stratum analysis of trial data restricted to people without visible events: if
+      the benefit there is as large as the headline, unblinding explains little and the idea is
+      wrong.
+    evidence: RCT
+    safety: "A reading rule for published trial results; no intervention. Not medical advice."
+    next: "Find the lecanemab analysis censored after swelling and infusion reactions, and any principal-stratum analysis of either trial."
+    sources:
+      - "10.1503/cmaj.120744"
+      - "10.1001/jama.2023.13239"
+      - "10.1056/NEJMoa2212948"
+    history:
+      - date: 2026-11-26
+        note: "Created and modelled on the repurposing night (scripts/unblinding_bias_bound_2026_11_26.py). For the whole benefit to be artefact, each person who could guess would need to be rated 1.7 (lecanemab) or 2.5 (donanemab) points better than truth - about the entire decline on placebo. At the measured size of observer bias, either event explains about 32% (lecanemab) and 24% (donanemab) of the benefit. The 28% shrinkage in the censored donanemab analysis is from an FDA briefing document as reported by a research assistant; the lecanemab placebo event rates in the model are from memory."
+
+  - id: ds-app-lowering-vs-antibody-discriminator
+    title: "In Down syndrome, compare an APP-lowering drug with a plaque antibody to learn which APP product does the harm"
+    created: 2026-11-26
+    lens: repurposing
+    goal: understand
+    status: new
+    mechanism: >-
+      If amyloid-beta is not the main culprit, the leading alternative is a fragment of the APP
+      protein (beta-C-terminal fragment) that enlarges endosomes, the cell's sorting stations
+      (10.1073/pnas.0908953107). Plaque antibodies remove amyloid-beta deposits but not the
+      fragment; APP-lowering drugs reduce both. Two such drugs are now in Down syndrome trials. If
+      endosome-related blood or spinal-fluid markers improve under APP lowering but not under the
+      antibody, the fragment matters; if both improve, amyloid-beta is enough to explain it.
+    novelty: >-
+      Both drug types are being tested in Down syndrome separately, with amyloid as the endpoint.
+      Using the pair as a natural comparison between the two accounts of APP toxicity, with an
+      endosome readout, is what we did not find.
+    against: >-
+      There is no validated human fluid marker of endosome enlargement. Gamma-secretase modulators,
+      which lower amyloid-beta without changing the fragment, also rescued endosome problems in
+      mice, so the two accounts may not separate cleanly. The trials are small, run by different
+      sponsors and will not share data easily.
+    falsify: >-
+      If no candidate endosome marker differs between people with Down syndrome and controls, or
+      if it moves equally under both drug types, the comparison cannot discriminate and the idea is
+      dropped.
+    evidence: preclinical
+    safety: "Concerns drugs given in trials only; nothing here is a treatment suggestion. Not medical advice."
+    next: "Search for any candidate fluid marker of endosome enlargement measured in Down syndrome (for example in neuron-derived vesicles)."
+    sources:
+      - "10.1073/pnas.0908953107"
+      - "10.3233/JAD-160836"
+      - "NCT07636811"
+    history:
+      - date: 2026-11-26
+        note: "Created on the repurposing night. Animal and cell evidence as reported by a research assistant from abstracts; the partial-trisomy case was read in full by the assistant."
+
+  - id: ds-jak-inhibitor-stored-sample-check
+    title: "Add Alzheimer's blood markers to stored samples from the finished JAK-inhibitor trial in Down syndrome"
+    created: 2026-11-26
+    lens: repurposing
+    goal: slow
+    status: new
+    mechanism: >-
+      Four interferon-receptor genes sit on chromosome 21, and Down syndrome carries a chronic
+      interferon overactivity. Correcting that gene dose improved cognition in Down syndrome mice,
+      and an approved JAK inhibitor improved cognition in Down syndrome Alzheimer's mice (as
+      reported). An open-label trial of a JAK inhibitor in 47 people with Down syndrome lowered an
+      interferon score with a large effect (d = -0.84) but measured no Alzheimer's outcome. Its
+      stored blood could be tested for p-tau217, GFAP and neurofilament before and after treatment.
+    novelty: >-
+      The trial ran for skin and immune conditions, and an AI-curated disease report has named the
+      interferon pathway as a candidate for Down syndrome Alzheimer's. We found no analysis of
+      Alzheimer's markers in that trial's samples.
+    against: >-
+      One person with partial trisomy who appears (by an assistant's inference, unchecked) to have
+      carried the interferon-receptor genes in triplicate had no Alzheimer's at 72 without an extra
+      APP copy. In people with arthritis, JAK-inhibitor users had no lower dementia rate than users
+      of another immune drug (hazard ratio 0.90, 0.55-1.51, PMID 35394510, as
+      reported). Participants were 12 to 50, mostly too young for markers to move; there was no
+      placebo arm. JAK inhibitors carry serious infection and blood-clot warnings.
+    falsify: >-
+      If markers do not change in participants over 35 relative to their own baseline trend, the
+      interferon route shows no sign of acting on Alzheimer's biology and the idea is parked.
+    evidence: preclinical
+    safety: "A question about stored samples; JAK inhibitors carry boxed safety warnings and are not a suggestion for anyone. Not medical advice."
+    next: "Check the trial's final report for any stored-sample plan and the number of participants over 35."
+    sources:
+      - "10.1038/s41588-023-01399-7"
+      - "10.7554/eLife.99323"
+      - "10.1016/j.xcrm.2026.103138"
+    history:
+      - date: 2026-11-26
+        note: "Created on the repurposing night under the 'amyloid is wrong' constraint: the approved drug with the strongest non-amyloid rationale in Down syndrome, as judged by a research assistant. Sources as reported from abstracts; the arthritis comparison is cited by PMID as given by a second assistant and not re-checked."

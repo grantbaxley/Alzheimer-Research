@@ -92,6 +92,8 @@ lenses:
       - When a claims-data signal and a Mendelian-randomization or regression-discontinuity estimate disagree, which do you believe and why - and how big is the gap (the likely size of healthy-user bias)?
       - Did a failed repurposing trial test the wrong target, isoform, dose or timing rather than the wrong idea (e.g. MAO-B when the mechanism implicates MAO-A) - and is the corrected version a cheap approved drug?
       - If you anchor the drug at the earliest-vulnerable region, is the targetable lever a DRUGGABLE accelerant on top of an undruggable structural vulnerability - and is the target genetically supported or only mechanistically (timing vs etiology)?
+      - If the trial's main benefit could partly come from people guessing their treatment, what does the analysis restricted to people with no visible side effect show - and how much should the headline shrink?
+      - Which two drugs already in trials make opposite predictions under competing accounts of the disease, so that comparing them answers a question neither trial was designed for?
 
   - id: reversal-biology
     name: Rebuilding - synapses, circuits, cells

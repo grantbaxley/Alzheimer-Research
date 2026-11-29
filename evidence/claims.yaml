@@ -231,3 +231,13 @@ claims:
     sources: [https://doi.org/10.1016/j.ajcnut.2023.12.011, https://pubmed.ncbi.nlm.nih.gov/24490265/]
     checked: 2026-11-25
     verified_by_us: true
+
+  - id: bace-inhibitors
+    claim: Beta-secretase inhibitors slow Alzheimer's by lowering amyloid production
+    grade: A-null
+    effect: Five programmes in about 10,000 people, from preclinical to dementia; spinal-fluid amyloid-beta fell 50-90% with no benefit and early, small, reversible cognitive worsening in several trials
+    implication: Lowering production does not help even before symptoms; the worsening is early and non-progressive, which fits effects on other enzyme targets rather than neurodegeneration.
+    sources: [https://doi.org/10.1056/NEJMoa1706441, https://pubmed.ncbi.nlm.nih.gov/30970186/, https://pubmed.ncbi.nlm.nih.gov/39320017/]
+    checked: 2026-11-26
+    verified_by_us: false
+
