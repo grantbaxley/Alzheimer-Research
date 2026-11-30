@@ -63,13 +63,11 @@ def main() -> None:
             print(f"  {var_z:<18}{label:<10}{cells}")
     print("\n  For comparison, a true protective effect of 0.80 with frailty variance 1, shared:")
     print(f"    observed {observed_ratio(rng, 1.0, 1.0, 2.0, true_hr=0.8):.2f}")
-    print(
-        "\nReading. With age handled properly, early deaths cause no bias unless frailty is shared."
-    )
-    print("If it is shared, the")
-    print("depletion of frail carriers produces an apparent protection whose size depends on how")
-    print("much people vary in frailty and how much CHIP raises death - a few percent at modest")
-    print("values, more at extreme ones. A reported protection much larger than this cannot be")
+    print("\nReading. With age handled properly, early deaths cause no bias unless the same")
+    print("frailty raises both death and dementia. If it does, losing the frailest carriers early")
+    print("produces an apparent protection of about 2-19% here, depending on how much people vary")
+    print("in frailty and how much CHIP raises death; and it adds to any real effect (a true 0.80")
+    print("is observed as 0.70). A reported protection much larger than about 20% cannot be")
     print("explained by survival bias alone. Assumed parameters.")
 
 
