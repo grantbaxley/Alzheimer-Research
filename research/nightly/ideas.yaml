@@ -1642,7 +1642,7 @@ ideas:
     created: 2026-10-30
     lens: frontier-scan
     goal: slow
-    status: new
+    status: investigating
     mechanism: >-
       The 2026 mechanistic burst around the APOE3-Christchurch and RELN-COLBOS resilience variants
       points to protection acting DOWNSTREAM - through microglial, vascular and hepatic/lipid effects
@@ -1673,6 +1673,8 @@ ideas:
     history:
       - date: 2026-10-30
         note: "Created on frontier-scan night from the 2026 APOE3-Christchurch / RELN-COLBOS mechanism burst (resilience looks downstream, glial/vascular, oligogenic, potentially druggable)."
+      - date: 2026-11-30
+        note: "Revisited on the prevention-population night; advanced to investigating. One downstream effector recurs across at least four independent laboratories: the protective APOE3-Christchurch variant dampens the microglial interferon (cGAS-STING) response to tau, and a cGAS inhibitor reproduced the variant's transcriptional and synaptic protection in tauopathy mice (10.1016/j.immuni.2025.05.023, abstract checked). The same microglial node is shared by the protective PLCG2-P522R variant and by TREM2 (as reported). So the idea's premise - a druggable downstream effector - holds for the microglial-immune arm, and cGAS-STING inhibitors already exist at clinical stage for autoimmune disease, though none is tested in Alzheimer's. Caveats stay: protection in the two autopsied carriers re-patterned and slowed tau at full amyloid burden rather than preventing it; the human sample is one homozygote and about 64 heterozygotes with a modest 4-5 year delay (onset 52 vs 47, 10.1056/NEJMoa2308583, abstract checked); and reduced APOE-to-heparan-sulfate binding and ABCA7 lipid efflux are parallel nodes, so it is not a single clean target. Continued as cgas-sting-resilience-mimic."
 
   - id: trained-immunity-net-sign
     title: "Resolve whether peripheral immune training is net-protective or net-harmful for AD pathology"
@@ -4437,3 +4439,112 @@ ideas:
     history:
       - date: 2026-11-29
         note: "Created on the trial-design night under the 'field outside medicine' constraint. Figures are as reported by a research assistant; the 2015 classification figures came only from a search summary."
+
+  - id: cgas-sting-resilience-mimic
+    title: "Test whether a clinical-stage cGAS-STING inhibitor reproduces the protection of the Christchurch variant"
+    created: 2026-11-30
+    lens: prevention-population
+    goal: slow
+    status: new
+    mechanism: >-
+      The strongest human resilience variant, APOE3-Christchurch, dampens the microglial interferon
+      response to tau through the cGAS-STING pathway, and a cGAS inhibitor reproduced its
+      protection in tauopathy mice (10.1016/j.immuni.2025.05.023). Inhibitors of this pathway are
+      already in clinical trials for autoimmune diseases, so the protective cell state the variant
+      produces may be reachable with an existing drug class rather than by gene editing.
+    novelty: >-
+      The variant-mimicking antibody that blocks APOE-to-heparan-sulfate binding is the usual
+      drug angle and is preclinical. Pointing instead at a cGAS-STING inhibitor already in human
+      trials, as the cheapest route to the same microglial state, is the contribution; a research
+      assistant found no such programme in Alzheimer's.
+    against: >-
+      The protection was shown in mice and cells, not in people; the two autopsied carriers still
+      reached full amyloid and tau staging. Blocking an innate-immune sensor long-term risks
+      infection and may remove a useful anti-amyloid microglial response, which the same variant
+      work shows is enhanced, not suppressed. The effector is only one of several parallel nodes.
+    falsify: >-
+      Cross the Christchurch knock-in mouse onto a cGAS-null background: if the variant still
+      protects against tau with the sensor gone, cGAS-STING is not the effector and a drug aimed
+      at it would not mimic the variant.
+    evidence: preclinical
+    safety: "Concerns an experimental pathway; cGAS-STING inhibitors carry infection risk and are not a treatment suggestion. Not medical advice."
+    next: "List cGAS or STING inhibitors in human trials for any disease, and check whether any sponsor has considered a neurodegeneration indication."
+    sources:
+      - "10.1016/j.immuni.2025.05.023"
+      - "10.1056/NEJMoa2308583"
+      - "10.1038/s41591-023-02397-2"
+    history:
+      - date: 2026-11-30
+        note: "Created on the prevention-population night from the resilience-effector revisit. The mechanism and the human onset figures were checked against their abstracts; the shared PLCG2/TREM2 node and the absence of a clinical cGAS programme in Alzheimer's are as reported."
+
+  - id: danflu2-dementia-outcome-ask
+    title: "A 332,000-person randomised vaccine trial already holds a pre-registered dementia outcome - get it reported"
+    created: 2026-11-30
+    lens: prevention-population
+    goal: detect
+    status: new
+    mechanism: >-
+      Observational studies repeatedly link vaccination to less dementia, but they fail their own
+      negative controls (vaccinated people also have less of unrelated diseases), so the signal may
+      be that healthier people get vaccinated. One randomised trial can cut through this: a
+      332,438-person Danish trial of high-dose against standard-dose influenza vaccine lists
+      new-onset dementia as a pre-registered exploratory outcome but has not published it. A claims
+      estimate implies a difference of about half a percentage point, which that trial could detect.
+    novelty: >-
+      The trial and its registration are public; what is missing is simply the analysis of one
+      recorded outcome. Flagging it as the single cheapest randomised test available for the
+      vaccine-dementia question is the contribution.
+    against: >-
+      It compares two doses of the same vaccine, not vaccine against none, so a null would not rule
+      out a vaccine effect, only a dose effect; eight months of follow-up is short for dementia;
+      and the owner cannot compel an analysis, only ask. The claims estimate it rests on could not
+      be fully verified.
+    falsify: >-
+      If the trial reports its dementia outcome and the two arms do not differ, the specific
+      high-dose-vaccine claim is dead; if the investigators decline or the follow-up is too short
+      to matter, the ask yields nothing.
+    evidence: RCT
+    safety: "A request to report an existing trial outcome; no intervention. Not medical advice."
+    next: "Confirm from the registry the exact dementia outcome definition and window, and whether any results have been posted since."
+    sources:
+      - "NCT05517174"
+      - "PMID 40888720"
+    history:
+      - date: 2026-11-30
+        note: "Created on the prevention-population night. The registry record was checked directly: enrolment 332,438, status completed, 'New-onset dementia' listed as an other (exploratory) outcome at 14 days to 8 months, with no dementia result found posted. The trial's main publication is cited by the PMID a research assistant gave (not re-checked); the dementia outcome itself is not in it."
+
+  - id: infection-lag-age-metaregression
+    title: "Settle whether infections cause late-onset dementia with a no-new-data meta-regression by lag and age"
+    created: 2026-11-30
+    lens: prevention-population
+    goal: understand
+    status: new
+    mechanism: >-
+      Hospital-treated infections are the peripheral-immune lead with the most consistent
+      dose-response, and the link survives lags over ten years and adjustment for frailty. But a
+      large case-control study found the whole effect sat in dementia diagnosed before 60 (odds
+      ratio 1.93) and none at 60 or older (1.00), which is the signature of reverse causation. The
+      published hazard ratios, plotted against their lag and their average age at diagnosis, would
+      show whether a real effect on late-onset dementia survives.
+    novelty: >-
+      Reviews pool these studies into a single hazard ratio. Using lag and age at diagnosis as the
+      axes, to separate a causal effect from reverse causation and frailty, is what we did not
+      find, and it needs only already-published numbers.
+    against: >-
+      Studies differ in how they define infection and dementia, so a meta-regression across them
+      mixes designs. Age at diagnosis and lag are correlated. A few studies will not give enough
+      points to fit two axes with any precision.
+    falsify: >-
+      If the fitted hazard ratio for late-onset dementia at lags over ten years is not clearly
+      above 1.0, the population-scale prevention case collapses into reverse causation and the
+      lead is downgraded.
+    evidence: observational
+    safety: "A re-analysis of published summary statistics; no intervention. Not medical advice."
+    next: "Collect the hazard ratios, lag windows and mean age at diagnosis from the five infection-dementia cohorts the assistant named."
+    sources:
+      - "PMID 34166620"
+      - "PMID 36107840"
+      - "PMID 41969011"
+    history:
+      - date: 2026-11-30
+        note: "Created on the prevention-population night. Figures as reported by a research assistant from abstracts: any infection HR about 1.48, falling to about 1.22 at lags over ten years and 1.49 after frailty adjustment; the before-60 versus 60-plus split (1.93 vs 1.00) is the key datum and is from one case-control study."

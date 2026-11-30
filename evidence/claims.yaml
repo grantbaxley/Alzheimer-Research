@@ -241,3 +241,12 @@ claims:
     checked: 2026-11-26
     verified_by_us: false
 
+  - id: gingipain-inhibitor-gain
+    claim: A gingipain inhibitor slows Alzheimer's via the oral-bacterium hypothesis (atuzaginstat, GAIN)
+    grade: A-null
+    effect: 643 people with mild-to-moderate AD; both co-primary endpoints missed; a dose-dependent liver-toxicity signal led the FDA to place the programme on hold; a post hoc saliva-bacterium subgroup claim only
+    implication: The best test of the Porphyromonas gingivalis causal hypothesis was negative; Mendelian randomisation also finds no causal link for periodontal disease.
+    sources: [https://clinicaltrials.gov/study/NCT03823404, https://pubmed.ncbi.nlm.nih.gov/36003033/]
+    checked: 2026-11-30
+    verified_by_us: false
+

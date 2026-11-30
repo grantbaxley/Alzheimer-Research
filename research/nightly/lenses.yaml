@@ -156,6 +156,8 @@ lenses:
   - id: prevention-population
     name: Prevention at population scale
     questions:
+      - When an exposure looks PROTECTIVE in older people (a vaccine, a blood-cell mutation), could the same frailty that kills carriers early also raise dementia, so that the survivors only look resilient - and how large a spurious effect can that produce?
+      - Does a protective-looking association fail its own negative controls (do vaccinated or treated people also have less of unrelated diseases)? If so, suspect healthy-user selection before biology.
       - Which modifiable risk factor has the strongest causal (not just observational) evidence, and what mechanism links it to the disease?
       - What intervention could plausibly delay onset by five years across a population, and what would it cost?
       - Which natural experiments (policy changes, vaccination cutoffs, infrastructure) could be exploited to test causality?
