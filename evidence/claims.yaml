@@ -250,3 +250,12 @@ claims:
     checked: 2026-11-30
     verified_by_us: false
 
+  - id: dian-tu-antibody-prevention
+    claim: Anti-amyloid antibodies slow decline in dominantly inherited Alzheimer's (DIAN-TU gantenerumab/solanezumab)
+    grade: A-null
+    effect: 52/52/40 carriers; neither drug slowed cognition on the primary endpoint; gantenerumab lowered amyloid and tau markers; an uncontrolled open-label extension suggested slower progression against external controls (not significant)
+    implication: Clearing amyloid in genetic AD did not help on the pre-specified cognitive endpoint; a combination/sequence (lecanemab plus anti-tau) and a factorial are now being tested in this population.
+    sources: [https://doi.org/10.1038/s41591-021-01369-8, https://doi.org/10.1016/S1474-4422(25)00024-9]
+    checked: 2026-12-01
+    verified_by_us: false
+

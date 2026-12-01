@@ -75,6 +75,8 @@ lenses:
   - id: combination-timing
     name: Combinations and timing windows
     questions:
+      - Which step is rate-limiting AT THIS STAGE (production, clearance, or the aggregate sink), and does the combination's mechanism match it - or is one drug acting on a pool the other has already emptied?
+      - On the right scale (Bliss independence, not sum-of-reductions), would the combination beat independent action - and does that require the biology to be autocatalytic?
       - Which mechanisms are independent enough that combining them should be more than additive?
       - When in the disease does each intervention stop working, and why?
       - What does models/open-ad-sim say about the window for restoring surviving neurons, and how robust is that to its unidentified parameters?

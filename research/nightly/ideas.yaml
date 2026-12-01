@@ -1760,7 +1760,7 @@ ideas:
     created: 2026-10-31
     lens: modeling
     goal: understand
-    status: new
+    status: investigating
     mechanism: >-
       A whole family of ideas here (clearance-threshold-onset, the predator-prey model, peripheral-
       immune and glymphatic boosting) assumes that raising clearance can control pathology. But
@@ -1791,6 +1791,8 @@ ideas:
     history:
       - date: 2026-10-31
         note: "Created on the modeling night; the peripheral-immune scan's point that microglia may not be rate-limiting for plaque maintenance puts the whole clearance-centric line (including tonight's model) in question."
+      - date: 2026-12-01
+        note: "Revisited on the combination-timing night; advanced to investigating, and the question is largely resolved as stage- and population-dependent rather than a true either/or. In genetic disease the rate-limiting step is PRODUCTION: dominant-mutation carriers make 24% more Abeta42 relative to Abeta40, independent of plaque load (10.1126/scitranslmed.3005615, abstract checked), and Down syndrome has an extra APP copy. In the ageing sporadic brain before plaques, clearance dominates (turnover slows about 2.5-fold across five decades, PMID 26040676, as reported; the slower-clearance finding of PMID 21148344). Once plaques exist, the sink and aggregation dominate: soluble Abeta42 is lost faster onto plaques, while the plaque mass itself barely turns over (human biopsy labelling, as reported). The apparent Grathwohl-versus-kinetics conflict is resolved: microglia are rate-limiting for parenchymal plaque FORMATION, not maintenance - deplete them during seeding and plaques fail to form, redistributing to vessels (10.1038/s41467-019-11674-z, abstract checked). So the bottleneck migrates production -> clearance -> aggregation across the life course, and clearance-boosting can help only in a pre-sink window and not where production is genetically pinned high. Integrity caveat: part of the clearance-deficit literature (LRP1/pericyte efflux) comes from a laboratory now under documented research-integrity scrutiny with retractions, so those mechanistic claims are down-weighted; our watchlist already carries the specific retracted pericyte paper. Carried forward as stage-matched-mechanism-sequencing."
 
   - id: treat-to-target-proximal-biomarker
     title: "Borrow HIV/oncology treat-to-target, but aim at a proximal biomarker (tau/p-tau217), not amyloid"
@@ -2685,6 +2687,8 @@ ideas:
     history:
       - date: 2026-11-09
         note: "Created on the trial-design / oligodendrocyte night; operationalises the oligodendrocyte-amyloid-source-test go/no-go as a factorial with an oligo-Bace1 control arm."
+      - date: 2026-12-01
+        note: "2026-12-01: a real 2x2 factorial trial now exists in a predictable-onset population - donanemab crossed with a production-shifting gamma-secretase modulator (RG6289) in dominant-mutation carriers (NCT06996730, FACTORIAL model, Phase 2/3, 240 people, recruiting; registry checked). It isolates synergy as this idea urged, though between two anti-amyloid mechanisms (clear existing plus suppress new) on an amyloid endpoint, not amyloid-by-tau. Our kinetic model predicts the sign of its result, see factorial-tests-autocatalysis."
   - id: surrogate-gated-myelin-trial
     title: "Use myelin imaging as a go/no-go gate, not an endpoint, to beat the benefit-stops-at-imaging failure"
     created: 2026-11-09
@@ -2944,6 +2948,8 @@ ideas:
     history:
       - date: 2026-11-11
         note: "Created on the combination-timing / engineer night; the lens asked whether any trial was even designed to measure synergy, and the answer (almost none, only add-on) is the idea."
+      - date: 2026-12-01
+        note: "2026-12-01: a real 2x2 factorial trial now exists in a predictable-onset population - donanemab crossed with a production-shifting gamma-secretase modulator (RG6289) in dominant-mutation carriers (NCT06996730, FACTORIAL model, Phase 2/3, 240 people, recruiting; registry checked). It isolates synergy as this idea urged, though between two anti-amyloid mechanisms (clear existing plus suppress new) on an amyloid endpoint, not amyloid-by-tau. Our kinetic model predicts the sign of its result, see factorial-tests-autocatalysis."
   - id: natural-pulse-recovery-rate
     title: "Measure resilience as recovery rate after a person's own bad nights and ill days"
     created: 2026-11-12
@@ -4548,3 +4554,153 @@ ideas:
     history:
       - date: 2026-11-30
         note: "Created on the prevention-population night. Figures as reported by a research assistant from abstracts: any infection HR about 1.48, falling to about 1.22 at lags over ten years and 1.49 after frailty adjustment; the before-60 versus 60-plus split (1.93 vs 1.00) is the key datum and is from one case-control study."
+
+  - id: factorial-tests-autocatalysis
+    title: "A recruiting clear-plus-suppress factorial is a built-in test of whether amyloid dynamics are autocatalytic"
+    created: 2026-12-01
+    lens: combination-timing
+    goal: understand
+    status: investigating
+    mechanism: >-
+      Whether two anti-amyloid levers - removing existing plaque and lowering new production - act
+      as more than the sum of their parts depends on whether aggregation feeds back on itself. In a
+      plain production-and-clearance balance the two are independent; only when aggregate
+      self-amplifies does lowering both tip the system below its self-amplification threshold and
+      produce synergy. A real 2x2 factorial of a plaque antibody and a production-shifting drug in
+      dominant-mutation carriers (NCT06996730), with an amyloid endpoint, therefore doubles as a
+      test of the autocatalytic premise behind anti-seeding therapy.
+    novelty: >-
+      The trial is designed to find a better amyloid-lowering regimen. Reading its interaction term
+      as a test of whether amyloid aggregation is autocatalytic in living people is our framing; the
+      prediction is recorded before the result.
+    against: >-
+      The trial's endpoint is amyloid load, and a Bliss-independence interaction on that scale is
+      small even when the biology is autocatalytic (our model gives a few percent), so it may be
+      underpowered to see it. The two drugs may interact for reasons unrelated to autocatalysis
+      (pharmacokinetics, shared clearance route). The model's rate constants are assumed.
+    falsify: >-
+      When the factorial reports, compute the Bliss interaction on amyloid centiloid. A clearly
+      positive interaction supports autocatalysis; a null or negative one, measured with adequate
+      power, argues the production-clearance balance is effectively linear and weakens the
+      anti-seeding rationale.
+    evidence: RCT
+    safety: "A pre-registered reading of a published trial result; no intervention. Not medical advice."
+    next: "Record the prediction now; when the trial reports, extract the four-arm amyloid means and compute the Bliss interaction with an interval."
+    sources:
+      - "NCT06996730"
+      - "10.1073/pnas.1218402110"
+      - "10.1126/scitranslmed.3005615"
+    history:
+      - date: 2026-12-01
+        note: "Created and modelled on the combination-timing night (scripts/factorial_synergy_kinetics_2026_12_01.py). In a linear production-clearance model the Bliss synergy of the two levers is 0%; with an autocatalytic term it is positive but modest (about 1-8%, largest at moderate drug strength). Prediction recorded before NCT06996730 reports."
+
+  - id: stage-matched-mechanism-sequencing
+    title: "Match the drug mechanism to the stage: production early, clearance in its window, aggregate removal once plaques exist"
+    created: 2026-12-01
+    lens: combination-timing
+    goal: slow
+    status: new
+    mechanism: >-
+      The rate-limiting step in amyloid build-up migrates with stage - production in genetic and
+      pre-deposition disease, clearance in the ageing pre-plaque brain, the plaque sink and
+      aggregation once plaques exist. A sequence should therefore change mechanism with stage:
+      lower production first in dominant-mutation carriers and Down syndrome, where production is
+      genetically pinned high; boost clearance only in the pre-sink window where it is the
+      bottleneck; remove aggregate once a plaque sink is established. The current sequence trials
+      stagger two agents but do not switch the mechanism to the stage's bottleneck.
+    novelty: >-
+      Combination trials add a second agent onto an anti-amyloid backbone or stagger amyloid then
+      tau. Choosing the mechanism from which step is rate-limiting at that stage, with the kinetic
+      evidence for each, is the contribution; we found no trial designed this way.
+    against: >-
+      The stage boundaries are fuzzy and overlap within a person, so a clean switch point may not
+      exist. Production-lowering drugs have failed or harmed in symptomatic disease, and their
+      place is pre-deposition, which is hardest to identify and longest to read out. It is a design
+      principle, not a specific drug, so it cannot be tested directly.
+    falsify: >-
+      If matching mechanism to stage does no better in a model than a fixed anti-amyloid regimen
+      once each is given its best timing, the sequencing principle adds nothing beyond "treat
+      early".
+    evidence: in-silico
+    safety: "A trial-design principle; no intervention. Not medical advice."
+    next: "In the repo kinetic model, compare a stage-matched schedule against a fixed-mechanism one under a migrating bottleneck, and see whether the match earns its complexity."
+    sources:
+      - "10.1126/scitranslmed.3005615"
+      - "10.1002/ana.24454"
+      - "10.1038/s41467-019-11674-z"
+    history:
+      - date: 2026-12-01
+        note: "Created on the combination-timing night from the kinetics revisit. The production-early, clearance-window, aggregate-late picture is drawn from the stage-dependent kinetic literature a research assistant assembled; the human biopsy turnover and clearance-capacity items were read as abstracts, not by us."
+
+  - id: bace2-dose-natural-experiment
+    title: "Down syndrome carries an extra copy of an amyloid-degrading enzyme - does more BACE2 blunt the APP excess?"
+    created: 2026-12-01
+    lens: combination-timing
+    goal: understand
+    status: new
+    mechanism: >-
+      Chromosome 21 carries APP, whose extra copy drives amyloid, but also BACE2, an enzyme that
+      cleaves amyloid-beta and APP in a non-amyloid direction. People with Down syndrome therefore
+      have an extra dose of both. If the extra BACE2 partly offsets the extra APP, then variation in
+      BACE2 activity among people with Down syndrome should track how early and how fast amyloid
+      accumulates - a natural experiment in a fixed-production population, and a hint at whether
+      raising BACE2 activity could protect.
+    novelty: >-
+      BACE2's amyloid-degrading role is shown in Down syndrome cell models and in general-population
+      genetics (as reported). Using BACE2 variation within Down syndrome as a dose natural
+      experiment against amyloid timing, and asking whether it defines a protective lever distinct
+      from the APP excess, is the contribution.
+    against: >-
+      The amyloid-degrading mechanism is shown in organoids and spinal-fluid peptides, not in
+      living human brain (the authors themselves flag this). The extra BACE2 clearly does not
+      prevent near-universal early amyloid in Down syndrome, so any effect is partial. BACE2 and
+      the main amyloid-making enzyme BACE1 are related, so a drug raising one might hit the other.
+    falsify: >-
+      In a Down syndrome cohort with amyloid imaging and BACE2 genotype or expression: if BACE2
+      activity does not relate to age at amyloid onset or accumulation rate, it is not an offsetting
+      lever and the idea is dropped.
+    evidence: preclinical
+    safety: "A genetic natural-experiment question; no intervention. Not medical advice."
+    next: "Check whether any Down syndrome cohort has BACE2 genotype or expression alongside amyloid PET, and whether truncated BACE2-cleaved amyloid peptides track amyloid timing."
+    sources:
+      - "10.1038/s41380-020-0806-5"
+      - "10.1523/jneurosci.0521-22.2022"
+    history:
+      - date: 2026-12-01
+        note: "Created on the combination-timing night under the Down syndrome constraint. BACE2 evidence as reported by a research assistant from abstracts and a secondary source; the chromosome-21 gene-mapping paper (beyond-APP modifiers) was read as an abstract."
+
+  - id: silk-in-down-syndrome
+    title: "Run the missing amyloid-kinetics study in Down syndrome to see which step a therapy should target"
+    created: 2026-12-01
+    lens: combination-timing
+    goal: understand
+    status: new
+    mechanism: >-
+      The isotope-labelling method that measured amyloid production and clearance in sporadic and
+      dominant-mutation disease has never been applied in Down syndrome, so the production-versus-
+      clearance balance there is inferred from the extra APP copy, not measured. Measuring it would
+      show whether the imbalance is pure overproduction (favouring production-lowering drugs, two of
+      which are already in Down syndrome trials) or also carries a clearance deficit from the heavy
+      vessel amyloid of Down syndrome (which production-lowering alone would not fix).
+    novelty: >-
+      A research assistant confirmed no such study exists. Proposing it specifically to choose
+      between the production-lowering and clearance arms already being tested in this population is
+      the contribution.
+    against: >-
+      The method needs an overnight spinal-fluid catheter, which is demanding and raises real
+      consent and ethics questions in people with intellectual disability; it may be hard to
+      justify without a direct benefit. A cheaper mass-spectrometry blood ratio across the lifespan
+      is a partial substitute but measures pools, not fluxes.
+    falsify: >-
+      If a blood amyloid-ratio study across the Down syndrome lifespan already shows the imbalance
+      is wholly explained by production, the costly fluid-kinetics study would add little and is not
+      worth its burden.
+    evidence: observational
+    safety: "A proposal for a research measurement; the method is invasive and would need careful ethics review for this population. Not medical advice."
+    next: "Look for any published plasma amyloid-ratio trajectory across the Down syndrome lifespan as a cheaper first step."
+    sources:
+      - "10.1126/science.1197623"
+      - "10.1126/scitranslmed.3005615"
+    history:
+      - date: 2026-12-01
+        note: "Created on the combination-timing night. The absence of an isotope-kinetic study in Down syndrome is as reported by a research assistant; the method references are the sporadic and dominant-mutation studies."
