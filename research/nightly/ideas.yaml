@@ -225,6 +225,8 @@ ideas:
           LGMN/AEP, DBH, ADRA2A) are mechanistically hot but genetically COLD for AD (no GWAS
           nomination), which argues this idea is about TIMING, not etiology. Modelled the 'why there'
           decomposition in scripts/lc_why_there_2026_11_08.py."
+      - date: 2026-12-02
+        note: "Strengthened 2026-12-02. In cognitively unimpaired people across five cohorts, women had higher plasma p-tau217 and faster tau-PET accumulation at matched amyloid (10.1001/jamaneurol.2025.5670, abstract checked), and at autopsy female sex tracked with more medial-temporal tau even after adjusting for amyloid, implicating an amyloid-independent female mechanism (10.1007/s00401-026-03095-2, abstract checked). So the per-person amyloid-to-tau interval this idea times is genuinely shorter in women - but it is a consequence of amyloid, measurable only once amyloid is present, not an upstream female-specific trigger."
 
   - id: fsh-blockade-women
     title: "Blocking follicle-stimulating hormone to slow post-menopausal Alzheimer's"
@@ -1060,6 +1062,8 @@ ideas:
           (Grathwohl 2009). The model is structurally sound and its threshold behaviour is honest, but
           its optimistic peripheral knob is not supported by the biology - that is the new `next`. The
           night-6 caveat (states are a continuum, not two species) still stands."
+      - date: 2026-12-02
+        note: "Revisited on the earliest-signal/women night: a sex dimension and a concrete human test. Female microglia skew toward reactive, disease-associated and interferon states in mouse and human single-cell data (moderate, mostly preclinical, plus a 2026 preprint, as reported), and the X-escape gene KDM6A is a plausible female driver (shown in multiple sclerosis, 10.1126/scitranslmed.adq3401, not yet in Alzheimer's). The 'predator degrades as it feeds' premise now has a named framework (a microglial compensation-depletion tipping point, as reported) and a spatial signature - microglial activation correlates positively with neuronal health early and flips to negative in the hippocampus with disease (10.1002/alz.71229, as reported) - but a counter-case argues a TREM2-dependent resilient, self-limiting state rather than exhaustion (preprint). No oscillation or bistability of the amyloid-microglia system has been shown, and a replicated human sex difference in microglial-activation imaging could not be found. Stays investigating; the cleanest human test is spun out as microglial-exhaustion-dual-pet-sex."
 
   - id: improvement-endpoint-validation
     title: "Find and validate a readout that can detect within-person cognitive improvement in 6-12 months"
@@ -4704,3 +4708,154 @@ ideas:
     history:
       - date: 2026-12-01
         note: "Created on the combination-timing night. The absence of an isotope-kinetic study in Down syndrome is as reported by a research assistant; the method references are the sporadic and dominant-mutation studies."
+
+  - id: survival-baseline-for-sex-claims
+    title: "Weigh every 'women's Alzheimer's biology is worse' claim against what longer survival alone predicts"
+    created: 2026-12-02
+    lens: earliest-signal
+    goal: understand
+    status: investigating
+    mechanism: >-
+      About two in three Alzheimer's patients are women, and this is routinely cited as evidence of
+      a female biological vulnerability. But prevalence counts are inflated by survival: women live
+      longer, so more reach the ages where dementia is common and survive longer once they have it,
+      while men die earlier of other causes. Age-specific incidence is roughly equal between the
+      sexes until about 80-85 (Framingham, PMID 24418058; Swedish twins, PMID 30010124). A claim of
+      worse female biology should therefore be stated as an age-specific incidence difference or an
+      autopsy finding matched on amyloid, never as a prevalence ratio.
+    novelty: >-
+      The longevity caveat is known, but we found it is usually a sentence, not a quantified
+      baseline against which specific claims are checked. Making the survival baseline an explicit
+      number that a biological claim must clear is the contribution, in the spirit of this
+      project's repurposing base-rate.
+    against: >-
+      Incidence studies also suffer selective survival (the men who reach 80 are a hardier group),
+      so "equal incidence" may itself hide a real female excess. The autopsy evidence for faster
+      female amyloid-to-tau conversion is real (10.1007/s00401-026-03095-2), so the correction must
+      not swing to denying any biological difference. The exact longevity-versus-biology split is
+      not identifiable from current data.
+    falsify: >-
+      Apply the baseline to the project's own women-focused ideas. If none of them is overturned or
+      re-stated by distinguishing prevalence from age-specific incidence, the correction adds
+      nothing beyond what the ideas already say.
+    evidence: observational
+    safety: "A reasoning and reporting standard; no intervention. Not medical advice."
+    next: "State, for each women-focused idea in the catalogue, whether its evidence is prevalence, incidence, or amyloid-matched pathology."
+    sources:
+      - "PMID 24418058"
+      - "PMID 30010124"
+      - "10.1007/s00401-026-03095-2"
+    history:
+      - date: 2026-12-02
+        note: "Created and modelled on the earliest-signal night (scripts/women_prevalence_decomposition_2026_12_02.py). With identical age-specific risk, women's longer survival alone gives a prevalence ratio of about 1.7 to 1 - already a two-thirds female majority; reaching the observed ~2:1 needs only a modest 10-30% true excess in female incidence, and lifetime risk is far less skewed (about 1.5) than prevalence."
+
+  - id: microglial-exhaustion-dual-pet-sex
+    title: "Test 'the predator burns out as it feeds' directly: does microglial-activation imaging rise then fall while amyloid keeps rising, more so in women?"
+    created: 2026-12-02
+    lens: earliest-signal
+    goal: understand
+    status: new
+    mechanism: >-
+      Our predator-prey idea says microglia clearing amyloid exhaust and turn dysfunctional, so
+      their activity should peak and then fall even as amyloid keeps accumulating - a non-monotone
+      trajectory a smooth-accumulation model does not predict. Microglial-activation imaging
+      (TSPO-PET) paired with amyloid imaging in the same people over time would show it, and if
+      female microglia feed harder and burn out faster, the peak-then-fall should come earlier in
+      women. A direct exhaustion read-out (soluble TREM2 dynamics in fluid) would turn the inference
+      into a measurement.
+    novelty: >-
+      TSPO and amyloid imaging exist and sex-stratified cohorts exist, but a research assistant
+      found no study testing a within-person non-monotone activation trajectory by sex, and no
+      replicated human sex difference in the activation signal - a clear gap.
+    against: >-
+      The main activation tracer depends on a common gene variant (rs6971) that must be modelled,
+      and one widely used tracer has disputed quantitation. A recent long-follow-up study found no
+      activation difference between patients and controls and no prediction of decline, so the
+      signal may be too weak. Fluid TREM2 is an indirect exhaustion marker.
+    falsify: >-
+      In a longitudinal cohort with serial activation and amyloid imaging, genotyped for rs6971: if
+      microglial activation rises monotonically with amyloid and shows no within-person peak, the
+      exhaustion premise is wrong; if there is a peak but no sex difference in its timing, the
+      female-specific version is wrong.
+    evidence: observational
+    safety: "An imaging-analysis proposal; no intervention. Not medical advice."
+    next: "Find any cohort with two or more microglial-activation PET scans plus amyloid PET and recorded sex and rs6971 genotype."
+    sources:
+      - "10.1002/alz.71229"
+      - "10.1186/s13195-025-01915-3"
+      - "10.1038/nature21029"
+    history:
+      - date: 2026-12-02
+        note: "Created on the earliest-signal/women night from the predator-prey revisit. The spatial protective-to-harmful switch and the null long-follow-up study are as reported by a research assistant from abstracts; the non-monotone, sex-stratified test is the specific observable the exhaustion model predicts and monotone accumulation does not."
+
+  - id: kdm6a-female-microglial-brake
+    title: "Is the X-escape gene KDM6A a female-specific microglial lever in Alzheimer's, as it is in multiple sclerosis?"
+    created: 2026-12-02
+    lens: earliest-signal
+    goal: slow
+    status: new
+    mechanism: >-
+      KDM6A sits on the X chromosome and escapes X-inactivation, so women make more of it. In a
+      multiple-sclerosis model, deleting it in microglia reduced pathology and reversed
+      disease-associated microglial markers in females but barely in males, and metformin, which
+      blocks its enzyme activity, did the same (10.1126/scitranslmed.adq3401). If the same brake
+      operates in Alzheimer's, KDM6A would be a female-specific contributor to the reactive
+      microglial state, and an approved drug already in dementia trials might act partly through it
+      in women.
+    novelty: >-
+      The KDM6A microglial mechanism is shown in multiple sclerosis, not Alzheimer's; proposing it
+      as a female-specific Alzheimer's lever, and reading any sex-by-metformin interaction in the
+      ongoing metformin dementia trials through it, is the contribution.
+    against: >-
+      The evidence is from a different disease; extending it to Alzheimer's is an assumption.
+      Metformin's dementia trials are not powered for a sex-by-drug interaction and metformin has
+      many targets, so a positive interaction would not pin KDM6A. Broadly lowering an X-escape
+      epigenetic regulator could have wide effects.
+    falsify: >-
+      In Alzheimer's single-cell data, if microglial KDM6A is not higher in women or does not track
+      the reactive-state program, the female-specific premise fails; in the metformin trials, no
+      sex-by-drug interaction on cognition would argue against a female-specific route.
+    evidence: preclinical
+    safety: "Concerns a mechanism and an approved drug studied in trials; nothing here is a treatment suggestion, and metformin's place in dementia is unproven. Not medical advice."
+    next: "Check published Alzheimer's microglial single-cell data for sex-differential KDM6A, and whether any metformin dementia trial will report a sex interaction."
+    sources:
+      - "10.1126/scitranslmed.adq3401"
+      - "10.1007/s12975-024-01321-1"
+    history:
+      - date: 2026-12-02
+        note: "Created on the earliest-signal/women night. KDM6A and metformin evidence as reported by a research assistant from abstracts; the multiple-sclerosis-not-Alzheimer's gap is the main weakness and is stated in the kill clause."
+
+  - id: amyloid-independent-female-tau-mechanism
+    title: "Find the amyloid-independent route by which female sex drives more tau"
+    created: 2026-12-02
+    lens: earliest-signal
+    goal: understand
+    status: new
+    mechanism: >-
+      At autopsy, female sex tracked with more medial-temporal tau even after adjusting for amyloid,
+      which the authors read as an amyloid-independent female vulnerability to tau
+      (10.1007/s00401-026-03095-2). If a specific female-biased pathway - an X-escape gene, an
+      estrogen-withdrawal program, a microglial state - carries that residual, it is a target that
+      acts downstream of amyloid and so could help where amyloid removal does not. The first step is
+      to localise the residual: which cells and genes carry the amyloid-adjusted female-tau signal.
+    novelty: >-
+      The amyloid-adjusted female-tau association is published; naming its mechanism as an explicit
+      target-discovery question, distinct from the amyloid-timing differences, is the contribution.
+    against: >-
+      "Amyloid-independent" in a cross-sectional autopsy model may still reflect unmeasured earlier
+      amyloid or soluble species, not a separate pathway. Residual confounding by survival and by
+      the verbal-memory diagnostic delay is possible. It may turn out to be the same microglial or
+      estrogen mechanisms already in the catalogue rather than a new one.
+    falsify: >-
+      In sex-stratified single-cell or spatial data adjusted for amyloid, if no female-biased gene
+      programme co-locates with tau, the amyloid-independent signal has no distinct mechanism to
+      target and the idea collapses into the amyloid-timing story.
+    evidence: observational
+    safety: "A target-discovery analysis question; no intervention. Not medical advice."
+    next: "Look for a sex-stratified brain atlas that models tau against amyloid and reports which female-biased programmes carry the residual."
+    sources:
+      - "10.1007/s00401-026-03095-2"
+      - "10.1001/jamaneurol.2025.5670"
+    history:
+      - date: 2026-12-02
+        note: "Created on the earliest-signal/women night. Both sources' findings were checked against their abstracts; the mechanism itself is unidentified and is the point of the idea."

@@ -259,3 +259,12 @@ claims:
     checked: 2026-12-01
     verified_by_us: false
 
+  - id: female-faster-amyloid-to-tau
+    claim: Women convert amyloid to tau faster than men at matched amyloid
+    grade: B
+    effect: 5-cohort study of cognitively unimpaired people (n=1,292) - women had higher plasma p-tau217 and faster tau-PET accumulation at higher amyloid; two autopsy cohorts (n=1,587 and 963) - female sex tracked more medial-temporal tau after adjusting for amyloid
+    implication: A real female biological difference that is downstream of amyloid; it is distinct from the prevalence excess, which is largely longevity. Supports timing anti-tau or amyloid-to-tau-interval strategies by sex.
+    sources: [https://doi.org/10.1001/jamaneurol.2025.5670, https://doi.org/10.1007/s00401-026-03095-2]
+    checked: 2026-12-02
+    verified_by_us: true
+
