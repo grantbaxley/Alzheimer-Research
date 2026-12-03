@@ -654,14 +654,20 @@ ideas:
       None for the design itself; any trial would carry its intervention's own risks and must not
       give enrolled people a false expectation of reversal.
     next: >-
-      The reversal endpoint is the bottleneck, not the gate. Before designing the trial, establish a
-      minimal-detectable-change for SV2A-PET (test-retest ~3-9%) and find or run a positive-control
-      setting where a synaptic readout provably rises, since no therapy has yet moved it.
+      The MDC question is now answered (this night's model): an INDIVIDUAL SV2A-PET reversal must
+      clear an ~11-22% test-retest noise floor, so it cannot be the primary individual readout - no
+      person has shown a rise near that and no therapy has moved it. Next: design the trial around a
+      GROUP-mean exploratory SV2A readout (DVR/white-matter metric, ~31/arm for +5%) paired with a
+      fluid TOWARD-NORMAL marker, and settle which fluid marker (CSF neurogranin falls toward normal;
+      NPTX2 would have to rise) is the cleaner reversal signal.
     sources:
       - "10.1523/jneurosci.16-14-04491.1996"
       - "10.1002/alz.12097"
       - "10.1002/ana.410300410"
       - "10.1371/journal.pbio.3002456"
+      - "10.1186/s13195-024-01382-2"
+      - "10.1177/0271678x261441071"
+      - "10.1371/journal.pbio.3003816"
     history:
       - date: 2026-10-22
         note: "Created on inversion night; the reversibility scan's compartment inventory (plastic vs lost-neuron) and tonight's no-hysteresis model both point to a narrow pre-floor window."
@@ -680,6 +686,23 @@ ideas:
           yet usable: SV2A-PET has never been shown to go up with treatment and barely clears its own
           noise floor. Reframed `next` accordingly. Related idea improvement-endpoint-validation
           carries the same bottleneck."
+      - date: 2026-12-03
+        note: >-
+          Frontier-scan/ecosystem night. A dedicated SV2A scan sharpened the bottleneck and the
+          MDC gap was closed with a model (scripts/sv2a_reversal_endpoint_detectability_2026_12_03.py).
+          Still true: the only within-person SV2A-PET RISE ever reported is sleep deprivation (+3-6%,
+          Elmenhorst 2026); a dedicated AD attempt, the CT1812/SPARC pilot ([11C]UCB-J, n~23,
+          NCT03493282, van Dyck 2024, PMID 38273408), showed no treatment-driven rise. The model:
+          an INDIVIDUAL reversal must clear an ~11-22% test-retest noise floor (MDC95 = 1.96*s_d),
+          2-5x larger than anything ever seen, so SV2A-PET-up cannot be the primary individual
+          readout; but a GROUP-mean +5% rise needs only ~31/arm with the DVR/white-matter metric
+          (Khattar 2026, ~6-7% test-retest). Ecosystem framing (restoration ecology): you can nudge
+          a degraded-but-living habitat back toward its reference state, not resurrect an extinct
+          species - so read a plastic compartment moving TOWARD NORMAL. CSF neurogranin fell under
+          gantenerumab in DIAN-TU (the only treatment-responsive synaptic marker shown to move
+          toward normal); NPTX2 is the only synaptic marker whose toward-normal direction is a rise,
+          and nothing has raised it yet. Spun out sv2a-group-mean-reversal-readout and
+          nptx2-toward-normal-rise; stays INVESTIGATING.
 
   - id: vaccine-trained-immunity
     title: "Test whether adult vaccines protect by trained innate immunity (antigen-independent), not anti-herpesvirus action"
@@ -4859,3 +4882,141 @@ ideas:
     history:
       - date: 2026-12-02
         note: "Created on the earliest-signal/women night. Both sources' findings were checked against their abstracts; the mechanism itself is unidentified and is the point of the idea."
+
+  - id: sv2a-group-mean-reversal-readout
+    title: "Read reversal as a group-mean SV2A-PET shift plus a fluid toward-normal marker, not an individual gauge"
+    created: 2026-12-03
+    lens: frontier-scan
+    goal: reverse
+    status: new
+    mechanism: >-
+      This night's detectability model shows SV2A-PET cannot serve as an individual reversal gauge
+      (minimal detectable change ~11-22%, far above any observed rise), but a group-mean rise of
+      ~5% is detectable with ~31 people per arm using the DVR/white-matter-reference metric. So a
+      reversal trial should power on the cohort-mean SV2A change as an exploratory readout and pair
+      it with a fluid synaptic marker that moves toward its normal reference value, rather than
+      promising any one participant a measurable synapse rebound.
+    novelty: >-
+      Reversal proposals assume a within-person synaptic-density increase; reframing the SV2A
+      readout as group-mean-only, with an explicit per-arm sample size and a paired fluid marker, is
+      the contribution. It converts an unusable primary endpoint into a usable secondary one.
+    against: >-
+      A group-mean readout cannot gate or reward an individual, so it does not deliver the
+      personalised "restore before the floor" promise. If the true therapeutic effect on SV2A is
+      the ~0 every trial has shown, no sample size helps. DVR precision figures come from healthy or
+      mixed cohorts and may be worse in enriched AD populations.
+    falsify: >-
+      In any trial that both lowers a toward-normal fluid synaptic marker (e.g. CSF neurogranin) and
+      images SV2A, if the group-mean SV2A does not move despite the fluid marker improving, the two
+      readouts decouple and the SV2A arm adds nothing.
+    evidence: in-silico
+    safety: "A trial-design and measurement question; no intervention. Not medical advice; the model assumes normal independent test-retest noise."
+    next: "Pull DVR/white-matter test-retest numbers for an AD (not healthy) cohort, and check whether any planned reversal trial already images SV2A alongside a fluid synaptic panel."
+    sources:
+      - "10.1177/0271678x261441071"
+      - "10.1186/s13195-024-01382-2"
+      - "10.1371/journal.pbio.3003816"
+    history:
+      - date: 2026-12-03
+        note: "Spun out of restore-before-the-floor on the frontier-scan night, from this night's SV2A detectability model. Sample sizes are from that model; the DVR precision figure is from Khattar 2026."
+
+  - id: nptx2-toward-normal-rise
+    title: "Pick a synaptic marker whose toward-normal direction is a rise - NPTX2 - as the honest reversal readout"
+    created: 2026-12-03
+    lens: frontier-scan
+    goal: reverse
+    status: new
+    mechanism: >-
+      "Reversal" implies a readout moving upward, but most synaptic fluid markers are ELEVATED in AD
+      (neurogranin, SNAP-25), so their toward-normal direction is a fall - which reads as "less
+      damage", not "more synapse". NPTX2 is the exception: it is REDUCED in AD, so a treatment that
+      restored excitatory-synapse function would raise it toward normal. A reversal programme that
+      genuinely wants an upward signal should track NPTX2, whose increase is unambiguously a move
+      toward the healthy reference state.
+    novelty: >-
+      The direction of each synaptic marker relative to its normal value is rarely made explicit in
+      reversal-endpoint discussions; naming NPTX2 as the only synaptic marker whose toward-normal
+      change is a rise, and therefore the honest "reversal" readout, is the contribution.
+    against: >-
+      No intervention has been shown to raise NPTX2 in humans, so like SV2A its upward movement is
+      unproven. NPTX2 tracks excitatory/parvalbumin-circuit function specifically, not all synapses,
+      and a rise could reflect compensation rather than true restoration.
+    falsify: >-
+      In any amyloid-lowering or synaptic trial with banked CSF/plasma, if NPTX2 does not rise toward
+      normal even when cognition or neurogranin improves, it is not a usable reversal readout and the
+      idea reduces to the existing toward-normal (neurogranin-falls) framing.
+    evidence: observational
+    safety: "A biomarker-selection question; no intervention. Not medical advice."
+    next: "Find any completed AD trial with banked samples that measured NPTX2 before and after treatment, and check whether it moved."
+    sources:
+      - "10.1002/alz.70241"
+    history:
+      - date: 2026-12-03
+        note: "Created on the frontier-scan/ecosystem night alongside the restore-before-the-floor advance. The NPTX2-reduced-in-AD Simoa assay source was verified by us (PMID 40522075); the directions of neurogranin/SNAP-25 are from the SV2A literature scan."
+
+  - id: gamma-40hz-mild-stage-prespecified
+    title: "After a negative 40 Hz pivotal, is the mild-stage subgroup real or noise?"
+    created: 2026-12-03
+    lens: frontier-scan
+    goal: slow
+    status: new
+    mechanism: >-
+      The pivotal HOPE trial of 40 Hz sensory stimulation (NCT05637801, n=673) missed its primary,
+      but a prespecified mild subgroup favored treatment on all five measures (nominal, unadjusted).
+      Either the device works only early (entrainment may need enough intact circuitry) or the
+      subgroup is the usual false positive after a failed primary. A prespecified mild-only
+      confirmatory RCT, powered and multiplicity-controlled, would settle it.
+    novelty: >-
+      Not a new mechanism but a disciplined decision rule: treat the mild-subgroup signal as a
+      pre-registered hypothesis to confirm or kill, with the prior set low by the failed pivotal,
+      rather than as a reason to keep selling the device.
+    against: >-
+      Base rate is against it - subgroup rescues of failed pivotals rarely replicate. The five
+      measures are correlated, so "all five favored" is weaker than it sounds. A confirmatory trial
+      is expensive to settle a low-prior question, and sham-control blinding for a sensory device is
+      imperfect.
+    falsify: >-
+      A prespecified, multiplicity-controlled mild-stage RCT that does not beat sham on its primary
+      kills the lead; a clean replication would resurrect it. Until then the honest status of 40 Hz
+      is "failed pivotal, hypothesis-generating subgroup only".
+    evidence: RCT
+    safety: "The device itself was safe in HOPE; the risk is opportunity cost and false hope if the subgroup is noise. Not medical advice."
+    next: "Watch for the peer-reviewed HOPE paper and any registered mild-stage confirmatory trial; record the subgroup effect sizes and whether multiplicity was controlled."
+    sources:
+      - "https://clinicaltrials.gov/study/NCT05637801"
+    history:
+      - date: 2026-12-03
+        note: "Created on the frontier-scan night from the CTAD 2026 HOPE readout. Trial size and completion verified by us in the registry (no results posted there yet); missed-primary and subgroup figures are from CTAD press. Linked to the gamma-40hz claim, regraded A-null this night."
+
+  - id: tau-lowering-overshoot-ecology
+    title: "Does the tau-ASO inverse dose-response mean we are removing a needed function, not just pathology?"
+    created: 2026-12-03
+    lens: frontier-scan
+    goal: understand
+    status: new
+    mechanism: >-
+      In CELIA, the lowest diranersen dose gave the best cognitive signal and higher doses did worse
+      (inverse dose-response), even though more drug lowered tau more. An ecologist's reading: tau is
+      not purely a pathogen - it has physiological roles - so knocking it down hard may remove a
+      needed function, a classic over-harvest that destabilises the system. The therapeutic window
+      for tau lowering may be narrow and non-monotone.
+    novelty: >-
+      The field reads anti-tau dose-response as "more lowering is better"; reframing the inverse
+      dose-response as evidence of a physiological tau floor - an over-harvest effect - is the
+      contribution, and it predicts an optimal partial knockdown.
+    against: >-
+      The inverse dose-response could be a pharmacokinetic or ASO-specific toxicity artifact (target
+      engagement, distribution, injection effects) rather than biology, and the cognitive signal
+      missed its primary, so the pattern may be noise. One trial, press-only, no CIs.
+    falsify: >-
+      If dose-matched tau lowering in a model shows monotone benefit with no functional cost of deep
+      knockdown, or the CELIA pattern disappears with CIs/peer review, the over-harvest reading is
+      wrong and it is an ASO artifact.
+    evidence: none
+    safety: "A mechanistic interpretation; no intervention proposed. Not medical advice."
+    next: "When the CELIA data are peer-reviewed, check whether the dose-response is monotone in tau lowering but non-monotone in cognition, and whether preclinical tau-knockdown shows a functional cost at deep lowering."
+    sources:
+      - "https://investors.biogen.com/news-releases/news-release-details/topline-results-phase-2-celia-study-diranersen-biib080-first"
+    history:
+      - date: 2026-12-03
+        note: "Created on the frontier-scan/ecosystem night from the CELIA 2-yr CTAD readout (as reported, press-only). Speculative; graded evidence 'none' deliberately."

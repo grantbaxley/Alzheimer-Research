@@ -109,10 +109,13 @@ claims:
   - id: diranersen
     claim: Tau antisense diranersen (BIIB080) slows decline
     grade: C
-    effect: Primary endpoint missed; tau lowered; best cognitive signal at the lowest dose
-    implication: Model biomarker-to-clinical translation explicitly.
+    effect: >-
+      CELIA Phase 2, 2-yr (CTAD 2026): primary dose-response endpoint MISSED; the 60 mg (lowest)
+      dose slowed CDR-SB ~38% (1.09 pt) at week 96 while higher doses did worse (inverse
+      dose-response). CTAD press; CIs/p-values not public.
+    implication: Model biomarker-to-clinical translation explicitly; an inverse dose-response is a red flag, not a dose to scale up.
     sources: [https://investors.biogen.com/news-releases/news-release-details/topline-results-phase-2-celia-study-diranersen-biib080-first]
-    checked: 2026-10-18
+    checked: 2026-12-03
     verified_by_us: false
 
   - id: next-gen-antibodies
@@ -126,11 +129,27 @@ claims:
 
   - id: gamma-40hz
     claim: 40 Hz sensory stimulation slows AD (Cognito HOPE)
-    grade: pending
-    effect: Company-reported feasibility; Phase 3 (n=670) readout status unconfirmed
-    implication: Check NCT05637801 before citing.
-    sources: [https://www.cognitotx.com/clinical-studies]
-    checked: 2026-10-18
+    grade: A-null
+    effect: >-
+      Pivotal HOPE (NCT05637801, n=673, completed - verified by us in the registry, no results
+      posted) MISSED its primary. A prespecified mild subgroup favored treatment on 5 measures
+      (nominal, unadjusted for multiplicity). Missed-primary and subgroup figures are from CTAD
+      2026 press, not peer-reviewed.
+    implication: A well-powered pivotal did not show benefit overall; treat the mild-subgroup signal as hypothesis-generating only.
+    sources: [https://clinicaltrials.gov/study/NCT05637801, https://www.businesswire.com/news/home/20261116639625/]
+    checked: 2026-12-03
+    verified_by_us: false
+
+  - id: ct1812-sv2a
+    claim: CT1812 (sigma-2 ligand) raises synaptic density (SV2A-PET) in AD
+    grade: C
+    effect: >-
+      SPARC pilot (NCT03493282, [11C]UCB-J substudy n~23, 24 wk; van Dyck 2024): no SV2A-PET change
+      vs placebo (as reported; underpowered pilot). Registry record and design verified by us; the
+      null itself is secondary-sourced. No therapy has moved SV2A-PET upward in AD.
+    implication: The "reversal readout" - synaptic-density PET rising with treatment - is unproven in humans.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/38273408/, https://clinicaltrials.gov/study/NCT03493282]
+    checked: 2026-12-03
     verified_by_us: false
 
   - id: focused-ultrasound

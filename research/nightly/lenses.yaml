@@ -156,6 +156,8 @@ lenses:
       - Is there a new open dataset, model or tool worth a registry record?
       - Does a new reanalysis or trial overturn something the catalogue currently treats as promising - and have you verified it against the primary source before downgrading?
       - Is the 'news' an actual result, or only an announcement (abstract title, press release, trial launch)? Record what is pending and when it reads out, and do not regrade anything until the numbers exist.
+      - For any proposed "reversal" or "improvement" endpoint, does the readout clear its own measurement noise (minimal detectable change = 1.96 x the test-retest SD), and is its toward-normal direction actually a RISE - or are you calling a marker that only falls a "reversal"?
+      - When a trial misses its primary but a subgroup looks positive, is that subgroup a pre-registered, multiplicity-controlled hypothesis, or a post-hoc rescue to be confirmed in a fresh trial before anyone believes it?
 
   - id: prevention-population
     name: Prevention at population scale
