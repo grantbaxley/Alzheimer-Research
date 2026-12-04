@@ -1708,7 +1708,7 @@ ideas:
     created: 2026-10-31
     lens: modeling
     goal: understand
-    status: new
+    status: investigating
     mechanism: >-
       The human signal (adult vaccines associated with less dementia) and the key preclinical
       experiment point in opposite directions: peripheral innate-immune TRAINING worsened cerebral
@@ -1733,14 +1733,39 @@ ideas:
     safety: >-
       Directly relevant: if training is net-harmful, immune-activating prevention strategies could
       accelerate pathology - a reason to settle the sign before any trial. Not medical advice.
-    next: "Pull Wendeln 2018 and any follow-ups varying training timing/dose; map where protective vs harmful training diverge."
+    next: >-
+      Measure the two decisive quantities the model identifies for any immune exposure: the
+      clearance:seeding gain RATIO (protective only if clearance gain beats seeding gain by a
+      margin, because seeding is autocatalytic), and whether its clearance effect scales with or
+      adds to baseline BBB efflux (the sign of any efflux-regime stratification flips between those
+      two assumptions). Also split the readout by compartment (tau vs amyloid), where the sign may
+      differ.
     sources:
+      - "10.1038/s41586-018-0023-4"
       - "10.1038/nature25158"
       - "10.1038/s41586-025-08800-x"
       - "10.7554/eLife.106037"
     history:
       - date: 2026-10-31
         note: "Created on the modeling night (peripheral-immune constraint); the Wendeln-vs-vaccine-epidemiology sign clash is the crux, and it also decides the sign of the predator-prey model's peripheral term."
+      - date: 2026-12-04
+        note: >-
+          Modeling night, BBB constraint; advanced to investigating. Citation fix: the Wendeln 2018
+          source was mis-listed as 10.1038/nature25158, which is actually Venegas 2017 (ASC specks
+          cross-seed amyloid) - verified via Crossref/PubMed; added the correct Wendeln DOI
+          (10.1038/s41586-018-0023-4, PMID 29643512) and kept Venegas as the cross-seeding mechanism
+          of the harmful route. A literature scan found the sign is NOT single-valued: it flips with
+          stimulus (LPS single-hit and real infection harmful; BCG/beta-glucan and repeated-dose
+          tolerance protective), timing, and compartment (BCG protects tau in PS19; the human BCG
+          biomarker trial NCT05004688, n=15, shifted CSF amyloid only in non-AD). Built
+          scripts/trained_immunity_bbb_signflip_2026_12_04.py: net sign = sign(clearance gain minus
+          seeding gain) but only past a margin set by seeding autocatalysis (equal gains still
+          net-harmful ~+11%), and the efflux-regime dependence REVERSES depending on whether the
+          immune clearance effect is multiplicative (low-efflux brain flips harmful at G_SEED ~0.34)
+          or additive (~1.12) - so 'boosting immunity helps clearance' cannot be assumed
+          net-positive. Spun out bbb-efflux-regime-gates-immunotherapy,
+          clearance-scaling-additive-vs-multiplicative, seeding-autocatalysis-sets-margin, and
+          bcg-tau-vs-amyloid-compartment-split."
 
   - id: sargramostim-above-baseline-replication
     title: "Replicate sargramostim/GM-CSF's rare above-baseline cognitive gain, properly powered and with a durability readout"
@@ -5020,3 +5045,142 @@ ideas:
     history:
       - date: 2026-12-03
         note: "Created on the frontier-scan/ecosystem night from the CELIA 2-yr CTAD readout (as reported, press-only). Speculative; graded evidence 'none' deliberately."
+
+  - id: bbb-efflux-regime-gates-immunotherapy
+    title: "Stratify immune/vaccine prevention by baseline blood-brain-barrier efflux, not by exposure alone"
+    created: 2026-12-04
+    lens: modeling
+    goal: slow
+    status: new
+    mechanism: >-
+      Tonight's two-route model shows the net amyloid effect of a peripheral immune exposure depends
+      on the VASCULAR REGIME - how rate-limiting BBB/perivascular efflux already is - not only on the
+      exposure. Because the harmful seeding route is autocatalytic and the clearance route linear,
+      the same training can be protective in one efflux regime and harmful in another. So a
+      prevention trial of an immune-activating strategy should enrich or stratify by a baseline
+      perivascular-clearance readout, rather than treating "boosts immunity" as uniformly helpful.
+    novelty: >-
+      Vaccine/immune prevention trials stratify by age, APOE and amyloid, not by baseline cerebral
+      efflux capacity; making the efflux regime an explicit effect-modifier for immune prevention is
+      the contribution, and it predicts a crossover (benefit in one regime, harm in another).
+    against: >-
+      No validated, scalable human readout of perivascular/BBB amyloid efflux exists for enrichment
+      (DCE-MRI and PET efflux measures are research-grade); the regime dependence is a model
+      prediction, not yet observed; and the direction of the dependence itself flips with the
+      clearance-scaling assumption (see clearance-scaling-additive-vs-multiplicative).
+    falsify: >-
+      In matched preclinical cohorts differing only in baseline efflux, if the net amyloid effect of
+      an identical training exposure does not differ by efflux regime, the gating premise is wrong
+      and exposure alone suffices.
+    evidence: in-silico
+    safety: >-
+      Directly relevant: the model implies immune-activating prevention could be net-harmful in some
+      efflux regimes, so stratification is a safety tool, not just efficiency. Not medical advice.
+    next: "Find any preclinical or human dataset pairing a perivascular-efflux measure with an immune-training or vaccine exposure and an amyloid readout."
+    sources:
+      - "10.1038/s41586-018-0023-4"
+      - "10.1038/s41586-025-08800-x"
+    history:
+      - date: 2026-12-04
+        note: "Spun out of trained-immunity-net-sign on the modeling/BBB night, from this night's two-route sign-flip model. The regime dependence and its reversal are model results, reproducible from the committed script."
+
+  - id: clearance-scaling-additive-vs-multiplicative
+    title: "Does immune-driven amyloid clearance ADD a fixed capacity or SCALE with existing efflux?"
+    created: 2026-12-04
+    lens: modeling
+    goal: understand
+    status: new
+    mechanism: >-
+      Tonight's model found that whether a low-efflux (aged) brain benefits from or is harmed by an
+      immune-clearance boost hinges entirely on one unmeasured property: if training adds a fixed
+      absolute clearance capacity, the low-efflux brain benefits most; if training multiplies the
+      existing efflux rate, it benefits least. These give opposite stratification signs, so the
+      quantity must be measured before any efflux-based targeting is trusted.
+    novelty: >-
+      The additive-vs-multiplicative character of an intervention's effect on a clearance rate is
+      almost never stated, yet here it decides the sign of a stratification; naming it as the
+      decisive measurable is the contribution.
+    against: >-
+      May be hard to distinguish experimentally if the dynamic range of baseline efflux is narrow,
+      or if monocyte-assisted clearance saturates; the distinction may also be route-specific
+      (perivascular drainage vs microglial phagocytosis) rather than a single number.
+    falsify: >-
+      A dose-response of immune-enhanced amyloid clearance measured across tissues or models with
+      DIFFERENT baseline efflux: if the absolute clearance increase is independent of baseline (flat)
+      it is additive; if it scales with baseline it is multiplicative. If neither fits, the framing
+      is too simple.
+    evidence: preclinical
+    safety: "A measurement/assay question; no intervention. Not medical advice."
+    next: "Look for monocyte- or perivascular-clearance dose-response data reported against baseline efflux across tissues or ages."
+    sources:
+      - "10.1038/s41586-018-0023-4"
+    history:
+      - date: 2026-12-04
+        note: "Created on the modeling/BBB night; the additive-vs-multiplicative reversal is shown numerically in this night's committed model (break-even G_SEED 0.34 vs 1.12 at low efflux)."
+
+  - id: seeding-autocatalysis-sets-margin
+    title: "Any immune-activating therapy needs a clearance:seeding gain margin above 1, set by amyloid autocatalysis"
+    created: 2026-12-04
+    lens: modeling
+    goal: understand
+    status: new
+    mechanism: >-
+      In the model, equal clearance and seeding gains still leave plaque ~11% HIGHER, because
+      seeding (secondary nucleation) feeds on existing aggregate while clearance is linear. So an
+      immune exposure that raises both clearance and seeding is net-protective only if its clearance
+      gain exceeds its seeding gain by a margin set by the strength of amyloid autocatalysis - a
+      quantity measurable from secondary-nucleation kinetics.
+    novelty: >-
+      Links a measurable biophysical constant (the secondary-nucleation rate) to a required
+      therapeutic margin for immune interventions; the usual framing asks only whether clearance
+      goes up, not by how much relative to seeding.
+    against: >-
+      In-vitro secondary-nucleation rates may not set the in-vivo margin (plaque-surface catalysis,
+      cofactors, clearance of oligomers vs fibrils all differ); if in-vivo aggregation is not
+      autocatalytic at relevant concentrations, the margin collapses to 1 and equal gains are
+      neutral.
+    falsify: >-
+      Reduce the model's autocatalysis to zero (linear aggregation): the required margin should fall
+      to ~1. Empirically, if an immune exposure with equal measured clearance and seeding gains is
+      net-neutral in vivo, autocatalysis is not setting a margin.
+    evidence: in-silico
+    safety: "A modeling/kinetics question; no intervention. Not medical advice."
+    next: "Pull published secondary-nucleation rate constants for amyloid-beta-42 and map them to the model's required clearance:seeding margin."
+    sources:
+      - "10.1038/nature25158"
+    history:
+      - date: 2026-12-04
+        note: "Created on the modeling/BBB night from this night's model: the ~+11% net-harmful result at equal gains is the autocatalysis margin in action."
+
+  - id: bcg-tau-vs-amyloid-compartment-split
+    title: "Is trained immunity's sign compartment-specific - protective on tau, variable on amyloid?"
+    created: 2026-12-04
+    lens: modeling
+    goal: understand
+    status: new
+    mechanism: >-
+      The evidence clusters by compartment: BCG training reduced tau pathology in PS19 mice and the
+      human BCG biomarker trial shifted CSF amyloid only in non-AD participants, while single-hit
+      LPS and real infection worsened amyloid. If trained immunity is protective on the tau axis but
+      sign-labile on the amyloid axis, the "net sign" question has been asking about the wrong
+      average; the readout compartment should be specified before any trial reads out.
+    novelty: >-
+      Reframes the trained-immunity sign debate as compartment-specific rather than a single net
+      effect, making a concrete prediction (tau protection more reliable than amyloid) that existing
+      mixed results already hint at.
+    against: >-
+      The PS19 BCG result's journal DOI could not be verified tonight (press-sourced), the human
+      BCG trial is tiny (n=15, open-label), and amyloid and tau are coupled, so a tau benefit may be
+      downstream of an unseen amyloid effect rather than a separate sign.
+    falsify: >-
+      In a model or trial that measures BOTH tau and amyloid under the same training exposure, if the
+      sign is the same on both axes, the compartment-split idea is wrong.
+    evidence: preclinical
+    safety: "A readout-choice question; no intervention. Not medical advice. Preclinical/biomarker evidence only."
+    next: "Verify the PS19 BCG paper against its journal record, and find any single study reporting both tau and amyloid under one trained-immunity exposure."
+    sources:
+      - "https://clinicaltrials.gov/study/NCT05004688"
+      - "10.1038/s41586-018-0023-4"
+    history:
+      - date: 2026-12-04
+        note: "Created on the modeling/BBB night from the breadcrumb scan. NCT05004688 (BCG in MCI/mild-mod AD, n=15, completed) verified by us in the registry; the PS19 BCG protective result is press-sourced and unverified against the journal."

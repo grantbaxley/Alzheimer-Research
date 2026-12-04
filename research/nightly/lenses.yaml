@@ -133,6 +133,7 @@ lenses:
       - Does the model's most policy-relevant parameter even have the right SIGN according to the biology, or is a convenient assumption (e.g. "boosting immunity helps clearance") contradicted by the key experiment?
       - Is the step the idea targets (e.g. clearance) actually rate-limiting, or is the intervention aimed at a lever that does not move the outcome?
       - When a finding says 'X links to Y only in people positive for marker Z', would a marker that merely RESPONDS to X produce the same pattern? Simulate a no-effect world with realistic non-linearity before reading it as a gate.
+      - When a model says an intervention helps by raising a rate, does its effect ADD a fixed amount to that rate or SCALE with the baseline rate - and does the sign of any by-baseline stratification flip between those two assumptions? If so, that scaling is a decisive unmeasured quantity, not a modelling detail.
 
   - id: red-team
     name: Try to kill the best idea

@@ -88,6 +88,19 @@ claims:
     checked: 2026-11-25
     verified_by_us: false
 
+  - id: bcg-dementia
+    claim: BCG exposure is associated with lower dementia / shifts amyloid biomarkers
+    grade: C
+    effect: >-
+      Bladder-cancer cohorts on intravesical BCG: dementia HR ~0.80 (0.69-0.99), stronger at >=70
+      (as reported; some cohorts null for AD specifically). First human CNS biomarker trials
+      (NCT05004688, n=15, open-label - registry verified by us): CSF amyloid shifted only in
+      non-AD-pathology participants; authors say it does not show BCG prevents AD.
+    implication: Hypothesis-generating; observational epi (healthy-user/competing-risk confounding) plus a tiny open-label biomarker signal. No RCT.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/37204792/, https://clinicaltrials.gov/study/NCT05004688]
+    checked: 2026-12-04
+    verified_by_us: false
+
   - id: hearing-aids-achieve
     claim: Hearing intervention slows cognitive decline (ACHIEVE)
     grade: A-null
