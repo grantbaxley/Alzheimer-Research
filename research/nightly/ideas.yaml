@@ -461,10 +461,14 @@ ideas:
       Fibronectin is systemically essential (clotting, wound healing, vascular integrity); any
       approach would need brain-vascular-local targeting and careful bleeding/fibrosis monitoring.
     next: >-
-      The question is now specific and preclinical: run the staged "establish-then-treat" experiment
-      - lower fibronectin (genetically or with pUR4/FUD) in aged APOE4-knock-in mice that already
-      have established deposition - and see whether established leak/deposition REVERSES. Until that
-      is done, treat FN1 as a prevention lead only (see idea fn1-staged-reversal-test).
+      Two measurements decide whether this can ever be a reversal lead, borrowed from how
+      hepatology reads fibrosis: (1) the CROSS-LINK MATURATION STATE of brain perivascular
+      fibronectin (LOXL2/transglutaminase), never measured - if it is already matured/cross-linked,
+      lowering deposition only halts, as simtuzumab and pirfenidone did in established fibrosis; and
+      (2) whether perivascular/glymphatic CLEARANCE actually recovers when fibronectin is lowered
+      after established pathology (the staged establish-then-treat experiment in fn1-staged-reversal-
+      test, measuring clearance directly, not just deposition). Until both are known, FN1 is a
+      prevention/stabilisation lead, not a reversal lead.
     sources:
       - "10.1007/s00401-024-02721-1"
       - "10.1038/s43587-026-01204-0"
@@ -502,6 +506,28 @@ ideas:
           but there is no evidence they reach the perivascular brain compartment (speculative).
           So: genetically anchored and mechanistically fresh, but neither clearly reversal-capable
           nor cheaply druggable yet.
+      - date: 2026-12-05
+        note: >-
+          Cross-domain night (borrow a field that reversed a degenerative process). Fibrosis biology
+          gives the decisive rule: reversibility tracks the matrix's MATURATION state, not its
+          amount - labile, cell-maintained, enzymatically degradable matrix regresses once the driver
+          is removed and MMP beats TIMP, but LOXL2/transglutaminase cross-linked mature scar does
+          not (Issa 2004 showed the un-remodelled septa are the cross-linked ones; simtuzumab, an
+          anti-LOXL2 antibody, FAILED to clear established NASH fibrosis, NCT01672866/79; pirfenidone
+          only slows). A research assistant's full-text read of the FN1 papers (Acta Neuropathol
+          2024 PMID 38598053; Nat Aging 2026 PMID 42728404) confirms: FN1 accumulates at the APOE4
+          BBB and APOE4 may suppress pericyte matrix-proteinases (the brain analog of the liver
+          MMP-blocked state), but brain perivascular cross-linking is only asserted descriptively,
+          never measured, and no lowering-after-established experiment or direct clearance readout
+          exists. Modeled it (scripts/matrix_maturation_reversal_window_2026_12_05.py): with inflow
+          stopped and degradation restored, the restorable fraction tracks the labile fraction and
+          falls from ~72% to ~45% as the cross-linked floor climbs from ~21% to ~62% over 3-15 years
+          of driver - a reversibility window that closes with time; only actively degrading mature
+          matrix touches the floor. Conclusion unchanged but sharpened: FN1 is a prevention lead, and
+          the two gating measurements are the cross-link maturation state and direct clearance
+          recovery. Spun out perivascular-matrix-crosslink-maturation-clock,
+          restore-matrix-degradation-not-block-deposition, crosslink-state-not-level-as-biomarker and
+          driver-removal-vs-repair-ceiling.
 
   - id: identify-autocatalysis-rate
     title: "Test whether tau's growth term is actually positive in humans, or just connectivity-patterned transport"
@@ -5184,3 +5210,139 @@ ideas:
     history:
       - date: 2026-12-04
         note: "Created on the modeling/BBB night from the breadcrumb scan. NCT05004688 (BCG in MCI/mild-mod AD, n=15, completed) verified by us in the registry; the PS19 BCG protective result is press-sourced and unverified against the journal."
+
+  - id: perivascular-matrix-crosslink-maturation-clock
+    title: "Measure the cross-link maturation state of brain perivascular fibronectin, not just its amount"
+    created: 2026-12-05
+    lens: cross-domain
+    goal: understand
+    status: new
+    mechanism: >-
+      Fibrosis in liver and lung is reversible only while the matrix is labile; once LOXL2 or
+      transglutaminase cross-links it into mature, hypocellular, proteolysis-resistant scar it does
+      not regress. Brain perivascular fibronectin accumulates at the APOE4 barrier, but whether it
+      is cross-linked has never been measured. The maturation state - not the amount - should
+      predict whether lowering fibronectin can restore clearance or can only prevent further loss.
+    novelty: >-
+      Imports fibrosis's maturation-state rule and makes it a concrete, measurable brain quantity;
+      the FN1 literature reports deposition levels and asserts cross-linking only descriptively, so
+      quantifying cross-link density/enzyme activity at the perivascular matrix is new.
+    against: >-
+      No validated assay for perivascular matrix cross-linking in human brain exists; post-mortem
+      cross-link measures may not reflect the living, treatable state; and the maturation rule,
+      though robust in liver, may not govern a thin basement membrane the same way.
+    falsify: >-
+      If perivascular fibronectin shows no cross-linking, or its cross-link density does not rise
+      with disease stage or APOE4 dose, then maturation is not the brain's reversibility switch and
+      the amount alone is what matters.
+    evidence: observational
+    safety: "A measurement/assay question on tissue; no intervention. Not medical advice."
+    next: "Scope published brain basement-membrane cross-linking or LOXL2/transglutaminase activity measures, and any antibody/stain that distinguishes mature from immature perivascular matrix."
+    sources:
+      - "10.1007/s00401-024-02721-1"
+      - "10.1038/s43587-026-01204-0"
+    history:
+      - date: 2026-12-05
+        note: "Spun out of fn1-clearance-restore on the cross-domain night; the maturation-floor curve is reproducible from this night's committed model (mature fraction 21%->62% over 3-15 yr)."
+
+  - id: restore-matrix-degradation-not-block-deposition
+    title: "Borrow the fibrosis lesson: restore perivascular matrix degradation, do not just block deposition"
+    created: 2026-12-05
+    lens: cross-domain
+    goal: reverse
+    status: new
+    mechanism: >-
+      In fibrosis, drugs that only block new matrix deposition (pirfenidone; the anti-LOXL2 antibody
+      simtuzumab) halt progression but do not clear established scar; regression needs net matrix
+      DEGRADATION (MMP over TIMP). APOE4 may suppress pericyte matrix-proteinase expression, so the
+      brain analog of the liver's MMP-blocked state is plausible. Restoring perivascular proteinase
+      activity - not blocking fibronectin deposition - is the lever most likely to clear the labile
+      pool and recover clearance.
+    novelty: >-
+      Reframes the FN1 programme away from deposition-blockers (where the field is heading) toward
+      degradation-restorers, on the explicit fibrosis analogy; this night's model shows the former
+      only halts while the latter clears the labile fraction.
+    against: >-
+      Raising perivascular MMP activity risks barrier damage, haemorrhage and off-target matrix
+      loss (MMP-9 is already implicated in BBB breakdown); the labile pool is only part of the
+      accumulated matrix; and no brain-targeted, safe proteinase-restoring agent exists.
+    falsify: >-
+      In an established-pathology APOE4 model, if restoring perivascular matrix-proteinase activity
+      does not lower fibronectin or recover clearance (or only causes barrier damage), the
+      degradation-restoration route is dead.
+    evidence: preclinical
+    safety: >-
+      Serious: matrix proteinases maintain vascular integrity; uncontrolled degradation could cause
+      microbleeds or barrier breakdown, so any approach needs tight local control. Not medical advice.
+    next: "Find whether APOE4 actually lowers perivascular MMP/raises TIMP in brain, and whether any localised proteinase-restoring tool has been tested at the barrier."
+    sources:
+      - "10.1038/s43587-026-01204-0"
+      - "10.1172/JCI1018"
+    history:
+      - date: 2026-12-05
+        note: "Created on the cross-domain night from the fibrosis MMP/TIMP resolution literature; the halt-vs-clear contrast is shown numerically in this night's model."
+
+  - id: crosslink-state-not-level-as-biomarker
+    title: "A BBB-matrix biomarker should read cross-link maturation state, because level cannot tell reversible from locked-in"
+    created: 2026-12-05
+    lens: cross-domain
+    goal: detect
+    status: new
+    mechanism: >-
+      Two people with the same perivascular fibronectin LEVEL can be in opposite reversibility
+      states - one labile and clearable, one cross-linked and locked in. A level readout cannot
+      distinguish them; a maturation/cross-link readout can, and would be what selects people for a
+      restorative versus a merely preventive trial. The useful biomarker is the state, not the
+      amount.
+    novelty: >-
+      Shifts the proposed FN1 biomarker from concentration to maturation state; biomarker proposals
+      in this space almost always quantify level.
+    against: >-
+      Depends on a maturation assay that does not yet exist in vivo (see the maturation-clock idea);
+      if level and cross-link density turn out collinear across people, the level suffices and this
+      adds nothing.
+    falsify: >-
+      If, across a cohort, perivascular fibronectin level and cross-link maturation are tightly
+      correlated, the state carries no extra information and the idea collapses.
+    evidence: observational
+    safety: "A biomarker-design question; no intervention. Not medical advice."
+    next: "Check whether any tissue dataset reports both fibronectin level and a cross-link/maturation measure in the same samples, to test their correlation."
+    sources:
+      - "10.1007/s00401-024-02721-1"
+    history:
+      - date: 2026-12-05
+        note: "Created on the cross-domain night; follows directly from the maturation-state rule and this night's reversibility-window model."
+
+  - id: driver-removal-vs-repair-ceiling
+    title: "Classify each AD compartment by whether it has a removable driver and a regenerable substrate"
+    created: 2026-12-05
+    lens: cross-domain
+    goal: understand
+    status: new
+    mechanism: >-
+      The fields that truly reversed disease share two features: a removable DRIVER (hepatitis C
+      cured, lipid lowered, HIV suppressed) and, where tissue was regained, a regenerable SUBSTRATE
+      with a resident progenitor (MS remyelination from oligodendrocyte precursors). AD fits neither
+      cleanly - APOE4 and ageing are not removable, and neurons have no replacing progenitor - which
+      predicts borrowed "reversal" principles cap at stabilisation for matrix/vessels and prevention
+      for neurons. Making this a compartment-by-compartment table (driver removable? substrate
+      regenerable?) says where reversal is even conceptually on the table.
+    novelty: >-
+      Turns the cross-domain analogy into an explicit screen; the usual move borrows a single
+      field's trick without checking whether AD has the two preconditions that made it work.
+    against: >-
+      The dichotomies are coarse (partial driver reduction and partial remodelling exist), and a
+      pessimistic ceiling could discourage work that incremental stabilisation would still justify;
+      synapses (plastic) may be a partial exception that the table must handle carefully.
+    falsify: >-
+      If some AD compartment demonstrably has BOTH a removable driver and a regenerable substrate
+      with recovered function, the "stabilisation ceiling" claim is wrong for that compartment.
+    evidence: none
+    safety: "A conceptual synthesis; no intervention. Not medical advice; must not be read as fatalism about prevention/stabilisation, which remain worthwhile."
+    next: "Draft the compartment table (amyloid, tau, synapses, myelin, vessels/matrix, neurons) scoring driver-removability and substrate-regenerability against sourced evidence."
+    sources:
+      - "10.1186/1741-7015-11-251"
+      - "10.1007/s40265-025-02212-x"
+    history:
+      - date: 2026-12-05
+        note: "Created on the cross-domain night as the synthesis of the HIV/MS/atherosclerosis cross-check; evidence graded 'none' as it is a framework, not a result."
