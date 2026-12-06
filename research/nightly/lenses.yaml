@@ -61,6 +61,7 @@ lenses:
       - Does a treatment remove a fixed SHARE of decline or a fixed SLICE (the same absolute amount at every stage)? Compare absolute, not percentage, benefit across stages before concluding it "works less" late.
       - What does the SHAPE of benefit over time say - does it appear at full strength early (a fast switch) or grow as the target is cleared - and what does each shape imply about how much of the decline the target drives?
       - Before reading a subgroup or substudy result, what was its power to see even the most extreme difference? If low, a null means nothing.
+      - Before committing to a slow, expensive experiment (an animal reversal study, a trial), is there an open-data genetic instrument (a cis-pQTL for the target protein) that could falsify the causal DIRECTION first in days, immune to reverse causation - and, by a power check, would a null there actually be informative rather than an underpowered shrug?
 
   - id: cross-domain
     name: Borrow from a field that reversed a degenerative process

@@ -1995,13 +1995,36 @@ ideas:
     safety: >-
       Preclinical; any eventual translation carries fibronectin's systemic essentiality (clotting,
       wound healing). Not medical advice.
-    next: "Specify the staged protocol (establish deposition in aged APOE4-KI, then FN1-lower with pUR4/FUD or inducible knockdown, read barrier leak + deposition); check if any group has data."
+    next: >-
+      Do the cheap causal triage BEFORE the animal experiment: run the open-data FN1 cis-pQTL
+      Mendelian randomization against the AD GWAS (idea fn1-mr-causal-triage). A well-powered null
+      there bounds fibronectin's causal effect on AD near zero and should deprioritise this
+      expensive staged experiment; a clear, colocalizing, BBB-specific signal justifies specifying
+      the staged protocol (establish deposition in aged APOE4-KI, then FN1-lower with pUR4/FUD or
+      inducible knockdown, read barrier leak + deposition + clearance).
     sources:
       - "10.1038/s43587-026-01204-0"
       - "10.1007/s00401-024-02721-1"
     history:
       - date: 2026-11-01
         note: "Created on cross-domain night, spun out of the fn1-clearance-restore revisit once the 2026 paper was found to test prevention only; the staged establish-then-treat test is the decisive missing experiment."
+      - date: 2026-12-06
+        note: >-
+          Causal-chain night, 12-month-testable constraint. Stress-tested the chain: the weakest link
+          is whether fibronectin is a CAUSE of AD risk or a reactive marker, and that has a cheap,
+          open-data, reverse-causation-immune answer that gates this slow animal experiment. A
+          research assistant confirmed an FN1 plasma cis-pQTL instrument already exists
+          (deCODE/Ferkingstad 2021 PMID 34857953; UKB-PPP/Sun 2023) and the Nature Aging 2026 team
+          built it but pointed it only at vascular outcomes (WMH, microbleeds, stroke), never at AD -
+          the decisive MR is directly runnable on open summary stats (Bellenguez 2022 AD GWAS). The
+          protective variant rs140926439 is only weakly replicated (the UKB 'replication' was already
+          in the discovery meta-analysis, 4 cases; MAF ~0.005) and no study has measured fibronectin
+          in carriers. Modeled the triage power (scripts/fn1_mr_causal_triage_power_2026_12_06.py):
+          against the full AD GWAS even a 1%-R2 instrument detects an odds ratio ~1.05/SD, so a null
+          would be informative, not an underpowered shrug; the rare variant explains at most ~1% even
+          under implausible assumptions, so it is corroborating, not primary. Spun out
+          fn1-mr-causal-triage, cis-pqtl-not-rare-variant-instrument, mvmr-bbb-vs-vascular-route and
+          instrument-before-animal-triage."
 
   - id: target-the-leverage-node-not-the-root
     title: "Search approved drugs by the modifiable-genetics node (microglia/immune), not the causal root (amyloid)"
@@ -5346,3 +5369,134 @@ ideas:
     history:
       - date: 2026-12-05
         note: "Created on the cross-domain night as the synthesis of the HIV/MS/atherosclerosis cross-check; evidence graded 'none' as it is a framework, not a result."
+
+  - id: fn1-mr-causal-triage
+    title: "Run open-data FN1 cis-pQTL Mendelian randomization against the AD GWAS before any animal reversal study"
+    created: 2026-12-06
+    lens: causal-chain
+    goal: understand
+    status: new
+    mechanism: >-
+      Whether blood-brain-barrier fibronectin is a CAUSE of AD or a reactive marker can be tested in
+      months on open summary statistics, immune to the reverse causation that wrecks fibronectin-AD
+      biomarker correlations, by two-sample cis-pQTL Mendelian randomization: FN1 plasma cis-pQTL
+      (deCODE/Ferkingstad 2021; UKB-PPP/Sun 2023) against the open AD GWAS (Bellenguez 2022), with
+      colocalization, Steiger filtering and MR-Egger/weighted-median. The instrument already exists
+      (the Nature Aging 2026 team built it) but was pointed only at vascular outcomes, never at AD.
+    novelty: >-
+      The exact instrument and outcome GWAS are public and the analysis is days of work, yet the
+      FN1-to-AD MR has never been published; running it is a genuinely new, decisive, cheap result.
+    against: >-
+      A common cis-pQTL may tag different regulatory biology than the rare protective coding change;
+      horizontal pleiotropy through fibronectin's systemic vascular/clotting roles threatens
+      validity (mitigate with cis-only, coloc, MR-Egger, multivariable MR on CVD/WMH); and an MR
+      estimates lifelong genetic exposure, not a late therapeutic lowering, so a null does not
+      exclude a stage-specific effect.
+    falsify: >-
+      This idea IS the test. A well-powered null (per this night's power model, the full AD GWAS
+      detects OR ~1.05/SD even at 1% instrument strength) bounds fibronectin's causal effect near
+      zero and deprioritises the FN1 reversal programme; a colocalizing non-null supports it.
+    evidence: observational
+    safety: "An open-summary-statistic analysis; no participant-level data, no DUA, no intervention. Not medical advice."
+    next: "Pull the FN1 cis-pQTL from deCODE and UKB-PPP and the Bellenguez 2022 AD GWAS, run TwoSampleMR + coloc + Steiger, and report direction, effect and colocalization."
+    sources:
+      - "10.1038/s41588-021-00978-w"
+      - "10.1038/s43587-026-01204-0"
+    history:
+      - date: 2026-12-06
+        note: "Spun out of fn1-staged-reversal-test on the causal-chain night as the cheap triage that gates the animal experiment; power quantified in this night's committed model. The first concrete application of drug-target-mr-pipeline."
+
+  - id: cis-pqtl-not-rare-variant-instrument
+    title: "The rare FN1 protective variant is too rare to be a standalone MR instrument - triangulate with the cis-pQTL"
+    created: 2026-12-06
+    lens: causal-chain
+    goal: understand
+    status: new
+    mechanism: >-
+      rs140926439 (MAF ~0.005) is the headline human signal, but at that frequency a single variant
+      explains at most ~1% of fibronectin variance even under an implausibly large 1-SD/allele
+      effect, and its actual effect on fibronectin has never been measured. So it cannot be the
+      primary MR instrument; the common cis-pQTL must carry the test, with the rare variant as
+      corroboration - and if the two instruments disagree, the coding change acts through something
+      other than the pQTL-tagged fibronectin level.
+    novelty: >-
+      Makes explicit that the most-cited FN1 signal is the weaker instrument, inverting the usual
+      intuition that the direct protective variant is the strongest evidence.
+    against: >-
+      If a well-powered fibronectin measurement in carriers ever shows a large per-allele effect, the
+      rare variant could gain instrument strength; and agreement between the two instruments would
+      make the distinction moot.
+    falsify: >-
+      Compare the causal estimate from the rare variant with the cis-pQTL MR: concordant direction
+      and magnitude makes this caution unnecessary; discordance confirms the instruments capture
+      different biology.
+    evidence: observational
+    safety: "A methods/instrument-validity question on open data; no intervention. Not medical advice."
+    next: "When the cis-pQTL MR runs, add the rare variant as a single-instrument sensitivity analysis where allele counts permit, and compare."
+    sources:
+      - "10.1007/s00401-024-02721-1"
+    history:
+      - date: 2026-12-06
+        note: "Created on the causal-chain night; the max-R2 bound for the rare variant (<=1% at MAF 0.005) is computed in this night's model."
+
+  - id: mvmr-bbb-vs-vascular-route
+    title: "Multivariable MR: is any FN1 effect on AD BBB-specific, or just the known vascular route?"
+    created: 2026-12-06
+    lens: causal-chain
+    goal: understand
+    status: new
+    mechanism: >-
+      The FN1 instrument already shows effects on vascular traits (white-matter hyperintensities,
+      microbleeds, stroke). If a univariable FN1-to-AD MR is non-null, multivariable MR conditioning
+      on those vascular traits tests whether fibronectin acts on AD through a distinct BBB-clearance
+      route or merely through the vascular small-vessel pathway already known - the difference
+      between a new target and a relabelled one.
+    novelty: >-
+      Separates the BBB-clearance hypothesis (this project's interest) from generic cerebrovascular
+      effects using instruments that already exist, a test not yet reported for FN1.
+    against: >-
+      Multivariable MR needs valid, minimally-overlapping instruments for each exposure and adequate
+      conditional instrument strength; WMH and AD share causes, so full attenuation is ambiguous
+      (mediation vs confounding).
+    falsify: >-
+      If the FN1-to-AD effect fully attenuates when conditioned on WMH/small-vessel traits, the
+      BBB-specific mechanism is unsupported and FN1 is acting through the vascular route.
+    evidence: observational
+    safety: "An open-data MR analysis; no intervention. Not medical advice."
+    next: "After the univariable MR, assemble WMH/microbleed/stroke GWAS instruments and run multivariable MR with FN1 on AD."
+    sources:
+      - "10.1038/s43587-026-01204-0"
+    history:
+      - date: 2026-12-06
+        note: "Created on the causal-chain night; depends on fn1-mr-causal-triage returning a non-null."
+
+  - id: instrument-before-animal-triage
+    title: "For any reversal target with a human genetic signal, run the open cis-pQTL MR before the animal experiment"
+    created: 2026-12-06
+    lens: causal-chain
+    goal: understand
+    status: new
+    mechanism: >-
+      Generalising tonight's FN1 move: when a proposed reversal target has a druggable protein with
+      a public cis-pQTL and the disease has an open GWAS, a two-sample MR can falsify the causal
+      direction in days, immune to reverse causation, for the cost of analyst time - so it should be
+      the first gate before committing to expensive animal reversal studies. It is the cheapest
+      falsification in the causal chain.
+    novelty: >-
+      Turns the drug-target-MR pipeline into an explicit triage protocol for the catalogue's reversal
+      ideas, ordering experiments cheapest-falsification-first.
+    against: >-
+      MR tests lifelong genetic exposure, not late therapeutic reversal, so a null does not exclude a
+      stage-specific reversal effect; targets without a cis-pQTL or without an open GWAS cannot be
+      triaged this way; and MR's assumptions (no pleiotropy) can mislead.
+    falsify: >-
+      If, across targets where both an MR and an animal reversal result exist, the MR direction
+      systematically disagrees with the animal outcome, MR is not a valid pre-animal gate.
+    evidence: none
+    safety: "A research-prioritisation protocol; no intervention. Not medical advice."
+    next: "List the catalogue's reversal/slowing targets that have a public cis-pQTL and an open GWAS, and rank them for MR triage."
+    sources:
+      - "10.1038/s41588-021-00978-w"
+    history:
+      - date: 2026-12-06
+        note: "Created on the causal-chain night as the generalisation of fn1-mr-causal-triage; evidence 'none' as it is a prioritisation protocol."
