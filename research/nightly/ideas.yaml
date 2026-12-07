@@ -2067,7 +2067,7 @@ ideas:
     created: 2026-11-02
     lens: causal-chain
     goal: understand
-    status: new
+    status: parked
     mechanism: >-
       Drug-target Mendelian randomization with colocalization reports that genetically LOWER ACE (what
       ACE inhibitors pharmacologically mimic) is associated with HIGHER Alzheimer's risk, independent
@@ -2090,13 +2090,17 @@ ideas:
     safety: >-
       This is a safety/harm hypothesis about a widely used drug class; it must NOT be read as advice
       to start or stop any medication - only as a signal to test. Not medical advice.
-    next: "Confirm the MR/coloc direction against its source, then specify the ACEi-vs-ARB active-comparator emulation; check whether published claims analyses already did this."
+    next: "Parked: the active-comparator test already exists and is ~null for AD. Residual open question is the MR-vs-drug discordance (lifelong genetic low-ACE vs late partial pharmacological inhibition); revisit only if a new AD-specific signal appears."
     sources:
+      - "10.1212/NXG.0000000000200014"
       - "10.1186/s13195-025-01671-4"
-      - "10.1038/s41588-022-01024-z"
+      - "10.1093/ageing/afaf121"
+      - "10.1001/jamanetworkopen.2022.20680"
     history:
       - date: 2026-11-02
         note: "Created on causal-chain night from the repurposing scan's cleanest coloc-backed drug-target MR - whose direction argues AGAINST ACE inhibition, i.e. a potential harm signal worth a pharmacovigilance test."
+      - date: 2026-12-07
+        note: "Parked. Verified the genetic direction is real and AD-specific (Ryan 2022 Neurol Genet, rs4291 coloc PP 0.83, AD OR 1.06, not BP-mediated; Zheng 2025 blood-ACE OR 2.46). BUT the proposed active-comparator ACEi-vs-ARB test already exists: Cheung 2025 (~1.9M, new-user) found ARB vs ACEi all-cause dementia HR 0.92 and vascular HR 0.87 but NO significant AD-specific association, and the SPRINT emulation (Cohen 2022) was null overall. So the cheap test is done and ~null for AD; the live residue is only the MR-vs-drug discordance. Corrected a mis-attributed source: 10.1038/s41588-022-01024-z is the Bellenguez 2022 GWAS, not an ACE MR paper - removed."
 
   - id: drug-target-mr-pipeline
     title: "Stand up an open-data drug-target MR + colocalization pipeline to screen approved drugs for AD"
@@ -5500,3 +5504,143 @@ ideas:
     history:
       - date: 2026-12-06
         note: "Created on the causal-chain night as the generalisation of fn1-mr-causal-triage; evidence 'none' as it is a prioritisation protocol."
+
+  - id: engram-access-vs-store-reversible-window
+    title: "Stage reversibility by access-vs-store: early AD may be a retrieval failure with intact engrams, reversible only before a synaptic quorum is lost"
+    created: 2026-12-07
+    lens: reversal-biology
+    goal: reverse
+    status: new
+    mechanism: >-
+      In early-AD mouse models a memory the animal cannot recall to natural cues can still be
+      retrieved by directly activating its dentate-gyrus engram cells (Roy 2016; replicated by
+      Perusini 2017), i.e. the memory is stored but not accessible - a retrieval/access failure, not
+      erasure. Modelling recall as a k-out-of-N quorum read of redundant synapses makes this a
+      reliability problem with a reversible window: while enough synapses survive, restoring
+      retrieval gain recovers recall (access lever); once loss passes the quorum only rebuilding
+      synapses can, and below a hard floor the specific memory is unreadable at any gain.
+    novelty: >-
+      Reframes "reversal" as a staging question (what is silenced-but-alive vs truly lost) with an
+      engineering reliability model and a cheap human readout - the free-recall-minus-recognition
+      gap tracked against SV2A-PET - rather than a molecular target. The mouse engram-access result
+      is published; turning it into a quorum-threshold reversibility window and a prodromal-stage
+      readout is the contribution.
+    against: >-
+      The human behavioural signature cuts the other way: AD-type amnesia is largely cue-RESISTANT
+      (low free AND low cued recall on the FCSRT, little cueing benefit), the basis of the amnestic
+      syndrome of the hippocampal type (Dubois/Sarazin). Even in mice, chronic plain reactivation did
+      NOT rescue natural long-term memory in Roy 2016 - only a separate spine-restoring LTP protocol
+      did - and Poll 2020 attributes recall failure to engram interference, not spine loss alone. So
+      by clinical presentation the window may already be shut.
+    falsify: >-
+      In preclinical/prodromal cohorts (not established dementia), the free-recall-minus-recognition
+      gap should be wide and should track SV2A-PET synaptic density and predict conversion. If
+      recognition degrades in lockstep with free recall from the earliest detectable stage (no gap
+      ever opens), there is no access-reversible window to exploit and the idea dies.
+    evidence: preclinical
+    safety: >-
+      Observational/measurement hypothesis plus a staging readout; no intervention proposed. Direct
+      engram or circuit stimulation in humans is unproven (fornix DBS was null on cognition, Lozano
+      2016). Not medical advice.
+    next: "Check whether any prodromal/preclinical cohort has paired free-vs-cued recall with SV2A-PET; specify the gap-vs-synaptic-density test and its conversion prediction."
+    sources:
+      - "10.1038/nature17172"
+      - "10.1002/hipo.22756"
+      - "10.1038/s41593-020-0652-4"
+      - "10.1001/jamaneurol.2018.1836"
+      - "10.3233/JAD-160017"
+    history:
+      - date: 2026-12-07
+        note: "Created on the reversal-biology (rebuilding) night under an engineering constraint; k-out-of-N reliability model in scripts/engram_redundancy_reversal_window_2026_12_07.py. Mouse engram-access evidence is solid; the human FCSRT cue-resistance finding is the main threat and moves the testable window to the prodromal stage."
+
+  - id: partial-reprogramming-not-automatically-safe
+    title: "Partial epigenetic reprogramming as an AD reversal lever: 'partial = safe' is not established, and the memory-erasure risk is open"
+    created: 2026-12-07
+    lens: reversal-biology
+    goal: reverse
+    status: new
+    mechanism: >-
+      Cyclic partial expression of Yamanaka factors (usually OSK, omitting the oncogene c-Myc) can
+      restore youthful DNA-methylation patterns and regenerate CNS tissue (optic-nerve/vision, Lu
+      2020) and, in a 2025 tauopathy mouse, reduced tau and improved memory. Engineering caution:
+      reprogramming resets the epigenome, which both stores cell identity and may encode part of a
+      memory trace - so the failure modes (neoplasia, loss of neuronal identity, erasing the very
+      information being rescued) are first-order, not afterthoughts.
+    novelty: >-
+      Most catalogue entries chase benefit; this is a failure-mode entry. The specific, falsifiable
+      question - does cyclic neuronal reprogramming preserve a memory learned before reprogramming? -
+      is, on the week's search, neither demonstrated nor refuted, making it a concrete open gap
+      rather than vague hype-skepticism.
+    against: >-
+      The optimistic reading (Sinclair's "information theory of aging", Yang 2023) is that OSK
+      restores epigenetic information from a retained backup rather than erasing it, and cyclic
+      dosing has avoided tumours in several aging studies; a 2025 tauopathy study reported benefit
+      without reported harm. If reprogramming reliably rejuvenates neurons while preserving learned
+      engrams, the caution is moot.
+    falsify: >-
+      Train an animal on a durable memory, then run cyclic neuronal OSK reprogramming, then test
+      retrieval of the pre-reprogramming memory plus neuronal-identity markers and neoplasia
+      surveillance. If the trained memory and identity survive with no tumours, the erasure/identity
+      failure mode is empirically dead; if the memory is lost, reprogramming trades the disease for
+      the data.
+    evidence: preclinical
+    safety: >-
+      Flags oncogenic risk - continuous OSKM causes teratomas (Ocampo 2016, Abad 2013) and even
+      INCOMPLETE/premature reprogramming can cause cancer via epigenetic dysregulation (Ohnishi
+      2014), so 'partial' does not guarantee safety - plus possible loss of neuronal identity or
+      acquired memory. A hazard-flagging research hypothesis, not advice.
+    next: "Specify the train-then-reprogram-then-retrieve experiment; check whether any partial-reprogramming study has measured retention of a pre-existing learned memory (not just new-learning capacity)."
+    sources:
+      - "10.1038/s41586-020-2975-4"
+      - "10.1016/j.cell.2016.11.052"
+      - "10.1038/nature12586"
+      - "10.1016/j.cell.2014.01.005"
+      - "10.1016/j.cell.2022.12.027"
+      - "10.1016/j.pneurobio.2025.102743"
+    history:
+      - date: 2026-12-07
+        note: "Created on the reversal-biology (rebuilding) night. Reprogramming's regenerative promise is real (eye, progeroid, one 2025 tau mouse) but AD evidence is tau-only and unreplicated; Ohnishi 2014 directly undercuts 'partial = safe', and the memory-erasure question is the decisive unaddressed gap."
+
+  - id: closed-loop-activity-gated-regrowth
+    title: "Rebuilding synapses in AD must be closed-loop: stabilise excitability first, because the AD circuit is already hyperexcitable"
+    created: 2026-12-07
+    lens: reversal-biology
+    goal: reverse
+    status: new
+    mechanism: >-
+      The AD hippocampal circuit is already hyperexcitable, and that hyperexcitability is
+      dysfunctional, not compensatory: lowering it with low-dose levetiracetam normalised dentate/CA3
+      hyperactivity and improved memory in amnestic MCI (Bakker 2012, inverted-U dose-response).
+      Engineering view: you cannot safely add capacity to an unstable feedback system. So open-loop
+      pro-regenerative drive (growth-factor flooding, naive synaptogenesis) risks pushing an
+      already-hyperexcitable network toward excitotoxicity; regrowth should be activity-gated and
+      paired with restoring the excitation/inhibition set-point.
+    novelty: >-
+      Reframes synapse rebuilding as a control problem with an order-of-operations: stabilise E/I
+      before or while promoting regrowth, and predicts pro-regenerative therapies will underperform
+      or harm if given without excitability control. The levetiracetam-hyperexcitability work exists;
+      coupling it to regeneration as a design constraint is the contribution.
+    against: >-
+      The clearest AD-model aberrant sprouting (Palop 2007) is GABAergic/compensatory remodeling, not
+      maladaptive excitatory mossy-fibre sprouting (that is an epilepsy finding), so the "regrowth
+      makes bad circuits" risk is partly extrapolated. And the levetiracetam AD trial (Vossel 2021)
+      was negative overall, with benefit only in an exploratory epileptiform-positive subgroup, so
+      excitability control itself is not an established therapy.
+    falsify: >-
+      Factorial in an AD model: a pro-regenerative intervention with vs without excitability control
+      (e.g. low-dose levetiracetam). If regrowth-alone improves memory without worsening network
+      measures (epileptiform burden, excitotoxic markers) and the combination adds nothing, the
+      closed-loop requirement is unnecessary.
+    evidence: preclinical
+    safety: >-
+      Directly concerns seizure/excitotoxicity risk; any pro-regenerative strategy in AD should
+      monitor epileptiform activity. Levetiracetam dosing has an inverted-U - more is not better.
+      Research hypothesis, not medical advice.
+    next: "Check which catalogue regeneration ideas (remyelination, BDNF/growth-factor, reprogramming) have ever been tested with concurrent excitability readouts; specify the regrowth +/- levetiracetam factorial."
+    sources:
+      - "10.1016/j.neuron.2012.03.023"
+      - "10.1001/jamaneurol.2021.3310"
+      - "10.1016/j.neuron.2007.07.025"
+    history:
+      - date: 2026-12-07
+        note: "Created on the reversal-biology (rebuilding) night under the engineering (feedback/failure-mode) constraint. Builds on levetiracetam-hyperexcitability work; the honest limit is that AD-model aberrant sprouting is inhibitory/compensatory (Palop 2007), so the excitatory-sprouting failure mode is extrapolated from epilepsy."
