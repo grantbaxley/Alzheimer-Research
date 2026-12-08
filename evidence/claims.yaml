@@ -300,3 +300,12 @@ claims:
     checked: 2026-12-02
     verified_by_us: true
 
+  - id: sleep-traits-not-causal-mr
+    claim: Genetically-proxied sleep traits are not robustly causal for Alzheimer's disease
+    grade: B
+    effect: Two-sample MR of chronotype, insomnia, sleep duration and daytime sleepiness vs AD found little evidence of causal effects; only daytime napping was weakly protective (OR ~0.70, 95% CI 0.50-0.99, borderline, unreplicated)
+    implication: The strong observational sleep-AD associations are likely reverse causation (preclinical AD degrading sleep, plausibly via early locus-coeruleus tau) and/or confounding, not sleep causing AD. Tempers "fix sleep to prevent AD"; favours sleep as a resilience READOUT over an independent causal lever.
+    sources: [https://doi.org/10.1093/ije/dyaa183, https://doi.org/10.1002/alz.13505]
+    checked: 2026-12-08
+    verified_by_us: true
+

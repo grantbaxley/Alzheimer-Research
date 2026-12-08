@@ -2107,7 +2107,7 @@ ideas:
     created: 2026-11-02
     lens: causal-chain
     goal: understand
-    status: new
+    status: investigating
     mechanism: >-
       The one causal route this project can actually run without any restricted data is drug-target
       cis-Mendelian-randomization plus colocalization: combine an open AD GWAS with open protein/
@@ -2129,14 +2129,17 @@ ideas:
       with vs without the APOE region? If it cannot recover controls, it is not trustworthy.
     evidence: observational
     safety: "None; a computational capability on summary data. Respects the repo's no-participant-data rule."
-    next: "Assemble the open inputs (Kunkle non-proxy + Bellenguez AD GWAS; UKB-PPP + deCODE pQTL; GTEx/eQTLGen/MetaBrain) and TwoSampleMR + coloc; run known-control validation first. Needs owner go-ahead."
+    next: "Reuse the published druggable-genome MR of AD (Su 2023, JNNP) and Open Targets / AMP-AD Agora as a ready shortlist and as known-controls, rather than rebuilding from scratch; FN1 remains the first bespoke run. Needs owner go-ahead for compute/R."
     sources:
       - "10.7554/eLife.34408"
       - "10.1038/s41586-023-06592-6"
       - "10.1038/s41588-022-01024-z"
+      - "10.1136/jnnp-2023-331142"
     history:
       - date: 2026-11-02
         note: "Created on causal-chain night; operationalises the open-data causal-inference capability flagged to the owner - the project's first route to an actual causal estimate, using only summary-level data."
+      - date: 2026-12-08
+        note: "Advanced to investigating on the resilience/sleep night. A ready, reusable druggable-genome MR of AD already exists (Su 2023, JNNP, PMID 37349091: 33 candidates, 5 validated, EPHX2/SERPINB1/SIGLEC11 in blood+brain), plus Open Targets and AMP-AD Agora (Agora target metadata is open; AD Knowledge Portal participant data is DUA-gated, do not pull). Concrete scope limit found tonight: the resilience-target orexin receptors (HCRTR1/HCRTR2) are NOT instrumentable - low CNS-restricted expression, absent from plasma pQTL panels - so do not attempt an orexin-receptor MR. And the sleep-trait MR vs AD is already done and largely null (Anderson 2021), a worked example of the pipeline's value for killing reverse-causation-prone hypotheses cheaply."
   - id: menopause-timed-plasticity-window
     title: "Time regenerative interventions to menopausal stage, not chronological age"
     created: 2026-11-04
@@ -5644,3 +5647,118 @@ ideas:
     history:
       - date: 2026-12-07
         note: "Created on the reversal-biology (rebuilding) night under the engineering (feedback/failure-mode) constraint. Builds on levetiracetam-hyperexcitability work; the honest limit is that AD-model aberrant sprouting is inhibitory/compensatory (Palop 2007), so the excitatory-sprouting failure mode is extrapolated from epilepsy."
+
+  - id: sleep-resilience-is-lc-readout
+    title: "Sleep's apparent protection against AD is largely a readout of locus-coeruleus integrity (and reverse causation), not an independent causal lever"
+    created: 2026-12-08
+    lens: resilience
+    goal: understand
+    status: new
+    mechanism: >-
+      Poor slow-wave sleep tracks AD pathology, but the causal arrow is doubtful. The locus coeruleus
+      (LC) is among the very first sites of tau pathology and is the main noradrenergic regulator of
+      sleep architecture, so degrading slow-wave sleep may be downstream of early LC tauopathy rather
+      than an upstream cause. If so, "fix sleep to build resilience" targets a readout, and the real
+      resilience substrate is LC integrity itself.
+    novelty: >-
+      Reframes the heavily-pursued sleep-protects-against-AD programme as substantially LC-readout +
+      reverse causation, and names the decisive human test. The ingredients are published but have
+      never been pitted against each other in humans (sleep and LC are usually studied separately).
+    against: >-
+      Experimental acute sleep manipulations DO move CSF amyloid (Ju/Holtzman 2017; Shokri-Kojori
+      2018), so sleep has some causal role in amyloid dynamics; and a weak protective napping signal
+      survives MR. So sleep is not purely a readout - the claim is about the SIZE of its independent
+      contribution to cognitive resilience, not its total absence.
+    falsify: >-
+      In a cohort with LC neuromelanin-MRI, sleep phenotyping, pathology (amyloid/tau-PET) and
+      cognition, test whether sleep's association with cognition-given-pathology survives conditioning
+      on LC integrity. If it largely vanishes when LC is covaried, sleep is mostly a readout; if a
+      substantial LC-independent sleep effect remains, the idea is wrong.
+    evidence: observational
+    safety: "A measurement/causal-inference hypothesis; no intervention. Not medical advice."
+    next: "Find any open cohort pairing LC neuromelanin-MRI with sleep + pathology + cognition; specify the mediation/conditioning analysis. The sleep-trait MR is already null (Anderson 2021), which supports the readout reading."
+    sources:
+      - "10.1093/ije/dyaa183"
+      - "10.1097/NEN.0b013e318232a379"
+      - "10.1016/j.smrv.2022.101592"
+      - "10.1038/s43587-024-00626-y"
+      - "10.1093/brain/awx148"
+    history:
+      - date: 2026-12-08
+        note: "Created on the resilience / start-from-sleep night. Converges two subagent threads: sleep-trait MR vs AD is largely null (Anderson 2021), and LC (earliest tau site, sleep regulator) is where the resilience evidence actually sits (Jacobs-group work)."
+
+  - id: lc-integrity-as-resilience-endpoint
+    title: "Locus-coeruleus integrity as a causal-candidate resilience readout and possible group-level reversal endpoint"
+    created: 2026-12-08
+    lens: resilience
+    goal: detect
+    status: new
+    mechanism: >-
+      Unlike genetically-proxied sleep (null MR) and unlike an individual tolerance slope (not
+      identifiable, see tonight's model), LC integrity measured by neuromelanin-sensitive MRI
+      longitudinally PRECEDES cortical tau and predicts cognition, and higher LC integrity buffers
+      amyloid-related cognitive decline. As the brain's noradrenergic "gain" node, a preserved LC may
+      hold up downstream circuits despite pathology - a concrete, measurable resilience substrate.
+    novelty: >-
+      Proposes LC-NE integrity as a GROUP-level resilience endpoint that could in principle move under
+      a noradrenergic-support intervention, connecting the resilience lens to the catalogue's
+      reversal-endpoint work (the SV2A-detectability night) - a readout that is causal-candidate, not
+      just correlational.
+    against: >-
+      LC integrity might be a nonspecific readout of global neurodegeneration rather than a specific
+      resilience lever; neuromelanin-MRI is technically demanding with modest test-retest; and a
+      noradrenergic lever (e.g. atomoxetine) has cardiovascular risk and unproven cognitive benefit.
+    falsify: >-
+      Test whether LC integrity predicts cognition-given-pathology BEYOND global atrophy and total tau
+      (incremental validity). If LC adds nothing over whole-brain neurodegeneration markers, it is a
+      generic readout, not a specific resilience endpoint.
+    evidence: observational
+    safety: >-
+      Measurement hypothesis; any noradrenergic intervention carries cardiovascular and
+      neuropsychiatric risk and must not be inferred as advice. Not medical advice.
+    next: "Check whether published LC-neuromelanin-MRI resilience analyses already tested incremental validity over global atrophy/tau; list open datasets with LC-MRI."
+    sources:
+      - "10.1038/s43587-024-00626-y"
+      - "10.1186/s13195-024-01485-w"
+      - "10.1038/s41386-022-01269-6"
+      - "10.1038/s41562-019-0715-2"
+    history:
+      - date: 2026-12-08
+        note: "Created on the resilience night. LC integrity is the one resilience substrate tonight with longitudinal + resilience evidence (Johnson 2024, Pahl 2024, Ciampa 2022); the open question is incremental validity over generic neurodegeneration."
+
+  - id: amyloid-independent-tau-limitation-convergence
+    title: "The protective variants converge on limiting tau spread DESPITE amyloid (an amyloid-independent tau brake), with HSPG/LRP1 a candidate node"
+    created: 2026-12-08
+    lens: resilience
+    goal: stop
+    status: new
+    mechanism: >-
+      The two best-characterised human resilience cases stayed cognitively intact for extra decades
+      despite heavy amyloid, and both show limited TAU: APOE3-Christchurch (R136S, in the APOE region
+      that binds heparan-sulfate proteoglycans) and RELN-COLBOS (reelin gain-of-function). A candidate
+      shared node is the HSPG -> LRP1 -> APOE axis that governs tau uptake and spread, suggesting the
+      resilience lever is braking tau propagation downstream of amyloid, not clearing amyloid.
+    novelty: >-
+      Frames the resilience variants as a single actionable principle - an amyloid-independent tau
+      brake - and names HSPG/LRP1-dependent tau uptake as the druggable convergence to test, rather
+      than treating each variant as a separate curiosity.
+    against: >-
+      The convergence is speculative: reelin and APOE act through largely distinct pathways, no study
+      closes the loop from the Christchurch variant to HSPG/LRP1-dependent tau uptake, the human cases
+      are n=1 each from one kindred, and the RELN tau-phosphorylation effect was shown in knock-in
+      mice (male-specific), not measured directly in the man.
+    falsify: >-
+      In a cell/organoid tau-uptake model, test whether the APOE3-Christchurch R136S substitution
+      actually reduces HSPG/LRP1-dependent tau uptake vs APOE3. If it does not, the HSPG/LRP1 unifying
+      thread fails and the variants do not share this mechanism.
+    evidence: preclinical
+    safety: "Mechanistic research hypothesis; no intervention. Not medical advice."
+    next: "Check whether any published cell model has tested APOE3-Christchurch R136S on HSPG/LRP1-dependent tau uptake; if not, that is the decisive open experiment."
+    sources:
+      - "10.1038/s41591-019-0611-3"
+      - "10.1038/s41591-023-02318-3"
+      - "10.1038/s41586-020-2156-5"
+      - "10.1038/s41467-019-14279-8"
+    history:
+      - date: 2026-12-08
+        note: "Created on the resilience night. Convergence is a hypothesis, not established (reelin and APOE pathways only loosely meet at 'less tau spread'; microglial PLCG2/TREM2 is a separate axis); the cheapest decisive test is the Christchurch-variant tau-uptake assay."
