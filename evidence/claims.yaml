@@ -19,20 +19,20 @@ claims:
   - id: donanemab
     claim: Donanemab slows early symptomatic AD
     grade: A
-    effect: -0.67 CDR-SB over 18 months (modest); ARIA-E ~24%, ~14% with modified titration
+    effect: -0.67 CDR-SB over 18 months (modest); ARIA-E ~24%, cut to 15.6% by modified titration (TRAILBLAZER-ALZ 6) with amyloid lowering preserved
     implication: Safety is improving faster than efficacy.
-    sources: [https://pmc.ncbi.nlm.nih.gov/articles/PMC11963282/, https://ukdri.ac.uk/publications/modified-titration-donanemab-reduces-aria-risk-and-maintains-amyloid-reduction]
-    checked: 2026-10-18
+    sources: [https://pmc.ncbi.nlm.nih.gov/articles/PMC11963282/, https://doi.org/10.1016/j.tjpad.2025.100266, https://pubmed.ncbi.nlm.nih.gov/40619285/]
+    checked: 2026-12-09
     verified_by_us: false
 
   - id: semaglutide-evoke
     claim: Oral semaglutide slows early AD (EVOKE / EVOKE+)
     grade: A-null
-    effect: No CDR-SB benefit in 3,808 patients despite biomarker change; EHR studies had suggested 40-70% lower risk
-    implication: Observational repurposing signals are hypotheses, not evidence.
-    sources: [https://www.alzheimer-europe.org/news/novo-nordisk-announces-topline-results-evoke-and-evoke-trials-semaglutide-early-ad]
-    checked: 2026-10-18
-    verified_by_us: false
+    effect: Two phase-3 RCTs, 3,808 patients; CDR-SB difference -0.08 (95% CI -0.35 to 0.20, p=0.57) and +0.10 (95% CI -0.17 to 0.38, p=0.46), both null; neurofilament light rose ~5% on drug; EHR studies had suggested 40-70% lower risk
+    implication: Observational repurposing signals are hypotheses, not evidence; here the one hard neurodegeneration marker moved the wrong way.
+    sources: [https://doi.org/10.1016/S0140-6736(26)00459-9, https://pubmed.ncbi.nlm.nih.gov/41865758/]
+    checked: 2026-12-09
+    verified_by_us: true
 
   - id: solanezumab-a4
     claim: Solanezumab prevents decline in preclinical AD (A4)
@@ -267,10 +267,10 @@ claims:
   - id: bace-inhibitors
     claim: Beta-secretase inhibitors slow Alzheimer's by lowering amyloid production
     grade: A-null
-    effect: Five programmes in about 10,000 people, from preclinical to dementia; spinal-fluid amyloid-beta fell 50-90% with no benefit and early, small, reversible cognitive worsening in several trials
+    effect: Five programmes in about 10,000 people, from preclinical to dementia; spinal-fluid amyloid-beta fell 50-90% with no benefit and early, small, reversible cognitive worsening in several trials, dose-related in atabecestat EARLY
     implication: Lowering production does not help even before symptoms; the worsening is early and non-progressive, which fits effects on other enzyme targets rather than neurodegeneration.
-    sources: [https://doi.org/10.1056/NEJMoa1706441, https://pubmed.ncbi.nlm.nih.gov/30970186/, https://pubmed.ncbi.nlm.nih.gov/39320017/]
-    checked: 2026-11-26
+    sources: [https://doi.org/10.1056/NEJMoa1706441, https://pubmed.ncbi.nlm.nih.gov/30970186/, https://doi.org/10.1001/jamaneurol.2020.4857, https://pubmed.ncbi.nlm.nih.gov/39320017/]
+    checked: 2026-12-09
     verified_by_us: false
 
   - id: gingipain-inhibitor-gain

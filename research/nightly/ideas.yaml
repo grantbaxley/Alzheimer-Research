@@ -2005,6 +2005,9 @@ ideas:
     sources:
       - "10.1038/s43587-026-01204-0"
       - "10.1007/s00401-024-02721-1"
+      - "10.1016/j.neurobiolaging.2018.07.019"
+      - "10.1038/s41586-020-2247-3"
+      - "10.1212/WNL.0000000000207358"
     history:
       - date: 2026-11-01
         note: "Created on cross-domain night, spun out of the fn1-clearance-restore revisit once the 2026 paper was found to test prevention only; the staged establish-then-treat test is the decisive missing experiment."
@@ -2025,6 +2028,28 @@ ideas:
           under implausible assumptions, so it is corroborating, not primary. Spun out
           fn1-mr-causal-triage, cis-pqtl-not-rare-variant-instrument, mvmr-bbb-vs-vascular-route and
           instrument-before-animal-triage."
+      - date: 2026-12-09
+        note: >-
+          Red-team night; this is the flagship under attack. The reversal premise came out badly and
+          the prior should drop. (1) One-group risk: the mechanism AND the protective genetics are
+          essentially one programme (Kizil/Vardarajan/Mayeux, Columbia), who are founders of KVM
+          Therapeutics and inventors on related patents - a conflict to weight; no outside lab has
+          reproduced the deposition-drives-dysfunction step, and the only arm's-length genetic touch
+          (UK Biobank rs140926439) rests on 4 AD cases, unreplicated. (2) Reverse causation: fibronectin
+          is injury-induced (Howe 2018, stroke raises it; authors agnostic on cause vs result) and the
+          anchor paper's own data show Abeta42 INDUCES perivascular fibronectin - the reverse arrow. (3)
+          Vascular-not-AD: the anchor paper's own MR connected FN1 to stroke/small-vessel traits, not
+          cleanly to AD; the better-replicated APOE4-BBB mechanism is pericyte/CypA-MMP9 (Montagne 2020),
+          not fibronectin, and CSF pericyte/BBB damage tracks ageing, 'not related to AD pathologic
+          changes' (Cicognola 2023). (4) No reversal precedent, a counter-precedent: pulling the driver
+          (Abeta) out of an established basement-membrane deposit (CAA) with anti-amyloid antibody
+          DESTABILISES vessels (ARIA) rather than cleanly reversing it; the anchor paper itself shows
+          only prevention (fibronectin-null protection), never amyloid reduction, and defers the aged
+          established-pathology test to future work. Net: the narrow claim (FN1 loss-of-function
+          associates with lower risk and better barrier in e4 carriers) survives; the causal + reversible
+          + AD-specific triad does not. Kept the idea (the staged experiment is still the decisive test
+          and never-delete) but it is now low-prior and hard-gated on fn1-mr-causal-triage, which per
+          tonight's base-rate model earns its keep mainly as a KILL gate, not a confirmation."
 
   - id: target-the-leverage-node-not-the-root
     title: "Search approved drugs by the modifiable-genetics node (microglia/immune), not the causal root (amyloid)"
@@ -2058,9 +2083,24 @@ ideas:
     sources:
       - "10.1038/s41588-022-01024-z"
       - "10.1038/nature25158"
+      - "10.1038/s41586-018-0023-4"
+      - "10.1038/s41467-019-11674-z"
     history:
       - date: 2026-11-02
         note: "Created on causal-chain night; genetics (Bellenguez 2022) plus tonight's cascade model both say the causal root is not the highest-yield target - the modifiable signal is microglial/immune."
+      - date: 2026-12-09
+        note: >-
+          Red-team revisit. The decade of failed results cuts against the PAYOFF of node-prioritisation
+          even though the genetics still ranks the node high. The head-on clinical test of the node
+          failed: AL002, a TREM2 agonist, missed CDR-SB in INVOKE-2 (phase 2, N=381, NCT04592874) with
+          confirmed target engagement and microglial activation but no effect on amyloid PET or fluid
+          biomarkers - the node moved, the disease did not. Azeliragon (RAGE) failed phase-3 STEADFAST;
+          CSF1R, NLRP3 and most microglial targets have no positive AD trial (CSF1R depletion is
+          plaque-modifying only preclinically, Spangenberg 2019). And the direction is not guaranteed
+          protective: innate-immune 'training' WORSENS amyloidosis (Wendeln 2018, now cited correctly).
+          So the strategy survives as a ranking heuristic but the clinical base rate for drugging the
+          node is, so far, no better than amyloid - fold that prior into any candidate it surfaces.
+          Added the Wendeln 2018 DOI the against-text had named without citing, plus Spangenberg 2019."
 
   - id: ace-inhibitor-ad-pharmacovigilance
     title: "Test whether ACE-inhibitor use raises Alzheimer's risk (drug-target MR says lower ACE = higher risk)"
@@ -5405,13 +5445,32 @@ ideas:
       zero and deprioritises the FN1 reversal programme; a colocalizing non-null supports it.
     evidence: observational
     safety: "An open-summary-statistic analysis; no participant-level data, no DUA, no intervention. Not medical advice."
-    next: "Pull the FN1 cis-pQTL from deCODE and UKB-PPP and the Bellenguez 2022 AD GWAS, run TwoSampleMR + coloc + Steiger, and report direction, effect and colocalization."
+    next: "Pull the FN1 cis-pQTL from deCODE and UKB-PPP and the Bellenguez 2022 AD GWAS, run bidirectional TwoSampleMR + coloc + Steiger with the APOE region excluded, and compare the AD estimate against stroke/WMH/small-vessel GWAS to separate an AD-specific signal from the known vascular route."
     sources:
       - "10.1038/s41588-021-00978-w"
       - "10.1038/s43587-026-01204-0"
+      - "10.1016/j.neurobiolaging.2018.07.019"
+      - "10.1038/s41586-020-2247-3"
+      - "10.1212/WNL.0000000000207358"
     history:
       - date: 2026-12-06
         note: "Spun out of fn1-staged-reversal-test on the causal-chain night as the cheap triage that gates the animal experiment; power quantified in this night's committed model. The first concrete application of drug-target-mr-pipeline."
+      - date: 2026-12-09
+        note: >-
+          Red-team night sharpened this triage and raised its priority. The anchor group's OWN MR on
+          genetically-predicted FN1 reportedly connected it to stroke and small-vessel-disease traits,
+          not cleanly to AD - so an AD-specific null is the likely outcome and the triage may already be
+          substantially pre-answered against the AD claim. Three design upgrades: (a) run it BIDIRECTIONAL
+          and Steiger-filtered, because fibronectin is injury-reactive (Howe 2018) and the anchor paper
+          shows Abeta42 induces FN1, so a naive forward MR could be read backwards; (b) EXCLUDE the APOE
+          region, since the whole signal is framed as APOE4-conditional and APOE pleiotropy would
+          dominate; (c) run FN1 against stroke/WMH/small-vessel GWAS alongside AD, because the competing
+          replicated mechanism is vascular (Montagne 2020 pericyte/CypA-MMP9) and CSF BBB damage tracks
+          ageing not AD pathology (Cicognola 2023) - if FN1 colocalises with vascular traits but not AD,
+          the AD-specific causal claim collapses. Per tonight's base-rate/value-of-information model
+          (scripts/redteam_baserate_mr_triage_2026_12_09.py) the triage's expected value is highest as a
+          cheap kill gate: at a low observational/genetic-support prior even a positive MR leaves FN1
+          more-likely-false-than-true, while a well-powered null drives the causal posterior near zero."
 
   - id: cis-pqtl-not-rare-variant-instrument
     title: "The rare FN1 protective variant is too rare to be a standalone MR instrument - triangulate with the cis-pQTL"
@@ -5762,3 +5821,133 @@ ideas:
     history:
       - date: 2026-12-08
         note: "Created on the resilience night. Convergence is a hypothesis, not established (reelin and APOE pathways only loosely meet at 'less tau spread'; microglial PLCG2/TREM2 is a separate axis); the cheapest decisive test is the Christchurch-variant tau-uptake assay."
+
+  - id: base-rate-and-voi-screening-gate
+    title: "Score every observational/genetic-support idea by its base-rate prior and the value of a cheap kill-test, before any expensive step"
+    created: 2026-12-09
+    lens: red-team
+    goal: understand
+    status: new
+    mechanism: >-
+      Make the historical base rate an explicit input to idea selection. For an AD target whose only
+      support is observational epidemiology or genetic association, the prior that it is a real,
+      drug-modifiable, benefit-producing target is low (overall AD drug-development success was ~0.4%
+      in 2002-2012; observationally-supported repurposing is empirically ~0-for-many in RCTs - HRT
+      increased dementia in WHIMS, NSAIDs failed ADAPT, semaglutide was null in EVOKE). Treat a cheap
+      triage (e.g. a Mendelian-randomization run) as a diagnostic test with a sensitivity and
+      specificity, and compute the posterior after a positive vs null result, plus the value of
+      information of running it first. The output is a decision rule, not another hypothesis.
+    novelty: >-
+      The catalogue already uses cheap triages as gates, but never quantifies what they are worth. This
+      makes the posterior-after-triage and the expected cost saving explicit, and surfaces the
+      counter-intuitive result that at a low prior a cheap test's value is mostly in KILLING, not
+      confirming - a positive still leaves the idea more-likely-false-than-true.
+    against: >-
+      Base rates are class averages and a genuinely novel idea may not belong to the class used to set
+      its prior; test sensitivity/specificity for a late-reversal target (vs a lifelong-exposure MR)
+      are themselves uncertain; and a mechanically low prior could discourage exactly the contrarian
+      bets that occasionally pay off. The rule must inform, not veto.
+    falsify: >-
+      Apply the gate retrospectively to the catalogue's own observational/genetic-support ideas and to
+      the public record of such AD programmes. If ideas that passed a cheap positive triage went on to
+      succeed clinically at no higher a rate than those that did not - i.e. the triage carried no
+      information - the screening gate adds nothing and should be dropped.
+    evidence: none
+    safety: "A decision-analysis method on public summary data; no participant data, no intervention. Not medical advice."
+    next: "Formalise the scoring in the committed model (scripts/redteam_baserate_mr_triage_2026_12_09.py) and apply it first to fn1-mr-causal-triage; record each idea's prior, the triage's assumed operating characteristics, and the posterior under each outcome."
+    sources:
+      - "10.1186/alzrt269"
+      - "10.1016/S0140-6736(26)00459-9"
+      - "10.1001/jama.289.20.2651"
+      - "10.1056/NEJMoa1706441"
+    history:
+      - date: 2026-12-09
+        note: "Created on the red-team night, directly from the pick's base-rate question. Operationalises the committed Bayesian value-of-information model: at a ~5% prior a positive MR raises FN1's posterior to only ~30% (causal test), a null drives it to ~1%, and MR-first cuts expensive experiments several-fold - so the triage earns its keep as a kill gate."
+
+  - id: genetics-gives-the-node-not-the-sign
+    title: "Before drugging a genetically-nominated AD node, check whether the genetics constrains the SIGN of the therapeutic effect at all"
+    created: 2026-12-09
+    lens: red-team
+    goal: understand
+    status: new
+    mechanism: >-
+      A GWAS association tells you a gene modifies RISK; it does not tell you which DIRECTION of
+      pharmacological perturbation helps, or by how much. The two can even oppose. The last decade is
+      full of nodes that were genetically or mechanistically nominated, engaged by a drug, and then
+      failed or worsened: TREM2 is a strong risk gene yet the agonist AL002 moved the node with zero
+      clinical or biomarker benefit (INVOKE-2); BACE inhibitors lowered amyloid 50-90% with no benefit
+      and dose-related cognitive WORSENING (atabecestat EARLY); innate-immune 'training' worsened
+      amyloidosis in mice (Wendeln 2018). The proposal: for any node-targeting idea, write down the
+      predicted sign of the clinical effect and the explicit argument that the chosen direction
+      (agonism vs antagonism, raise vs lower) is the protective one - and flag ideas where the genetics
+      is silent on sign as under-specified until that argument exists.
+    novelty: >-
+      Separates direction-of-RISK (what GWAS gives) from direction-of-RESPONSE (what a drug needs),
+      and makes the sign an explicit, checkable field rather than an unstated assumption - a distinction
+      the failure record keeps punishing but the catalogue does not currently enforce.
+    against: >-
+      For some targets the sign is obvious and the check is busywork; Mendelian randomization and
+      perturbation genetics can sometimes recover direction (e.g. loss-of-function vs gain variants),
+      so 'genetics is silent on sign' is not universally true; and the rule risks over-penalising ideas
+      whose sign is merely hard, not unknowable.
+    falsify: >-
+      Collect node-targeting AD programmes where the drug's direction was chosen without a
+      sign-constraining genetic/mechanistic argument, and those where it was. If the former did not
+      fail or reverse more often than the latter, the sign-check predicts nothing and is not worth
+      enforcing.
+    evidence: none
+    safety: "A methods/appraisal rule; no intervention. Not medical advice."
+    next: "Add a one-line 'predicted sign + why this direction' note to node-targeting ideas (starting with target-the-leverage-node-not-the-root); where the genetics cannot constrain sign, say so and down-weight accordingly."
+    sources:
+      - "10.1038/s41586-018-0023-4"
+      - "10.1056/NEJMoa1706441"
+      - "10.1001/jamaneurol.2020.4857"
+      - "10.1056/NEJMoa1812840"
+    history:
+      - date: 2026-12-09
+        note: "Created on the red-team night from the pick's READOUT-vs-TARGET and inverse-dose questions. The through-line of AL002, the BACE class and Wendeln is that engaging a real risk node in the wrong direction (or at the wrong stage) does nothing or harms - risk-direction is not response-direction."
+
+  - id: nvu-aria-risk-stratifier-panel
+    title: "Turn the neurovascular/ARIA liability into a pre-treatment stratifier that widens the anti-amyloid therapeutic window"
+    created: 2026-12-09
+    lens: red-team
+    goal: slow
+    status: new
+    mechanism: >-
+      ARIA (amyloid-related imaging abnormalities) is the dose-limiting toxicity of anti-amyloid
+      antibodies and is already partly controllable: APOE4 genotype grades the risk steeply (ARIA-E
+      5.4% in non-carriers vs 32.6% in homozygotes on lecanemab), baseline MRI excludes high-risk
+      features (microbleeds, siderosis), and simply moving one donanemab titration step cut ARIA-E from
+      24.2% to 15.6% with amyloid lowering preserved. What does NOT yet exist is a validated,
+      prospectively-tested MULTIVARIABLE pre-treatment risk model combining genotype, imaging and
+      fluid/vascular-integrity markers. Build and validate one from open data, then use it to
+      personalise titration and selection - converting the neurovascular unit from the site of toxicity
+      into a controllable variable that lets more patients tolerate a disease-modifying dose.
+    novelty: >-
+      Reframes the BBB/neurovascular biology (including fibronectin, whose defensible role may be as a
+      marker of barrier fragility rather than a therapeutic target) from a failed drug target into an
+      ARIA-risk STRATIFIER - a de-risked, already-partly-real use, rather than another amyloid-lowering
+      bet.
+    against: >-
+      Current validated stratifiers are only APOE4 + microbleed burden + titration schedule; richer
+      BBB/vascular biomarkers (DCE-MRI permeability, CSF Qalb, plasma markers) are exploratory with no
+      prospectively-validated model, and building one needs harmonised multi-cohort data under DUA that
+      this project does not hold. It could also simply recapitulate APOE4 and add little.
+    falsify: >-
+      In open or published trial-level data, test whether candidate baseline NVU/BBB markers predict
+      ARIA beyond APOE4 genotype and microbleed count. If they add no discrimination over those two,
+      the richer panel is unjustified and titration/genotype remain the whole story.
+    evidence: observational
+    safety: >-
+      A stratification/safety-management idea built on published trial data; any clinical use is a
+      physician decision under the drugs' Appropriate Use Recommendations. Not medical advice.
+    next: "Assemble published trial-level ARIA rates by APOE genotype, titration schedule and baseline imaging, and test whether any openly-reported baseline vascular marker adds predictive value over APOE4 + microbleed count."
+    sources:
+      - "10.1056/NEJMoa2212948"
+      - "10.1001/jama.2023.13239"
+      - "10.1016/j.tjpad.2025.100266"
+      - "10.14283/jpad.2023.30"
+      - "10.1038/s41586-020-2247-3"
+    history:
+      - date: 2026-12-09
+        note: "Created on the red-team night from the pick's 'can a liability become a controllable stratifier?' question. APOE4 genotyping, microbleed-based MRI screening and modified titration (TRAILBLAZER-ALZ 6) already work; the open gap is a validated multivariable pre-treatment NVU/BBB risk model, and it gives the FN1/BBB biology a constructive home as a fragility marker rather than a drug target."
