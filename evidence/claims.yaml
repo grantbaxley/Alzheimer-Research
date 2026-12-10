@@ -25,6 +25,15 @@ claims:
     checked: 2026-12-09
     verified_by_us: false
 
+  - id: donanemab-durability-after-stopping
+    claim: Amyloid reaccumulates slowly after donanemab is stopped at clearance, with clinical benefit persisting
+    grade: C
+    effect: Treat-to-clearance design; >75% still cleared 76 weeks after starting; modeled reaccumulation ~2.4-2.8 Centiloids/year; 3-year CDR-SB benefit persisted vs external ADNI control even when dosing stopped by week 52
+    implication: Consistent with pushing amyloid below a self-reinforcing threshold, but durability rests on sponsor modeling and external (non-randomized) controls, not a within-trial off-drug arm.
+    sources: [https://doi.org/10.1056/NEJMoa2100708, https://doi.org/10.1002/alz.70491, https://doi.org/10.1016/j.tjpad.2025.100446]
+    checked: 2026-12-10
+    verified_by_us: true
+
   - id: semaglutide-evoke
     claim: Oral semaglutide slows early AD (EVOKE / EVOKE+)
     grade: A-null

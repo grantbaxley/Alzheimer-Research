@@ -2214,13 +2214,27 @@ ideas:
       The timing hypothesis is testable with imaging/biomarkers before any intervention; any estrogen
       or regenerative intervention carries real risk and must be gated by trial safety. Not medical
       advice.
-    next: "Check whether existing menopause-imaging cohorts (open summary level) report stage-resolved plasticity markers; specify a stage-vs-age analysis."
+    next: "Specify the two-sided-window test (idea two-sided-reversible-window-interaction-test): in an open longitudinal cohort, test whether cognitive stability/recovery needs BOTH a high plasticity proxy (NPTX2/BDNF, or menopausal stage) AND a low neurodegeneration proxy (NfL, entorhinal volume) - a plasticity x neurodegeneration interaction, not either alone."
     sources:
       - "10.1038/s41598-021-90084-y"
       - "10.1001/jamaneurol.2017.2188"
+      - "10.1523/JNEUROSCI.19-14-05792.1999"
+      - "10.1523/JNEUROSCI.16-14-04491.1996"
     history:
       - date: 2026-11-04
         note: "Created on the reversal-biology / women night; turns the menopause-AD link into a timing-of-repair hypothesis with a stage-vs-age falsification test."
+      - date: 2026-12-10
+        note: >-
+          Inversion night (combine-two-ideas constraint). Fused this timing idea with the
+          irreversible-floor thread (restore-before-the-floor / reversible-ceiling-staging) into a
+          two-sided reversible window: the OPENING end is a plasticity state (estrogen-gated adult
+          neurogenesis, Tanapat 1999; the menopausal metabolic rebound, Mosconi 2021) and the CLOSING
+          end is irreversible neuron loss (entorhinal layer-II loss already profound at CDR 0.5,
+          Gomez-Isla 1996; neuron loss exceeds tangle burden, Gomez-Isla 1997). Honest caveat that
+          reframes the idea: the opening end is still hypothetical (no demonstrated time-boxed human
+          repair state), and the entorhinal floor is laid down so early that window and floor may
+          OVERLAP rather than sit in sequence - so a stage-vs-age test alone is not enough; it must be a
+          plasticity x neurodegeneration INTERACTION. Spun out two-sided-reversible-window-interaction-test."
   - id: x-escape-oligodendrocyte-reversal-triage
     title: "Triage open AD omics for X-escape / oligodendrocyte-reactivation genes as a female-specific repair lever"
     created: 2026-11-04
@@ -5951,3 +5965,186 @@ ideas:
     history:
       - date: 2026-12-09
         note: "Created on the red-team night from the pick's 'can a liability become a controllable stratifier?' question. APOE4 genotyping, microbleed-based MRI screening and modified titration (TRAILBLAZER-ALZ 6) already work; the open gap is a validated multivariable pre-treatment NVU/BBB risk model, and it gives the FN1/BBB biology a constructive home as a fragility marker rather than a drug target."
+
+  - id: two-sided-reversible-window-interaction-test
+    title: "The reversible window is bounded at BOTH ends: test a plasticity x neurodegeneration interaction, not stage-vs-age alone"
+    created: 2026-12-10
+    lens: inversion
+    goal: reverse
+    status: new
+    mechanism: >-
+      Combination of menopause-timed-plasticity-window (there is a transiently-open plasticity state) and
+      restore-before-the-floor / reversible-ceiling-staging (irreversible neuron loss sets a floor). For
+      cognition to improve AND STAY improved, two things must hold at once: a reversible deficit must be
+      the thing limiting function (synapse/metabolic loss, the major correlate of cognition - Terry 1991 -
+      and present early - Scheff 2006/2007; in-principle re-growable - Roy 2016, mouse engram), AND the
+      irreversible floor must not yet dominate (entorhinal layer-II loss is profound by CDR 0.5 -
+      Gomez-Isla 1996 - and neuron loss exceeds tangle burden - Gomez-Isla 1997). So recovery should occur
+      only in the HIGH-plasticity AND LOW-neurodegeneration quadrant - a statistical interaction, testable
+      on open longitudinal data without any intervention.
+    novelty: >-
+      Turns two separate catalogue ideas (an opening boundary and a closing boundary) into a single
+      two-sided-window hypothesis with a specific interaction test, and replaces the weaker stage-vs-age
+      framing - which cannot distinguish a real window from age confounding - with a plasticity-by-floor
+      interaction that can.
+    against: >-
+      The opening boundary (a time-boxed human repair state) is not demonstrated; the entorhinal floor is
+      laid down so early it may OVERLAP the window rather than follow it, so there may be no clean
+      both-ends-open period; plasticity proxies (NPTX2, BDNF, SV2A) and floor proxies (NfL, entorhinal
+      volume) are imperfect and partly correlated, so an interaction could be masked or spurious.
+    falsify: >-
+      In an open cohort with repeated episodic-memory testing, regress memory change on (plasticity proxy)
+      x (neurodegeneration proxy). A significant interaction with stability/recovery confined to the
+      high-plasticity + low-NfL quadrant supports the two-sided window; a flat or additive model with no
+      interaction kills it. Build and dry-run on alzres.synthetic before any DUA cohort.
+    evidence: observational
+    safety: >-
+      An open-data analysis; no intervention. Any eventual timing of a regenerative therapy carries its
+      own risk and must be gated by trial safety. Not medical advice.
+    next: "Draft the interaction-analysis pipeline on alzres.synthetic: plasticity proxy (NPTX2/BDNF or menopausal stage) x floor proxy (NfL, entorhinal volume) predicting episodic-memory change; check which open cohorts report these summary-level."
+    sources:
+      - "10.1002/ana.410300410"
+      - "10.1016/j.neurobiolaging.2005.09.012"
+      - "10.1523/JNEUROSCI.16-14-04491.1996"
+      - "10.1002/ana.410410106"
+      - "10.1038/nature17172"
+      - "10.7554/eLife.23798"
+      - "10.1038/s41598-021-90084-y"
+    history:
+      - date: 2026-12-10
+        note: "Created on the inversion night by combining menopause-timed-plasticity-window with the irreversible-floor thread. The contribution is the interaction test: a two-sided window predicts recovery only where plasticity is high AND neurodegeneration low, which stage-vs-age alone cannot show. Floor citations (Terry 1991, Gomez-Isla 1996/1997, Scheff 2006) and the synapse-regrowth principle (Roy 2016, mouse) verified this session."
+
+  - id: overshoot-reversal-dosing-and-basin-readout
+    title: "If pathology is bistable, reversal needs OVERSHOOT below the basin boundary - and the post-stop reaccumulation slope reads out whether you crossed it"
+    created: 2026-12-10
+    lens: inversion
+    goal: reverse
+    status: new
+    mechanism: >-
+      Combination of vascular-bistability-hysteresis (a self-reinforcing collapse reverses only if the
+      driver is pushed BELOW where it collapsed) and reaccumulation-slope-readout / treat-to-target. AD
+      pathology is demonstrably self-reinforcing (prion-like seeding - Jucker 2013; autocatalytic
+      secondary nucleation of Abeta42 - Cohen/Knowles 2013; replication-limited tau in vivo - Meisl 2021).
+      If that self-reinforcement makes the system bistable, then clearing to a target and stopping only
+      'sticks' if clearance crossed the unstable basin boundary; a shallow clear relaxes back. Tonight's
+      model (scripts/bistable_overshoot_reversal_2026_12_10.py) shows the final state depends on the STOP
+      LEVEL vs the boundary, not treatment duration, and that the post-stop reaccumulation slope reads out
+      which basin you are in. Donanemab's stop-when-cleared design is exactly this experiment.
+    novelty: >-
+      Reframes 'treat to target then stop' as a hysteresis probe and names a concrete readout (post-stop
+      reaccumulation slope and its depth-dependence) that would distinguish a real basin from a sharp
+      threshold - fusing the vascular bistability idea with the amyloid reaccumulation-slope idea into one
+      testable dosing principle.
+    against: >-
+      Genuine bistability in AD is so far theoretical, not shown in vivo; the donanemab reaccumulation
+      figures (~2.4-2.8 CL/yr) are sponsor-modeled with external controls, not a randomized off-drug arm;
+      reaccumulation is nonzero and near the natural accrual rate, which is as consistent with a slow
+      monostable refill as with a basin; and amyloid may be the wrong state variable (tau or the network
+      may hold the memory).
+    falsify: >-
+      Against achieved-clearance depth, test whether post-stop amyloid trajectories are BIMODAL (two
+      clusters: stays-low vs refills) rather than a smooth gradient, and whether reaching the same
+      Centiloid by deep-clear-then-stop vs maintained-partial gives different off-treatment slopes
+      (path-dependence). No bimodality and no path-dependence means monostable - a sharp threshold, not a
+      basin - and the overshoot framing is unnecessary.
+    evidence: preclinical
+    safety: >-
+      A dosing/dynamics hypothesis analysed on trial-level and modeled data; deeper amyloid lowering
+      raises ARIA risk, so any overshoot strategy is safety-gated. Not medical advice.
+    next: "Re-analyse open donanemab/lecanemab trial-level data for bimodality of post-stop amyloid trajectories at matched achieved Centiloid, and for depth-dependent reaccumulation slope; compare against the model's stop-level-vs-slope map."
+    sources:
+      - "10.1038/nature12481"
+      - "10.1073/pnas.1218402110"
+      - "10.1126/sciadv.abh1448"
+      - "10.1056/NEJMoa2100708"
+      - "10.1002/alz.70491"
+      - "10.1016/j.tjpad.2025.100446"
+      - "10.1001/jamaneurol.2022.2793"
+    history:
+      - date: 2026-12-10
+        note: "Created on the inversion night by combining vascular-bistability-hysteresis with reaccumulation-slope-readout. Modeled tonight: in a bistable load system, reversal sticks only if the stop level crosses the basin boundary (overshoot), and the post-stop slope is the readout. Honest limit from the bistability research: self-reinforcement is well established (Jucker 2013, Cohen 2013, Meisl 2021) but true bistability is theoretical; donanemab reaccumulation (~2.4-2.8 CL/yr) is sponsor-modeled, so bimodality/path-dependence at matched exposure is the missing discriminator."
+
+  - id: basin-vs-threshold-signature-test
+    title: "Tell a true alternative-stable-state basin from a sharp monotone collapse using bimodality-at-matched-exposure and path-dependence"
+    created: 2026-12-10
+    lens: inversion
+    goal: understand
+    status: new
+    mechanism: >-
+      Combination of regime-shift-trial-signatures and distance-to-tipping-point-signal. The catalogue
+      repeatedly invokes 'points of no return' and 'tipping points', but a sharp monotone collapse (a
+      threshold biomarker) and a true alternative-stable-state basin (with hysteresis) demand different
+      interventions and are routinely conflated. The complex-systems literature gives the discriminators:
+      critical slowing down (rising variance/autocorrelation, flickering) flags an APPROACHING transition
+      (Scheffer 2009, 2012; empirically Wang 2012), but only BIMODALITY of the state at MATCHED driver
+      level plus PATH-DEPENDENT recovery (a hysteresis loop) establish a genuine basin (Scheffer &
+      Carpenter 2003). Apply these as explicit tests to AD progression markers.
+    novelty: >-
+      Imports the ecology discriminators as a concrete appraisal tool for AD 'tipping point' claims, and
+      notes the honest gap: critical-slowing-down has essentially never been MEASURED in longitudinal
+      human AD (only framed conceptually, Harris/De Strooper 2020). Fuses the trial-signature idea with
+      the distance-to-tipping-point idea into one test battery.
+    against: >-
+      AD longitudinal series are short, sparse and noisy, so variance/autocorrelation estimates are weak;
+      matched-exposure comparisons need a well-defined driver (amyloid? tau?) that may not be the state
+      variable; bimodality can arise from mixed subtypes rather than true bistability, so the test can
+      mislead if strata are not controlled.
+    falsify: >-
+      In open longitudinal biomarker data, test for bimodality of a candidate state at matched driver
+      level and for path-dependent recovery. If neither signature appears where a 'point of no return' is
+      claimed, that point is a sharp threshold, not a basin, and bistability-specific strategies (e.g.
+      overshoot dosing) are unwarranted there.
+    evidence: observational
+    safety: "A methods/appraisal analysis on open summary data; no intervention. Not medical advice."
+    next: "Pick one catalogue 'point of no return' (vascular or amyloid) and specify the two-signature test (bimodality at matched exposure; path-dependent recovery) on an open longitudinal dataset; dry-run on alzres.synthetic."
+    sources:
+      - "10.1038/nature08227"
+      - "10.1126/science.1225244"
+      - "10.1016/j.tree.2003.09.002"
+      - "10.1038/nature11655"
+      - "10.1016/j.neuron.2020.06.005"
+    history:
+      - date: 2026-12-10
+        note: "Created on the inversion night by combining regime-shift-trial-signatures with distance-to-tipping-point-signal. The discriminators (bimodality at matched driver level + path-dependence; critical slowing down only flags approach) are from Scheffer 2009/2012 and Scheffer & Carpenter 2003 (all verified; corrected the floated wrong PMID for Scheffer 2012 to 23087241). Honest gap: CSD is essentially unmeasured in human AD (Harris/De Strooper 2020 is conceptual)."
+
+  - id: reversal-value-of-information-ledger
+    title: "Rank reversal/repair bets on one scale: months-of-benefit x probability-real / dollar"
+    created: 2026-12-10
+    lens: inversion
+    goal: understand
+    status: new
+    mechanism: >-
+      Combination of months-per-dollar-ledger and base-rate-and-voi-screening-gate. Working backwards from
+      'what is worth doing', score each candidate on (expected months of preserved independence) x
+      (probability the effect is real, seeded by the base-rate prior) / (dollar cost). Approved anchors
+      give real numbers: lecanemab ~10 months IADL independence (modeled, CI 4-18) at ~$26,500/yr;
+      donanemab ~13 months (low/medium-tau subgroup, CI 6-24) at ~$32,000 first year (Hartz 2025 modeled
+      estimates; van Dyck 2023; Sims 2023), with cost-effectiveness already judged marginal-to-poor at list
+      price (Nguyen 2024; ICER 2023). The ledger makes candidate repurposing/reversal bets comparable to
+      these anchors and to each other.
+    novelty: >-
+      Fuses the months-per-dollar ledger with the base-rate screening gate so that probability-real is not
+      an afterthought but an explicit multiplier seeded by the historical AD base rate, and anchors the
+      scale to the only approved disease-modifying numbers available - making 'is this bet worth it?'
+      quantitative rather than rhetorical.
+    against: >-
+      Months-of-benefit for the anchors are themselves modeled (single-center cohort with trial effects
+      applied, Hartz 2025), not measured durability; probability-real from a base rate is a class average
+      that a genuinely novel mechanism may beat; and a pure cost-effectiveness lens can under-weight
+      learning value (a cheap decisive null is worth more than its months-of-benefit suggests).
+    falsify: >-
+      Apply the ledger to the catalogue's live reversal ideas and to the approved anchors. If its ranking
+      does not change which bets we prioritise versus an unweighted list - i.e. probability-real and
+      dollar cost carry no decision-relevant information - the ledger adds nothing and should be dropped.
+    evidence: none
+    safety: "A decision-analysis method on public cost/effect numbers; no participant data, no intervention. Not medical advice."
+    next: "Build the ledger as a small table: for each live reversal idea and the two approved anchors, record months-of-benefit (or 'learning value' for triages), a base-rate-seeded probability-real, and dollar/analyst cost; rank and inspect what moves."
+    sources:
+      - "10.1002/trc2.70033"
+      - "10.1056/NEJMoa2212948"
+      - "10.1001/jama.2023.13239"
+      - "10.1212/WNL.0000000000209218"
+      - "10.1186/alzrt269"
+    history:
+      - date: 2026-12-10
+        note: "Created on the inversion night by combining months-per-dollar-ledger with base-rate-and-voi-screening-gate. Anchored to approved-drug numbers verified this session (Hartz 2025 ~10-13 months IADL independence; Nguyen 2024 cost-effectiveness marginal at list price). Honest limit: the months-of-benefit are modeled (Hartz applied trial effects to a single-center cohort), so the ledger's anchors carry their own uncertainty."
