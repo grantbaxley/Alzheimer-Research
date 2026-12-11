@@ -318,3 +318,20 @@ claims:
     checked: 2026-12-08
     verified_by_us: true
 
+  - id: healthy-adherer-bias
+    claim: Adherence behaviour alone can manufacture a large apparent health benefit (healthy-adherer bias)
+    grade: A
+    effect: Meta-analysis of 21 studies (46,847 people; 8 placebo arms, 19,633) - good vs poor adherence to PLACEBO gave OR 0.56 (95% CI 0.43-0.74) for mortality; founding natural experiment the Coronary Drug Project (1980) - placebo good-adherers ~15% vs poor-adherers ~28% 5-year mortality after adjustment. A protective RR ~0.56 corresponds to a VanderWeele-Ding benchmark E-value ~1.79.
+    implication: Observational repurposing signals with a protective HR of 0.85-0.90 (E-value < 1.79) are explainable by healthy-adherer bias alone. Triage claims-based leads with the E-value against this benchmark, and read the claims-vs-Mendelian-randomization gap as the bias size, before pursuing them.
+    sources: [https://doi.org/10.1136/bmj.38875.675486.55, https://pubmed.ncbi.nlm.nih.gov/6999345/, https://doi.org/10.7326/M16-2607]
+    checked: 2026-12-11
+    verified_by_us: true
+
+  - id: levetiracetam-hope4mci
+    claim: Low-dose levetiracetam (AGB101) did not slow MCI due to AD on its primary endpoint
+    grade: A-null
+    effect: The pivotal HOPE4MCI RCT missed its primary endpoint (CDR-SB difference -0.10, not significant); only an exploratory APOE4-non-carrier subgroup showed slowed entorhinal-cortex atrophy. An earlier phase II (Bakker 2012) had normalized hippocampal hyperactivity and improved memory in amnestic MCI.
+    implication: The entorhinal-hyperexcitability repurposing lever failed its pivotal clinical test; any revival rests on a post-hoc APOE4-non-carrier / EC-atrophy signal that must be confirmed prospectively before it is believed.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/38356475/, https://pubmed.ncbi.nlm.nih.gov/39748842/, https://pubmed.ncbi.nlm.nih.gov/22578498/]
+    checked: 2026-12-11
+    verified_by_us: true

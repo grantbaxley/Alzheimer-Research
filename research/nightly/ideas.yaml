@@ -2240,7 +2240,7 @@ ideas:
     created: 2026-11-04
     lens: reversal-biology
     goal: reverse
-    status: new
+    status: parked
     mechanism: >-
       In aged female mice the normally silent second X chromosome partially reactivates in the
       hippocampus, and a reactivated X-escapee (Plp1) expressed in oligodendrocytes improved cognition
@@ -2261,7 +2261,13 @@ ideas:
       Everything load-bearing is mouse; human X-reactivation in aged brain is unproven; expression
       associations are not causal; oligodendrocyte/myelin benefits in AD may cap at imaging markers
       (prior nights: structural-marker benefit often fails to reach clinical endpoints). PLP1 is also
-      an autoimmune/overexpression-toxicity antigen, so "more PLP1" is not obviously safe.
+      an autoimmune/overexpression-toxicity antigen, so "more PLP1" is not obviously safe. Repurposing
+      cross-check (2026-12-11) hardens the against: all three load-bearing papers (Gadek 2025 Sci Adv
+      10.1126/sciadv.ads8169; Abdulai-Saiku 2025 Nature; Davis/Dubal 2020 Sci Transl Med) are from one
+      lab (Dubal, UCSF) with no independent replication found; the human corroboration in Gadek is
+      PARAHIPPOCAMPAL (not hippocampal) tissue; the Plp1 cognitive benefit was mixed by sex/test
+      (Y-maze both sexes, Morris water maze males only); and all of it is healthy-aging mice - the
+      authors state AD models are UNTESTED.
     falsify: >-
       If female resilient (non-decliner) AD brains show NO enrichment of X-escape / PLP1-axis
       oligodendrocyte expression versus matched female decliners in open datasets, drop it. If the
@@ -2274,9 +2280,13 @@ ideas:
     next: "Scope an X-escape + oligodendrocyte-reactivation gene list against AMP-AD Agora target nominations and sex-stratified expression; define the resilient-vs-decliner contrast."
     sources:
       - "10.1038/s41586-024-08457-y"
+      - "10.1126/sciadv.ads8169"
+      - "https://pubmed.ncbi.nlm.nih.gov/32848093/"
     history:
       - date: 2026-11-04
         note: "Created on the reversal-biology / women night; the night's most surprising finding (aging reactivates the silent second X; a myelin escapee improves cognition in mice) turned into an open-data in-silico screen. Mouse-grounded; human causal data absent."
+      - date: 2026-12-11
+        note: "Revisited on the repurposing night (constraint: earliest-affected regions). A dedicated cross-check verified all three identifiers (Gadek 2025 10.1126/sciadv.ads8169; Abdulai-Saiku 2025 10.1038/s41586-024-08457-y; Davis/Dubal 2020, PMID 32848093) and found the whole thesis traces to ONE lab (Dubal, UCSF) with no independent replication, human support only in parahippocampal tissue, mixed sex/test cognitive benefit, and no AD model. Status new->parked: still a cheap in-silico look, demoted until an independent lab or AD-model result appears. No open/AI project (Agora/Open Targets, co-scientist, Biomni, Robin, TxGNN) was found nominating an X-escape/myelin AD target."
   - id: silent-engram-recoverable-window
     title: "Stage AD by silenced-but-alive vs dead engrams to define the only window reversal theory allows"
     created: 2026-11-04
@@ -6148,3 +6158,187 @@ ideas:
     history:
       - date: 2026-12-10
         note: "Created on the inversion night by combining months-per-dollar-ledger with base-rate-and-voi-screening-gate. Anchored to approved-drug numbers verified this session (Hartz 2025 ~10-13 months IADL independence; Nguyen 2024 cost-effectiveness marginal at list price). Honest limit: the months-of-benefit are modeled (Hartz applied trial effects to a single-center cohort), so the ledger's anchors carry their own uncertainty."
+
+  - id: lc-accelerant-repurposing-moclobemide
+    title: "Block the locus-coeruleus noradrenergic accelerant (MAO-A/NET) with an approved drug to slow tau spread from the origin"
+    created: 2026-12-11
+    lens: repurposing
+    goal: slow
+    status: new
+    mechanism: >-
+      The locus coeruleus (LC) carries the first tau pretangles, before cortical disease (Braak 2011,
+      PMID 21170538). The druggable arm there is the noradrenergic accelerant: MAO-A oxidizes
+      norepinephrine to DOPEGAL, which activates asparagine endopeptidase (AEP/LGMN) to cleave tau at
+      N368 into a seed-competent fragment (Kang/Ye 2020, JCI, 10.1172/JCI130513). Two approved drugs hit
+      this arm: atomoxetine (NET inhibitor) lowered CSF total-tau and pTau181 with no effect on amyloid
+      in an exploratory phase II (Levey 2022, Brain, n=39, PMID 34919634); moclobemide (a reversible
+      MAO-A inhibitor approved in the EU/Canada for depression) inhibits the DOPEGAL-generating enzyme
+      itself but is UNTESTED in AD. Hypothesis: giving a cheap, approved accelerant-blocker at the
+      earliest (pretangle) stage slows tau spread out of the LC, read out as plasma/CSF pTau, not as
+      cognition.
+    novelty: >-
+      Pairs the specific LC origin-mechanism (MAO-A->DOPEGAL->AEP->tau-N368) with a concrete approved
+      non-NET agent (moclobemide) that no AD program has tried; LC-noradrenergic repurposing attention
+      has gone to NET (atomoxetine) and alpha-2 (guanfacine) agents, not to MAO-A inhibition at the
+      enzyme that starts the cascade.
+    against: >-
+      The DOPEGAL/AEP/tau-N368 axis is essentially single-lab (Ye, Emory) and MAO-A-isoform-specific; the
+      LC target is timing/mechanistic, NOT genetically supported (no LC-specific AD risk locus);
+      atomoxetine's signal was exploratory and biomarker-only (n=39); MAO-A inhibition carries
+      tyramine and serotonergic-interaction risk in an elderly polypharmacy population; and prior nights
+      show biomarker wins routinely fail to reach cognition.
+    falsify: >-
+      If a selective MAO-A inhibitor (moclobemide) does not lower plasma/CSF pTau or AEP-cleaved tau-N368
+      in a short pretangle-stage biomarker trial, the accelerant-blocking rationale is dead. If
+      atomoxetine's pTau drop does not replicate in an adequately powered sample, the NET arm dies too.
+    evidence: preclinical
+    safety: >-
+      Moclobemide and atomoxetine are approved drugs with known profiles, but MAO-A inhibition carries
+      tyramine ("cheese reaction") and serotonergic-interaction risk; any use would be a monitored trial,
+      never self-medication. Research hypothesis, not medical advice.
+    next: "Draft a pretangle-stage biomarker trial concept: approved MAO-A inhibitor (moclobemide) vs placebo, primary = change in plasma pTau217 / CSF AEP-cleaved tau-N368, enriched for LC-integrity (neuromelanin MRI); first check moclobemide CNS penetration and any existing AD registry entries."
+    sources:
+      - "10.1172/JCI130513"
+      - "https://pubmed.ncbi.nlm.nih.gov/34919634/"
+      - "https://pubmed.ncbi.nlm.nih.gov/21170538/"
+    history:
+      - date: 2026-12-11
+        note: "Created on the repurposing night under the earliest-region constraint (LC). Load-bearing identifiers verified this session (Kang/Ye 2020 DOPEGAL->AEP->tau-N368 10.1172/JCI130513; Levey 2022 atomoxetine phase II PMID 34919634; Braak 2011 LC PMID 21170538). The honest limit is that the origin-mechanism is single-lab and the one human signal is exploratory biomarker-only."
+
+  - id: ec-hyperexcitability-levetiracetam-enrichment
+    title: "Re-test low-dose levetiracetam for entorhinal AD as an APOE4-non-carrier, EC-atrophy-primary enrichment trial"
+    created: 2026-12-11
+    lens: repurposing
+    goal: slow
+    status: new
+    mechanism: >-
+      The entorhinal cortex (EC-II) is where neurofibrillary tangles first appear (Braak 1991, PMID
+      1759558) and where neuron loss is earliest and most severe (Gomez-Isla 1996, PMID 8699259). The
+      druggable accelerant there is early network hyperexcitability: low-dose levetiracetam normalized
+      hippocampal hyperactivity and improved memory in amnestic MCI (Bakker 2012, Neuron, PMID 22578498).
+      But the pivotal HOPE4MCI RCT of AGB101 (low-dose levetiracetam ER) MISSED its primary (CDR-SB
+      difference -0.10, not significant; PMID 38356475); only an EXPLORATORY APOE4-non-carrier subgroup
+      showed slowed entorhinal-cortex atrophy (PMID 39748842). Hypothesis: the EC-excitability lever
+      works only where EC vulnerability is excitability-driven rather than APOE-lipid-driven, so the
+      honest re-test is a prospective APOE4-non-carrier-enriched trial with an EC-atrophy / network
+      primary endpoint, not global CDR-SB.
+    novelty: >-
+      Reframes a failed pivotal trial as a wrong-subgroup / wrong-endpoint problem and specifies the exact
+      enrichment (APOE4 non-carriers) and readout (EC atrophy + task-fMRI hyperactivity) the post-hoc
+      signal implies - turning a negative result into a falsifiable enrichment design instead of
+      abandoning the mechanism.
+    against: >-
+      This is textbook post-hoc subgroup rescue of a negative primary - exactly the base-rate trap the
+      red-team gate warned about; APOE4 non-carriers were a minority of the trial, so the subgroup is
+      underpowered and multiplicity-inflated; CDR-SB -0.10 ns is a real miss; and EC-atrophy slowing is a
+      structural-marker win that may never reach cognition. The prior should stay skeptical.
+    falsify: >-
+      Pre-register an APOE4-non-carrier-enriched trial with EC atrophy as primary; if levetiracetam does
+      not slow EC atrophy prospectively in that subgroup, the mechanism is not clinically actionable and
+      the idea dies. If the effect appears equally in APOE4 carriers, the enrichment rationale is wrong.
+    evidence: RCT
+    safety: >-
+      Levetiracetam is a widely used approved antiepileptic with a known profile (mood/behavioral effects
+      mainly at higher doses); low-dose use is well tolerated. Research hypothesis, not medical advice.
+    next: "Specify an APOE4-non-carrier-enriched, EC-atrophy-primary re-test of low-dose levetiracetam with task-fMRI hyperactivity as a mechanistic readout; run the base-rate / value-of-information gate on the subgroup signal before committing to any trial."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/22578498/"
+      - "https://pubmed.ncbi.nlm.nih.gov/38356475/"
+      - "https://pubmed.ncbi.nlm.nih.gov/39748842/"
+      - "https://pubmed.ncbi.nlm.nih.gov/1759558/"
+    history:
+      - date: 2026-12-11
+        note: "Created on the repurposing night under the earliest-region constraint (EC). Identifiers verified this session (Bakker 2012 PMID 22578498; HOPE4MCI primary PMID 38356475 - negative; APOE4-non-carrier EC-atrophy subgroup PMID 39748842; Braak 1991 PMID 1759558; Gomez-Isla 1996 PMID 8699259). AGB101 = low-dose levetiracetam ER. Flagged in-text as post-hoc subgroup rescue of a failed primary."
+
+  - id: repurposing-credibility-evalue-gate
+    title: "Gate observational AD repurposing signals by their E-value against a measured healthy-adherer benchmark"
+    created: 2026-12-11
+    lens: repurposing
+    goal: understand
+    status: new
+    mechanism: >-
+      Most AD repurposing leads (metformin, statins, GLP-1 agonists before EVOKE) start from
+      observational associations wide open to healthy-user / healthy-adherer bias. Tonight's model
+      (scripts/repurposing_evalue_healthy_user_2026_12_11.py) applies the VanderWeele-Ding E-value against
+      a MEASURED bias benchmark: adherence to PLACEBO alone carries OR ~0.56 for mortality (Simpson 2006
+      BMJ meta-analysis of 21 studies; founding demonstration Coronary Drug Project 1980), i.e. an
+      apparent protective RR ~0.56 (benchmark E-value ~1.79) can be manufactured by adherence behavior
+      with no drug effect. For an observed protective HR, E = 1/hr + sqrt((1/hr)((1/hr)-1)); results:
+      HR 0.90 -> E 1.46, 0.85 -> 1.63 (both below 1.79 = explainable by healthy-adherer bias alone),
+      0.80 -> 1.81, 0.70 -> 2.21 (survive), crossing near HR 0.81. Hypothesis: a standing credibility
+      gate - compute the E-value and compare to the healthy-adherer benchmark before pursuing any
+      claims-based repurposing signal - filters out the HR 0.85-0.90 headlines that dominate EHR studies,
+      and the gap between a claims HR and a Mendelian-randomization estimate reads the bias size.
+    novelty: >-
+      Turns the E-value from a per-paper sensitivity afterthought into a repurposing triage rule anchored
+      to a MEASURED (not assumed) confounding magnitude from placebo-adherence data, and pairs it with MR
+      as a bias-sizing instrument - a reusable gate for the catalogue, not a one-off calculation.
+    against: >-
+      The E-value says how strong an unmeasured confounder must be, not whether one exists; a real drug
+      effect can sit at HR 0.9 and be wrongly discarded (false-negative risk); the 0.56 benchmark is
+      all-cause-mortality adherence, not AD-incidence-specific, so it may over- or under-state the
+      relevant bias; and MR carries its own pleiotropy/validity caveats.
+    falsify: >-
+      Apply the gate retrospectively to repurposing claims that had strong EHR signals and later RCTs
+      (e.g. semaglutide: EHR suggested 40-70% lower risk, EVOKE null). If the gate's verdicts do not track
+      which signals survived RCTs - if it flags replicators and passes failures - it has no discriminative
+      value and should be dropped.
+    evidence: in-silico
+    safety: "A decision-analysis method on public summary statistics; no participant-level data and no intervention. Not medical advice."
+    next: "Run the gate over the catalogue's live observational-repurposing ideas and over semaglutide (EHR vs EVOKE) as a calibration case; tabulate observed HR, E-value, the 1.79 benchmark, and any MR estimate, and record which signals clear it."
+    sources:
+      - "10.7326/M16-2607"
+      - "10.1136/bmj.38875.675486.55"
+      - "https://pubmed.ncbi.nlm.nih.gov/6999345/"
+      - "10.1016/S0140-6736(26)00459-9"
+    history:
+      - date: 2026-12-11
+        note: "Created on the repurposing night from tonight's E-value model. Benchmark identifiers verified this session (VanderWeele-Ding 2017 10.7326/M16-2607; Simpson 2006 10.1136/bmj.38875.675486.55 / PMID 16790458; CDP 1980 PMID 6999345). Crossing HR ~0.81 means claims-headline HRs of 0.85-0.90 are explainable by healthy-adherer bias alone."
+
+  - id: earliest-region-accelerant-vs-structure
+    title: "Decompose the earliest-affected regions (LC, EC) into a druggable accelerant on an undruggable structure, and measure spread not cognition"
+    created: 2026-12-11
+    lens: repurposing
+    goal: understand
+    status: new
+    mechanism: >-
+      The earliest-affected regions share a template: each pairs an undruggable, identity/genetics-rooted
+      STRUCTURAL vulnerability with a druggable, non-genetic ACCELERANT. Locus coeruleus: structural =
+      long, thin, poorly myelinated, high-catecholamine-load projection neurons with no LC-specific AD
+      risk locus; accelerant = MAO-A->DOPEGAL->AEP noradrenergic metabolism (atomoxetine / moclobemide /
+      guanfacine targets). Entorhinal EC-II: structural = reelin+ grid-cell identity plus an intrinsic
+      proteostasis deficit (Fu 2019 vulnerability signature, PMID 30559469), with genetics backing the
+      structural side (APOE; reelin-resilience RELN-COLBOS, PMID 37188781); accelerant = glutamatergic
+      hyperexcitability (levetiracetam / riluzole targets). Hypothesis: because repurposing can only touch
+      the accelerant, the realistic goal at the origin is RATE-SLOWING of tau spread from the seed region,
+      not rescue of the vulnerable cells - so the correct endpoint is seed-region tau-spread/connectivity,
+      not global cognition. This predicts the observed pattern exactly: atomoxetine lowers pTau without
+      cognitive proof; levetiracetam slows EC atrophy but misses CDR-SB - accelerant brakes, not
+      structural rescue.
+    novelty: >-
+      A cross-region synthesis that decomposes both earliest-affected regions into the same
+      accelerant/structure pair and uses it to PREDICT why approved-drug repurposing trials there win on
+      biomarkers and lose on cognition - one frame that reclassifies LC and EC repurposing leads and says
+      which endpoint to measure.
+    against: >-
+      "Accelerant vs structure" may be too clean: the two interact (hyperexcitability may itself be
+      downstream of structural tau), the LC accelerant mechanism is single-lab, and calling the structural
+      side "undruggable" may be premature (reelin pathway and proteostasis enhancers are being explored).
+      The frame risks rationalizing failures post-hoc rather than predicting them.
+    falsify: >-
+      The frame predicts accelerant-blockers slow seed-region tau spread without proportionate cell
+      rescue. If a pure accelerant-blocker (levetiracetam, or a MAO-A inhibitor) produced cognitive rescue
+      DISPROPORTIONATE to its effect on seed-region tau spread/connectivity, the decomposition is wrong.
+      If a structural-side intervention proved as tractable as the accelerant, the "only the accelerant is
+      druggable" claim fails.
+    evidence: preclinical
+    safety: "A conceptual framework over published mechanism and trial data; no participant-level data and no intervention. Not medical advice."
+    next: "Build a two-row table (LC, EC): structural vulnerability, its genetic support, the druggable accelerant, the approved repurposing agent, and the observed biomarker-vs-cognition split; use it to recommend seed-region tau-spread endpoints for any earliest-region repurposing trial."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/30559469/"
+      - "10.1172/JCI130513"
+      - "https://pubmed.ncbi.nlm.nih.gov/37188781/"
+      - "https://pubmed.ncbi.nlm.nih.gov/1759558/"
+    history:
+      - date: 2026-12-11
+        note: "Created on the repurposing night, synthesizing the LC and EC dossiers assembled this session under the earliest-region constraint. Grounds the accelerant/structure split in verified sources (Fu 2019 vulnerability signature PMID 30559469; Kang/Ye 2020 LC accelerant 10.1172/JCI130513; reelin-resilience PMID 37188781; Braak 1991 PMID 1759558). Honest risk: the dichotomy could be a post-hoc rationalization rather than a prediction."
