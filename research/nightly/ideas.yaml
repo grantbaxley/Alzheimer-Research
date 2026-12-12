@@ -2377,7 +2377,7 @@ ideas:
     created: 2026-11-05
     lens: resilience
     goal: understand
-    status: new
+    status: investigating
     mechanism: >-
       Borrowed from the ecology/immunology of host defence (Medzhitov, Schneider & Soares 2012,
       10.1126/science.1214935): hosts survive a pathogen by RESISTANCE (lower burden) or TOLERANCE
@@ -2402,14 +2402,17 @@ ideas:
       nothing to "tolerate" and the frame is wrong.
     evidence: observational
     safety: "A measurement/endpoint concept; no intervention. Not medical advice."
-    next: "Specify the random-slope model and a noise floor; check whether an open tau-PET + cognition summary dataset can estimate a between-person slope component."
+    next: "Specify the random-slope model and a noise floor; check whether an open tau-PET + cognition summary dataset can estimate a between-person slope component. Cheap version under the trial-design constraint: swap tau-PET for plasma p-tau217 (the most reliable plasma marker, Cullen 2023) and estimate the cognition-vs-p-tau217 slope with high-frequency remote cognition, so the tolerance readout costs well under $100/person/year."
     sources:
       - "10.1126/science.1214935"
       - "10.1038/s41591-019-0611-3"
       - "10.1038/s41591-023-02318-3"
+      - "https://pubmed.ncbi.nlm.nih.gov/35699240/"
     history:
       - date: 2026-11-05
         note: "Created on the resilience / outside-medicine night; the disease-tolerance frame gives the single sharpest already-measurable resilience readout and complements resilience-is-growth-not-topology (resilience off the spread axis, onto the tolerance axis)."
+      - date: 2026-12-12
+        note: "Advanced on the trial-design night (status new -> investigating). Reframed as a within-trial ENDPOINT, not just an observational readout: a therapy that FLATTENS the cognition-vs-biomarker slope raises tolerance, while one that only LOWERS the biomarker is resistance - different trial readouts that the standard single-endpoint design conflates, and the 'extra pathology tolerated before impairment' measure the pick asked for. Made it cheap by swapping tau-PET for plasma p-tau217 (most reliable plasma marker, Cullen 2023 PMID 35699240, verified) read against high-frequency remote cognition, bringing it under the <$100/person/year constraint. Still phenomenological; needs a stable between-person slope above measurement error to be real."
   - id: response-diversity-not-redundancy
     title: "Resilience is decorrelated circuit vulnerability (response diversity), not spare capacity (redundancy)"
     created: 2026-11-05
@@ -6342,3 +6345,191 @@ ideas:
     history:
       - date: 2026-12-11
         note: "Created on the repurposing night, synthesizing the LC and EC dossiers assembled this session under the earliest-region constraint. Grounds the accelerant/structure split in verified sources (Fu 2019 vulnerability signature PMID 30559469; Kang/Ye 2020 LC accelerant 10.1172/JCI130513; reelin-resilience PMID 37188781; Braak 1991 PMID 1759558). Honest risk: the dichotomy could be a post-hoc rationalization rather than a prediction."
+
+  - id: cheap-high-rho-covariate-trial
+    title: "Cut AD trial size by maximizing the pre/post correlation with cheap frequent measurement and a run-in own-slope covariate"
+    created: 2026-12-12
+    lens: trial-design
+    goal: understand
+    status: new
+    mechanism: >-
+      Variance of a covariate-adjusted treatment effect scales with (1 - rho^2), where rho is the
+      correlation between a pre-randomization covariate and the outcome (the CUPED identity, Deng et al.
+      WSDM 2013, 10.1145/2433396.2433413; algebraically ANCOVA/MMRM baseline adjustment). rho=0.7 cuts
+      required N ~50%, rho=0.9 ~80%. The cheap lever under a <$100/person/year budget: push rho UP with
+      (a) plasma p-tau217, the most reliable plasma marker (Cullen 2023, PMID 35699240), and (b)
+      high-frequency remote cognitive testing instead of one in-clinic battery, and use a short
+      pre-randomization RUN-IN to estimate each person's OWN decline slope as the covariate (Frost,
+      Kenward & Fox 2008, Stat Med, PMID 18484598), not just a single baseline value. Hypothesis: for AD
+      endpoints, frequent cheap measurement raises rho enough that a run-in own-slope covariate beats a
+      single expensive baseline and cuts N materially, at trivial per-person cost.
+    novelty: >-
+      The variance math is mainstream and regulator-blessed (FDA 2023 covariate guidance; EMA
+      EMA/CHMP/295050/2013), so the novelty is NOT statistical - it is the specific, under-used,
+      budget-compatible stack: own-slope run-in (Frost) x cheapest high-rho measurements (plasma
+      p-tau217 + high-frequency remote cognition), distinct from PROCOVA's external historical-twin
+      covariate and from single-baseline ANCOVA. The testable contribution is the empirical claim that
+      cheap frequent measurement actually lifts rho high enough to matter in AD.
+    against: >-
+      This may be mostly re-labelling a known method; CAMD/CPAD disease-progression models and
+      PROCOVA/PROCOVA-MMRM already exploit historical/prognostic covariates, and the AD Big Data DREAM
+      challenge found NO fancy predictor beat simple baseline cognition (Allen 2016,
+      10.1016/j.jalz.2016.02.006). A run-in adds time and dropout; its efficiency gain appears only when
+      the within-person slope is estimated precisely, which frequent-but-noisy remote measures may not
+      achieve. Retention, not per-test price, is the real cost risk.
+    falsify: >-
+      On open repeated-measures AD data (or alzres.synthetic first), estimate rho for (single baseline)
+      vs (run-in own-slope) vs (plasma p-tau217) covariates and compute the implied N reduction. If
+      frequent remote measurement does not raise rho above a single good baseline, or if the run-in slope
+      is too noisy to help, the cheap-covariate claim fails and a single baseline is the honest choice.
+    evidence: observational
+    safety: "A measurement/design method on public summary statistics; no participant-level data, no intervention. Not medical advice."
+    next: "Specify the run-in-slope covariate model and compute, on open test-retest numbers (CDR-SB ICC ~0.83, McDougall 2021; plasma p-tau217 reliability, Cullen 2023), the rho needed to cut N by 30-50%; dry-run on alzres.synthetic."
+    sources:
+      - "10.1145/2433396.2433413"
+      - "https://pubmed.ncbi.nlm.nih.gov/18484598/"
+      - "https://pubmed.ncbi.nlm.nih.gov/35699240/"
+      - "10.1016/j.jalz.2016.02.006"
+    history:
+      - date: 2026-12-12
+        note: "Created on the trial-design night under the <$100/person/year constraint. Identifiers verified this session (CUPED Deng 2013 10.1145/2433396.2433413; Frost 2008 run-in slope PMID 18484598; Cullen 2023 plasma p-tau217 reliability PMID 35699240; DREAM Allen 2016 10.1016/j.jalz.2016.02.006). Flagged honestly: the math is mainstream ANCOVA/MMRM (FDA 2023 / EMA guidance), so the only novel, falsifiable piece is whether cheap frequent measurement raises rho enough in AD."
+
+  - id: non-monotone-dose-curvature-primary
+    title: "Default to a curvature-aware multi-dose primary (MCP-Mod), because a placebo-vs-top-dose test is blind to an inverted-U"
+    created: 2026-12-12
+    lens: trial-design
+    goal: understand
+    status: new
+    mechanism: >-
+      Some CNS mechanisms have an exposure-ceiling or inverted-U dose-response: prolonged clemastine
+      exhausts the oligodendrocyte-progenitor pool and drives senescence, losing the remyelination
+      benefit (Cooper 2025, Ann Neurol, PMID 39422297, preclinical), and hormesis/biphasic dosing is a
+      recognized nervous-system pattern (Mattson 2008, PMID 18162444). Tonight's model
+      (scripts/trialdesign_nonmonotone_power_2026_12_12.py) quantifies the design consequence: with a
+      true 0.40 SD benefit peaking at an intermediate dose and the top dose back at null, a two-arm
+      placebo-vs-top-dose test has power ~0.05 and a monotone linear-trend test ~0.05, while a single
+      curvature-aware (quadratic) contrast on the SAME people has power ~0.97. Hypothesis: making a
+      shape-robust multi-dose analysis (MCP-Mod, Bretz 2005, 10.1111/j.1541-0420.2005.00344.x; EMA-
+      qualified 2014, FDA fit-for-purpose 2016) the DEFAULT primary - not placebo-vs-top-dose - recovers
+      real intermediate-dose effects that current AD designs discard.
+    novelty: >-
+      Reframes several AD 'idea failures' as dose-shape failures and attaches a quantified power argument
+      plus a regulator-accepted remedy; the non-monotone/umbrella power loss is established statistical
+      reasoning (Bretz & Hothorn 2001, PMID 11725931) but is almost never the stated default in AD
+      efficacy trials, which pick one high dose or assume monotonicity.
+    against: >-
+      If the true dose-response is monotone (the common case), a curvature-aware test WASTES power versus
+      a linear contrast, so the honest primary is a shape-robust procedure (MCP-Mod across a candidate
+      set), not a fixed quadratic bet. The clearest inverted-U evidence (clemastine OPC exhaustion) is
+      preclinical and is an EXPOSURE/duration effect, not a clean dose inverted-U; and AD dose-problem
+      failures (semagacestat dose-graded harm, Doody 2013 PMID 23883379; atabecestat, Sperling 2021 PMID
+      33464300; gantenerumab underdosing) are consistent with, not proof of, non-monotonicity.
+    falsify: >-
+      Re-analyze an AD multi-dose dataset (e.g. a BAN2401-style 5-dose adaptive trial, Satlin 2016 PMID
+      29067290) with both a monotone-trend and an MCP-Mod curvature-aware primary. If the curvature-aware
+      analysis never changes the dose decision or the detected effect across real AD dose-response data,
+      the default-switch adds nothing and monotone tests suffice.
+    evidence: preclinical
+    safety: "A trial-design/analysis argument plus a synthetic power simulation; no participant-level data, no intervention. Not medical advice."
+    next: "Extend tonight's simulation to realistic AD dose grids and effect sizes; show the N and dose-decision difference between placebo-vs-top-dose, linear-trend, and MCP-Mod primaries, and estimate the per-person cost (unchanged) vs total-N cost (more arms)."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/39422297/"
+      - "https://pubmed.ncbi.nlm.nih.gov/18162444/"
+      - "10.1111/j.1541-0420.2005.00344.x"
+      - "https://pubmed.ncbi.nlm.nih.gov/23883379/"
+      - "https://pubmed.ncbi.nlm.nih.gov/29067290/"
+    history:
+      - date: 2026-12-12
+        note: "Created on the trial-design night with tonight's power model. Identifiers verified this session (Cooper 2025 clemastine OPC exhaustion PMID 39422297; Mattson 2008 hormesis PMID 18162444; MCP-Mod Bretz 2005 10.1111/j.1541-0420.2005.00344.x; semagacestat Doody 2013 PMID 23883379; BAN2401 Satlin 2016 PMID 29067290). Honest limit: the inverted-U is mostly preclinical/exposure-driven, so the default primary should be shape-robust (MCP-Mod), not a fixed quadratic."
+
+  - id: aggregated-nof1-reversible-targets
+    title: "A cheap aggregated-N-of-1 platform for REVERSIBLE AD targets only, with high-frequency remote cognition"
+    created: 2026-12-12
+    lens: trial-design
+    goal: understand
+    status: new
+    mechanism: >-
+      Aggregated / series N-of-1 designs (Guyatt 1986, 10.1056/NEJM198604033141406; Bayesian hierarchical
+      pooling, Zucker 1997, PMID 9179098; CENT reporting, Vohra 2015) pool within-person on/off contrasts
+      to estimate both individual and population effects cheaply. For AD, multi-crossover/N-of-1 is
+      practical ONLY where the effect is reversible within a block - symptomatic cognitive agents,
+      neuropsychiatric/behavioral symptoms, sleep - and is explicitly NOT practicable for slowing or
+      prevention of disease (Arnold & Betensky 2018, Ann Neurol, PMID 30014506). Hypothesis: a platform
+      that runs blinded aggregated-N-of-1 blocks on the REVERSIBLE slice of the AD pipeline, measured with
+      high-frequency remote cognition (ARC-style unsupervised smartphone testing reached test-retest
+      >0.85, Nicosia 2023, PMID 36062528), can detect genuine within-person improvement (a positive slope,
+      as seen with cholinesterase inhibitors) in months, at well under $100/person/year, without the
+      sample sizes of parallel-group trials.
+    novelty: >-
+      The two pieces (aggregated-N-of-1 for symptomatic AD; high-frequency remote cognition for
+      individual slope) each have literature support but have not been combined into a fielded AD
+      platform; the explicit scoping to reversible targets turns N-of-1's biggest AD weakness into a
+      stated eligibility rule rather than a hidden invalidity.
+    against: >-
+      This can say NOTHING about disease modification - the headline AD goal - because disease-modifying
+      effects are cumulative, have no washout, and are confounded by progression (Arnold & Betensky). It
+      therefore addresses only symptomatic/behavioral/sleep benefit. Carryover and period effects still
+      threaten even reversible targets; blinding an on/off contrast can be hard; and no verified
+      <$100/person/year cost figure for remote cognition yet exists (the cost case is reasoning plus a
+      burden/time proxy), with retention the real cost risk.
+    falsify: >-
+      Run an aggregated-N-of-1 on a known-reversible AD symptomatic agent (e.g. a cholinesterase
+      inhibitor) with high-frequency remote cognition. If the pooled design cannot recover the agent's
+      known within-person on/off effect, or if carryover swamps the block contrast, the platform is not a
+      valid cheap readout even for reversible targets.
+    evidence: observational
+    safety: "A design/measurement method; any real deployment would be a monitored trial on approved/reversible agents. No participant-level data here, not medical advice."
+    next: "Scope the reversible-target subset of the AD pipeline; specify the aggregated-N-of-1 block design, washout, and a remote-cognition slope readout; simulate pooled power on alzres.synthetic and estimate per-person cost."
+    sources:
+      - "10.1056/NEJM198604033141406"
+      - "https://pubmed.ncbi.nlm.nih.gov/9179098/"
+      - "https://pubmed.ncbi.nlm.nih.gov/30014506/"
+      - "https://pubmed.ncbi.nlm.nih.gov/36062528/"
+    history:
+      - date: 2026-12-12
+        note: "Created on the trial-design night. Identifiers verified this session (Guyatt 1986 10.1056/NEJM198604033141406; Zucker 1997 PMID 9179098; Arnold & Betensky 2018 PMID 30014506; Nicosia/ARC 2023 PMID 36062528). The decisive honest boundary, from Arnold & Betensky, is that this is valid only for reversible/symptomatic targets - never a disease-modification readout; and no verified sub-$100/person/year cost figure exists yet."
+
+  - id: trial-failure-attribution-ledger
+    title: "Before calling an AD idea dead, classify the failure as endpoint, population, timing, or dose - not idea"
+    created: 2026-12-12
+    lens: trial-design
+    goal: understand
+    status: new
+    mechanism: >-
+      Many AD programs are abandoned as 'the hypothesis failed' when the trial actually failed on a
+      fixable design axis. Build an explicit attribution ledger that scores each failed trial on four
+      axes before the idea axis: ENDPOINT (insensitive/wrong readout - the tolerance-slope and cheap-rho
+      ideas address this), POPULATION (wrong enrichment/stage), TIMING (too late for the mechanism), and
+      DOSE (wrong or too-few doses probed - the curvature-aware-primary idea addresses this). Anchors
+      with verified identifiers: semagacestat (dose-graded HARM at the top dose, Doody 2013, PMID
+      23883379), atabecestat (dose-related worsening, Sperling 2021, PMID 33464300), gantenerumab
+      (underdosing then escalation, GRADUATE Bateman 2023, PMID 37966285), intepirdine MINDSET (single
+      phase-2 dose carried forward, Lang 2021, PMID 34095437), DIAN-TU (explicit mid-trial 5x dose
+      escalation, Salloway 2021, PMID 34155411). Hypothesis: attributing failures this way changes which
+      'dead' ideas are worth a cheap, redesigned re-test versus truly abandoned.
+    novelty: >-
+      Turns the night's levers (cheap high-rho endpoint, curvature-aware dose, reversible-target N-of-1,
+      tolerance-slope endpoint) into a single diagnostic taxonomy for post-mortems, distinct from the
+      value-of-information and base-rate ledgers already in the catalogue (which score probability-real
+      and months-per-dollar, not the failure MODE).
+    against: >-
+      Failure-mode attribution is retrospective and can rationalize any failure as 'fixable design'
+      rather than a dead idea - the base-rate prior (most AD mechanisms do fail) must stay attached, or
+      the ledger just revives zombies. Many failures are multi-causal, and the true cause is often
+      unknowable without the redesigned trial it recommends.
+    falsify: >-
+      Apply the ledger to a set of failed AD trials and to the approved anti-amyloid successes. If its
+      failure-axis labels do not change which abandoned ideas get prioritized for a cheap re-test versus
+      an unweighted list - or if its 'fixable' calls do not survive the base-rate prior - it adds nothing.
+    evidence: none
+    safety: "A decision/analysis framework on public trial results; no participant-level data, no intervention. Not medical advice."
+    next: "Build the ledger as a table over ~10 notable failed AD trials: score endpoint/population/timing/dose/idea, attach a base-rate-seeded probability-real, and flag which would merit a cheap redesigned re-test under tonight's <$100/person/year levers."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/23883379/"
+      - "https://pubmed.ncbi.nlm.nih.gov/33464300/"
+      - "https://pubmed.ncbi.nlm.nih.gov/37966285/"
+      - "https://pubmed.ncbi.nlm.nih.gov/34095437/"
+      - "https://pubmed.ncbi.nlm.nih.gov/34155411/"
+    history:
+      - date: 2026-12-12
+        note: "Created on the trial-design night, synthesizing the night's levers into a failure-attribution taxonomy. Anchor identifiers verified this session (semagacestat Doody 2013 PMID 23883379; atabecestat Sperling 2021 PMID 33464300; gantenerumab GRADUATE Bateman 2023 PMID 37966285; intepirdine Lang 2021 PMID 34095437; DIAN-TU Salloway 2021 PMID 34155411). Honest risk: without the base-rate prior attached, this just revives dead ideas as 'fixable design'."
