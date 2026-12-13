@@ -2372,6 +2372,8 @@ ideas:
     history:
       - date: 2026-11-05
         note: "Created and tested the same night on the resilience lens (outside-medicine constraint). The firebreak/islanding/percolation analogy's topological form was killed by the toy; the surviving claim - resilience against an autocatalytic spreader is a growth-term property - is kept as investigating and ties to the lithium/GSK3-beta buffer and the disease-tolerance idea."
+      - date: 2026-12-13
+        note: "Revisited on the prevention-population / women night. The one robust female-specific biological signal is a GROWTH-TERM phenomenon - women convert amyloid to tau faster at matched amyloid (claim female-faster-amyloid-to-tau, grade B) - which fits this idea: if resilience and vulnerability both live in the tau growth rate rather than in network topology, a female-specific lever (where one is even warranted) should act on the growth term, not on exposure or wiring. This sharpens the falsification target: a sex difference in tau-front advance should track a sex difference in the growth parameter, not in connectome structure. Kept investigating; still conditional on human tau being autocatalytic."
   - id: disease-tolerance-slope-endpoint
     title: "Measure cognitive resilience as disease tolerance - the per-person slope of cognition vs tau, not low tau"
     created: 2026-11-05
@@ -6533,3 +6535,142 @@ ideas:
     history:
       - date: 2026-12-12
         note: "Created on the trial-design night, synthesizing the night's levers into a failure-attribution taxonomy. Anchor identifiers verified this session (semagacestat Doody 2013 PMID 23883379; atabecestat Sperling 2021 PMID 33464300; gantenerumab GRADUATE Bateman 2023 PMID 37966285; intepirdine Lang 2021 PMID 34095437; DIAN-TU Salloway 2021 PMID 34155411). Honest risk: without the base-rate prior attached, this just revives dead ideas as 'fixable design'."
+
+  - id: competing-risk-cost-of-prevention-by-sex
+    title: "Shared dementia prevention narrows the female majority by unmasking men's dementia - and raises total burden"
+    created: 2026-12-13
+    lens: prevention-population
+    goal: understand
+    status: new
+    mechanism: >-
+      Companion to survival-baseline-for-sex-claims, but forward/counterfactual. Tonight's model
+      (scripts/prevention_competing_risk_sex_2026_12_13.py) runs a three-state illness-death cohort
+      (healthy -> dementia -> dead; healthy -> dead via competing non-dementia mortality) over ages
+      65-100 with EQUAL age-specific dementia incidence by sex. Even with equal incidence, women carry
+      the dementia-case majority (lifetime-risk F:M ~1.46, person-years ~1.32, peak cases ~1.22) purely
+      because they outlive their competing (largely cardiovascular) mortality. A generic prevention win
+      that cuts competing mortality 20% RAISES dementia burden in both sexes (more people reach the ages
+      where dementia is common) and NARROWS the F:M gap, because men had more competing mortality to
+      remove - their dementia is unmasked. Hypothesis: a meaningful part of the two-thirds-female
+      majority is men's early competing death, not female vulnerability, and shared
+      cardiovascular/survival gains predictably shift both the total burden and the sex gap.
+    novelty: >-
+      Turns the known longevity caveat into a forward counterfactual with two policy-relevant
+      consequences the static prevalence decomposition does not surface: (a) successful competing-risk
+      prevention INCREASES dementia burden (a competing-risk cost of living longer), and (b) it narrows
+      the sex gap by unmasking male dementia - so prevalence-ratio framing of 'women's disease' is partly
+      an artifact of men's mortality that prevention itself erodes.
+    against: >-
+      Rates are illustrative, not calibrated, so the magnitudes are indicative only; real age-specific
+      incidence is probably NOT exactly equal by sex (a modest female excess after ~80 is reported), and
+      competing-mortality improvements also change disability and care patterns the toy ignores. The
+      'burden rises' result is well known from competing-risk theory, so the contribution is the sex-gap
+      consequence, not the direction.
+    falsify: >-
+      Calibrate the model to real sex-specific incidence and mortality life tables. If, with the best
+      estimates, cutting competing mortality does NOT narrow the F:M dementia-case ratio (e.g. because a
+      true female incidence excess dominates), then the sex gap is biology-driven, not survival-driven,
+      and the unmasking claim is wrong.
+    evidence: in-silico
+    safety: "A demographic cohort model on illustrative rates; no participant-level data, no intervention. Not medical advice."
+    next: "Replace illustrative rates with published sex-specific incidence (Framingham/Swedish-twins) and national competing-mortality life tables; report how much the F:M case ratio moves under realistic CVD-prevention gains."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/24418058/"
+      - "https://pubmed.ncbi.nlm.nih.gov/30010124/"
+      - "https://pubmed.ncbi.nlm.nih.gov/34998485/"
+    history:
+      - date: 2026-12-13
+        note: "Created and modelled on the prevention-population / women night. Built on verified incidence sources (Framingham Chene 2015 PMID 24418058; Swedish twins Beam 2018 PMID 30010124; GBD 2019 PMID 34998485). Distinct from the static decomposition (women_prevalence_decomposition_2026_12_02.py): this is the forward effect of a prevention intervention on burden and on the sex gap."
+
+  - id: sex-neutral-paf-apoe-enrichment-prevention
+    title: "There is no robust female-specific MODIFIABLE prevention lever - the sex-specific causal signal is APOE4, not a PAF"
+    created: 2026-12-13
+    lens: prevention-population
+    goal: understand
+    status: new
+    mechanism: >-
+      The Lancet Commission's ~45% preventable fraction (Livingston 2024, 10.1016/S0140-6736(24)01296-0)
+      uses combined-sex relative risks and is NOT sex-stratified; it is also observational-dominant, and
+      the subset backed by RCT/quasi-experimental evidence (BP SPRINT-MIND, hearing ACHIEVE subgroup,
+      multidomain FINGER) is much smaller than 45%. Modifiable factors do differ by sex in prevalence
+      (e.g. women more physically inactive, Guthold 2018; more depression; less education in older female
+      cohorts), but no clean sex-stratified CAUSAL PAF exists. The one robust female-specific causal
+      signal is non-modifiable: APOE4 confers greater AD risk in women than men around ages 65-75 (Neu
+      2017 meta-analysis, PMID 28846757). Hypothesis: the honest female population-prevention strategy is
+      therefore (a) ensure women actually receive the sex-neutral shared causal interventions, plus (b)
+      APOE4-女 enrichment for emerging disease-modifying prevention - NOT the invention of a distinct
+      female modifiable PAF the evidence does not support.
+    novelty: >-
+      Inverts the usual 'women's prevention needs its own risk-factor story' framing with sourced
+      evidence that the modifiable PAF is sex-neutral and observational-dominant while the only robust
+      sex-specific causal lever is a gene; names APOE4-carrier women as the defensible enrichment target
+      instead of a fabricated female PAF.
+    against: >-
+      Absence of a verified sex-stratified causal PAF is partly a data gap, not proof one does not exist;
+      sex-differential prevalence of modifiable factors could still yield a real female PAF difference
+      that no one has computed cleanly. APOE4-by-sex is itself concentrated in one age band and is effect
+      modification of a non-modifiable gene, so it guides enrichment, not population modification.
+    falsify: >-
+      Compute a sex-stratified PAF restricted to RCT/MR-backed factors. If the female modifiable causal
+      PAF materially exceeds the male/sex-neutral one, a distinct female modifiable lever exists and this
+      'no distinct lever' claim is wrong.
+    evidence: observational
+    safety: "An epidemiological reasoning/targeting argument on public summary statistics; no participant data, no intervention. Not medical advice."
+    next: "Assemble sex-specific prevalences and causal (RCT/MR) effect sizes for the Lancet-2024 factors and compute a causal-restricted sex-stratified PAF; separately scope APOE4-women enrichment for prevention trials."
+    sources:
+      - "10.1016/S0140-6736(24)01296-0"
+      - "https://pubmed.ncbi.nlm.nih.gov/28846757/"
+      - "https://pubmed.ncbi.nlm.nih.gov/30193830/"
+      - "https://pubmed.ncbi.nlm.nih.gov/37478886/"
+    history:
+      - date: 2026-12-13
+        note: "Created on the prevention-population / women night. Identifiers verified this session (Lancet Commission 2024 PMID 39096926 / 10.1016/S0140-6736(24)01296-0 - not sex-stratified; APOE4-by-sex Neu 2017 PMID 28846757; physical-inactivity-by-sex Guthold 2018 PMID 30193830; ACHIEVE hearing PMID 37478886). Honest core: the modifiable PAF is sex-neutral and observational-dominant; the robust female-specific causal signal is a gene, not a modifiable factor."
+
+  - id: mht-timing-window-population-prevention
+    title: "Menopause hormone therapy as a population dementia-prevention lever (considered and killed)"
+    created: 2026-12-13
+    lens: prevention-population
+    goal: slow
+    status: killed
+    mechanism: >-
+      A recurring proposal: give menopause hormone therapy (MHT) near menopause (the 'critical window')
+      to prevent later dementia in women, on the strength of observational protective associations and
+      estrogen neurobiology. Tonight's dedicated review killed it. Randomized evidence shows HARM with
+      late initiation (WHIMS: conjugated equine estrogen + progestin in women >=65 roughly DOUBLED
+      dementia incidence, HR 2.05, Shumaker 2003, PMID 12771112; pooled CEE HR 1.76, Shumaker 2004, PMID
+      15213206) and NEUTRALITY near menopause (KEEPS-Cog, Gleason 2015, PMID 26035291; ELITE-Cog, the
+      prespecified early-vs-late timing-hypothesis test, null in both strata, Henderson 2016, PMID
+      27421538). A nationwide Finnish registry found INCREASED AD risk with systemic MHT not related to
+      age at initiation (Savolainen-Peltonen 2019 BMJ, PMID 30842086). The USPSTF recommends AGAINST MHT
+      for chronic-disease prevention (Grade D, 2022, PMID 36318127). The observational 'protection' is
+      textbook healthy-user/prevalent-user bias.
+    novelty: >-
+      Not novel as a hypothesis - it is a canonical observational-to-RCT reversal - but documenting it as
+      an explicit KILL (with the timing-hypothesis RCT that was built to rescue it coming back null)
+      prevents future prevention-lens runs from re-proposing it, which the night's review flagged as a
+      live risk.
+    against: >-
+      The steelman: WHIMS tested only late initiation of oral CEE+-MPA, and KEEPS/ELITE were powered for
+      cognition, not incident dementia, so a transdermal/micronized near-menopause regimen has not been
+      tested for dementia PREVENTION as an endpoint. That is a reason the question is not logically
+      closed - but it is not evidence of benefit, and it does not survive as a population lever given
+      harm, null timing trials, a registry risk signal, and a Grade-D recommendation.
+    falsify: >-
+      Revive only if an adequately powered RCT of near-menopause initiation with an incident-dementia
+      endpoint (not cognition) shows a reduction that absorbs the stroke/VTE/breast-cancer harms. Absent
+      that, it stays killed.
+    evidence: RCT
+    safety: >-
+      MHT carries real harms (stroke, VTE, and for estrogen+progestin invasive breast cancer, plus the
+      WHIMS dementia signal); it is appropriate for vasomotor symptoms/bone, not dementia prevention.
+      Research assessment, not medical advice.
+    next: "None - killed. If a future run proposes MHT-for-prevention, point here and to the graded claim mht-no-dementia-prevention."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/12771112/"
+      - "https://pubmed.ncbi.nlm.nih.gov/26035291/"
+      - "https://pubmed.ncbi.nlm.nih.gov/27421538/"
+      - "https://pubmed.ncbi.nlm.nih.gov/30842086/"
+      - "https://pubmed.ncbi.nlm.nih.gov/36318127/"
+    history:
+      - date: 2026-12-13
+        note: "Created and immediately killed on the prevention-population / women night. All core identifiers verified this session (WHIMS Shumaker 2003 PMID 12771112 and 2004 PMID 15213206; KEEPS-Cog Gleason 2015 PMID 26035291; ELITE-Cog Henderson 2016 PMID 27421538; Finnish registry Savolainen-Peltonen 2019 PMID 30842086; USPSTF Grade D 2022 PMID 36318127). A good night kills a tempting idea: the timing-hypothesis RCT built to rescue the observational signal came back null, and guidelines reject it for prevention."

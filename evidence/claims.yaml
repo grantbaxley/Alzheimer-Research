@@ -352,3 +352,20 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/30014506/, https://doi.org/10.1056/NEJM198604033141406, https://pubmed.ncbi.nlm.nih.gov/9179098/]
     checked: 2026-12-12
     verified_by_us: true
+  - id: mht-no-dementia-prevention
+    claim: Menopause hormone therapy does not prevent dementia and harms older initiators
+    grade: A-null
+    effect: WHIMS - conjugated equine estrogen + progestin in women >=65 roughly doubled dementia incidence (HR 2.05, 95% CI 1.21-3.48); pooled conjugated-estrogen HR 1.76 (1.19-2.60). The timing-hypothesis cognition RCTs started near menopause were null (KEEPS-Cog; ELITE-Cog null in both prespecified early and late strata). A nationwide Finnish registry found increased AD risk with systemic MHT, not related to age at initiation. USPSTF recommends against MHT for chronic-disease prevention (Grade D, 2022).
+    implication: Observational "protective" MHT associations are healthy-user / prevalent-user bias; MHT is not a population dementia-prevention lever and is appropriate for vasomotor symptoms / bone, not prevention. The near-menopause incident-dementia endpoint has not been tested, so the question is not logically closed, but there is no evidence of benefit.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/12771112/, https://pubmed.ncbi.nlm.nih.gov/15213206/, https://pubmed.ncbi.nlm.nih.gov/26035291/, https://pubmed.ncbi.nlm.nih.gov/27421538/, https://pubmed.ncbi.nlm.nih.gov/30842086/, https://pubmed.ncbi.nlm.nih.gov/36318127/]
+    checked: 2026-12-13
+    verified_by_us: true
+
+  - id: apoe-sex-interaction
+    claim: APOE4 confers greater Alzheimer's risk in women than men, concentrated around ages 65-75
+    grade: B
+    effect: Meta-analysis (Neu 2017) found APOE3/4 women had higher AD risk than APOE3/4 men between roughly ages 65 and 75, with the interaction attenuating at older ages. This is the single robust female-specific CAUSAL signal (effect modification of a gene), distinct from the sex-neutral, observational-dominant modifiable-risk PAF.
+    implication: Female-specific prevention or therapeutic enrichment should target APOE4-carrier women rather than a presumed female modifiable population-attributable fraction; supports APOE-stratified trial design. Still effect modification of a non-modifiable gene, so it guides enrichment, not population modification.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/28846757/]
+    checked: 2026-12-13
+    verified_by_us: true
