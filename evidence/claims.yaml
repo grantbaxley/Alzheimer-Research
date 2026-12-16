@@ -377,3 +377,11 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/21148344/, https://pubmed.ncbi.nlm.nih.gov/22784036/, https://pubmed.ncbi.nlm.nih.gov/38400792/, https://pubmed.ncbi.nlm.nih.gov/33464300/]
     checked: 2026-12-14
     verified_by_us: true
+  - id: astrocyte-reactivity-gates-amyloid-tau
+    claim: Astrocyte reactivity gates whether amyloid drives tau phosphorylation
+    grade: B
+    effect: In 1,016 cognitively unimpaired adults across three cohorts, abnormal amyloid was associated with rising plasma p-tau only in individuals positive for astrocyte reactivity (high plasma GFAP); amyloid x reactivity interaction on p-tau181 beta=0.31 (P<0.0001), and amyloid-dependent early-Braak tau-PET accumulation occurred only in GFAP-positive people (Bellaver/Pascoal 2023). The authors caveat that for the more sensitive p-tau217 the gate is leaky (a weak amyloid association persists in GFAP-negative people), and the effect was stronger in men.
+    implication: Supports a GFAP-gated combination - amyloid clearance plus an astrocyte-reactivity-lowering arm, enrolled by GFAP-positivity before overt p-tau - and GFAP as a timing gate. Single-consortium, cross-sectional/observational interaction; causal gating is inferred, not interventional.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/37248300/, https://doi.org/10.1038/s41591-023-02380-x]
+    checked: 2026-12-15
+    verified_by_us: true
