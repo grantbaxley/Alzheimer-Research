@@ -385,3 +385,11 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/37248300/, https://doi.org/10.1038/s41591-023-02380-x]
     checked: 2026-12-15
     verified_by_us: true
+  - id: tau-tracks-severity-not-amyloid
+    claim: Neurofibrillary tangles and neurodegeneration, not amyloid plaque load, track clinical severity
+    grade: A
+    effect: Classic neuropathology found neurofibrillary tangle burden (not senile plaque load) parallels the duration and severity of dementia (Arriagada 1992), and large clinicopathologic series confirm cognitive status correlates with tangle/neurodegeneration measures more than with plaques (Nelson 2012). Consistent with anti-amyloid antibodies clearing plaque but slowing decline only modestly.
+    implication: Amyloid is an upstream initiator but not the proximate rate-limiting step for ongoing decline, so clearing it once symptomatic yields limited clinical benefit (a Liebig / Theory-of-Constraints reading). Correlational neuropathology; the causal ordering is still debated and AD is increasingly viewed as a network, not a strict linear chain.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/1549228/, https://pubmed.ncbi.nlm.nih.gov/22487856/]
+    checked: 2026-12-16
+    verified_by_us: true

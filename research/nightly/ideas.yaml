@@ -2460,6 +2460,8 @@ ideas:
         note: "Advanced on the combination-timing night (status new -> investigating). Built the in-silico prototype the idea asked for (scripts/combination_response_diversity_2026_12_14.py): at matched redundancy and matched marginal vulnerability, decorrelated circuit failure preserves function far more often than correlated failure (+0.25 at intermediate load), and a circuit-count/redundancy metric is blind to it - confirming response diversity is a separate axis. Corrected the Edelman & Gally degeneracy DOI to the verified 10.1073/pnas.231499798 (PMID 11698650). A dedicated literature scan found the biology leans toward CORRELATED vulnerability (shared tau-homeostasis / synaptic / convergent-module signatures across vulnerable excitatory neurons: Fu 2019 PMID 30559469; Otero-Garcia 2022 PMID 35882228; Roussarie 2020 PMID 32603655) - i.e. the fragile regime - and that the index is constructible from open SEA-AD (Gabitto 2024 PMID 39402332) and Agora maps but has never been built. The circuit-level correlation term itself is still unmeasured."
       - date: 2026-12-15
         note: "Revisited again on the astrocyte night. Named a concrete biological SOURCE of the correlated vulnerability this idea is about: astrocytes are shared support units (one human astrocyte contacts ~2 million synapses, Oberheim 2009 PMID 19279265), so a single astrocytic failure takes down many neurons together (GLT-1 loss Rothstein 1996 PMID 8785064; neurotoxic reactive astrocytes Liddelow 2017 PMID 28099414; lactate-shuttle dependence Suzuki 2011 PMID 21376239). This motivates weighting the response-diversity index by astrocytic support-sharing and spawned idea astrocyte-shared-node-correlated-vulnerability. Still a synthesis, not a measured correlated-failure statistic."
+      - date: 2026-12-16
+        note: "Revisited a third time on the outside-field combination night. Generalized the idea from CIRCUITS to PATIENTS/MECHANISMS: a decorrelated portfolio of drug mechanisms matched to AD molecular subtypes (tau-PET subtypes Vogel 2021 PMID 33927414; CSF subtypes Tijms 2024 PMID 38195725) is response diversity at the treatment level - the same 'redundancy x (1 - correlation)' logic, now across patients rather than across circuits. Spawned idea decorrelated-portfolio-subtype-matched-combination. Flagged weakest of that night's frames (mean-variance can under-diversify; subtypes partly single-center)."
   - id: biomarker-futility-gate-platform
     title: "Use p-tau217/tau as an adaptive drop-rule and enrichment gate, never to graduate an arm"
     created: 2026-11-06
@@ -6946,3 +6948,142 @@ ideas:
     history:
       - date: 2026-12-15
         note: "Created and parked on the astrocyte night as the skeptical counterweight to gfap-gated-astrocyte-amyloid-combination. Identifiers verified this session (Iliff 2012 PMID 22896675; Xu 2015 AQP4-KO PMID 26526066; Zeppenfeld 2017 PMID 27893874; Cramer/bexarotene PMID 22323736, whose plaque-clearance claim failed replication in four 2013 Science comments). Parked, not killed: AQP4 has independent genetic support."
+
+  - id: liebig-bottleneck-combination-design
+    title: "Design AD combinations like Liebig / Theory of Constraints - relieve the limiting step, then the next"
+    created: 2026-12-16
+    lens: combination-timing
+    goal: slow
+    status: new
+    mechanism: >-
+      Outside-field source: agronomy's Liebig/Sprengel law of the minimum (yield set by the scarcest
+      factor, not the total; van der Ploeg 1999, 10.2136/sssaj1999.6351055x) and Goldratt's Theory of
+      Constraints (throughput set by the single bottleneck; improving a non-bottleneck does nothing).
+      Map to AD: clinical outcome is limited by the WORST-functioning step in the cascade. Concrete
+      evidence that amyloid is an upstream initiator but NOT the proximate rate-limiter of decline:
+      neurofibrillary tangles and neurodegeneration, not plaque load, track severity (Arriagada 1992,
+      Neurology, PMID 1549228; Nelson 2012, JNEN, PMID 22487856), and single-target anti-amyloid clears
+      plaque but slows decline only modestly (lecanemab PMID 36449413; donanemab PMID 37459141), with a
+      ~99.6% historical single-target failure rate (Cummings 2014, PMID 25024750). Tonight's model
+      (scripts/combination_bottleneck_liebig_2026_12_16.py) shows the design rule: spending on a
+      non-bottleneck step buys ~0, dumping all budget on the current bottleneck wastes the excess once it
+      MOVES, and a balanced/adaptive allocation (a combination that relieves the current limiter then the
+      next) wins. Hypothesis: adaptive, bottleneck-tracking combination/sequencing beats fixed maximal
+      single-target dosing.
+    novelty: >-
+      Derives the combination/sequencing conclusion from operations-research/agronomy first principles
+      rather than restating "target multiple pathways", and makes the bottleneck-tracking (water-filling)
+      allocation an explicit, falsifiable design rule. A dedicated scan found no open project or AI agent
+      using TOC/Liebig framing for AD combination design.
+    against: >-
+      AD is increasingly seen as a NETWORK of interacting pathologies with compensation, not a strict
+      linear chain, so a naive single-bottleneck reading is too clean (real cascades are soft-min, not a
+      hard minimum); the tau-not-amyloid severity correlation is associational and the causal reading is
+      contested; and the step "capacities" are unmeasured, so the allocation rule is a heuristic, not a
+      dosing calculator.
+    falsify: >-
+      If a fixed maximal single-target regimen matches an adaptive bottleneck-tracking combination at
+      matched total exposure (i.e. relieving the current limiter then the next adds nothing), the TOC
+      framing is wrong for AD. If improving a demonstrably non-limiting step produces real clinical
+      benefit, the min-limited premise fails.
+    evidence: observational
+    safety: "A design heuristic from clinicopathology + an allocation model; no participant-level data, no intervention. Not medical advice."
+    next: "Map the symptomatic-stage cascade steps to candidate agents, identify the current limiter (tau spread / neurodegeneration, not plaque), and specify an adaptive bottleneck-tracking combination to test against fixed single-target dosing."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/1549228/"
+      - "https://pubmed.ncbi.nlm.nih.gov/22487856/"
+      - "https://pubmed.ncbi.nlm.nih.gov/25024750/"
+      - "https://doi.org/10.2136/sssaj1999.6351055x"
+    history:
+      - date: 2026-12-16
+        note: "Created on the combination-timing / outside-field night (source: Liebig law of the minimum + Goldratt Theory of Constraints), with tonight's water-filling model. Identifiers verified this session (Arriagada 1992 PMID 1549228; Nelson 2012 PMID 22487856; Cummings 2014 PMID 25024750; Liebig history 10.2136/sssaj1999.6351055x). Honest limit flagged by the research: AD is a network with compensation, so the hard-min reading is too clean."
+
+  - id: parallel-route-coverage-not-resistance-management
+    title: "Borrow 'block all parallel routes' from resistance management - but not the Darwinian mandate, which AD lacks"
+    created: 2026-12-16
+    lens: combination-timing
+    goal: slow
+    status: new
+    mechanism: >-
+      Outside-field source: evolutionary resistance management, where combining independent mechanisms is
+      MANDATORY because a replicating, mutating pathogen escapes any single agent (HIV cART, Gulick 1997,
+      PMID 9287228; TB multidrug, MRC 1950, PMID 14772553; malaria ACT, White 1999, PMID 10371589;
+      agricultural refugia, Tabashnik 2008, PMID 18259177; math core Bonhoeffer 1997, PMID 9192676). AD
+      does route around a single-target block via PARALLEL pathways: amyloid-independent tau (primary
+      age-related tauopathy, Crary 2014, PMID 25348064; amyloid-independent tau regulators, van der Kant
+      2020, 10.1038/s41583-019-0240-3) and parallel inflammatory drive (NLRP3, Heneka 2013, PMID
+      23254930). Hypothesis: combinations should cover the parallel escape routes a single target leaves
+      open - BUT the transferable kernel is only "block parallel routes simultaneously", NOT the
+      evolutionary dynamics, because AD has no replicating/mutating/selectable agent; "escape" here is
+      FIXED pathway redundancy, not Darwinian selection.
+    novelty: >-
+      Imports the resistance-management lens and then explicitly KILLS its naive form for AD (no mutation
+      + selection, so combination is not mandatory the way it is in infection), keeping only the
+      parallel-route-coverage kernel. The scan found the resistance/escape framing has not been applied to
+      AD (the word 'resistance' in AD usually means resilience - a different concept), so the honest,
+      caveated version is the contribution.
+    against: >-
+      Without Darwinian escape, the strong infectious-disease argument for mandatory combination does not
+      hold, so this may collapse into the generic "target multiple pathways" point the field already makes
+      (Salloway 2020, 10.1002/trc2.12073); and there is NO positive outcome data from any parallel-mechanism
+      AD combination trial yet (DIAN-TU Tau NexGen NCT05269394 and the Alzheimer's Tau Platform are
+      ongoing). The analogy is motivational, not mechanistic.
+    falsify: >-
+      If blocking a single dominant route does NOT get bypassed by a parallel route (i.e. single-target
+      therapy is limited by potency/stage, not by escape), then covering parallel routes adds nothing and
+      the frame is wrong. If a parallel-mechanism combination fails to beat the better single agent at
+      matched stage, the escape-coverage rationale is not operative.
+    evidence: preclinical
+    safety: "A combination-rationale analysis from infectious-disease analogy + AD pathway biology; no participant-level data, no intervention. Not medical advice."
+    next: "List the parallel routes a leading single target (amyloid) leaves open (amyloid-independent tau; parallel inflammation) and specify the minimal combination that covers them, flagging that the case is redundancy-coverage, not resistance prevention."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/25348064/"
+      - "https://doi.org/10.1038/s41583-019-0240-3"
+      - "https://pubmed.ncbi.nlm.nih.gov/9192676/"
+      - "https://pubmed.ncbi.nlm.nih.gov/10371589/"
+    history:
+      - date: 2026-12-16
+        note: "Created on the outside-field night (source: evolutionary resistance management). Infectious-disease identifiers verified this session (Gulick HIV PMID 9287228; MRC TB PMID 14772553; White malaria PMID 10371589; Tabashnik Bt PMID 18259177; Bonhoeffer PMID 9192676) and AD parallel-route identifiers (PART Crary 2014 PMID 25348064; van der Kant 2020 10.1038/s41583-019-0240-3; NLRP3 Heneka 2013 PMID 23254930). The decisive honest caveat: AD lacks the mutation+selection that makes combination mandatory in infection, so only the 'cover parallel routes' kernel transfers."
+
+  - id: decorrelated-portfolio-subtype-matched-combination
+    title: "Pick a combination as a decorrelated portfolio of mechanisms matched to AD molecular subtypes"
+    created: 2026-12-16
+    lens: combination-timing
+    goal: slow
+    status: new
+    mechanism: >-
+      Outside-field source: Markowitz mean-variance portfolio theory (1952, 10.1111/j.1540-6261.1952.tb01525.x)
+      - for a given expected return, variance is minimized by combining LOW-correlation assets. Map to AD:
+      different patients are driven by different dominant mechanisms - replicated tau-PET spatial subtypes
+      (Vogel 2021, Nat Med, PMID 33927414) and CSF proteomic subtypes with distinct genetic profiles
+      (Tijms 2024, Nat Aging, PMID 38195725; immune vs plasticity vs BBB), within the ATN heterogeneity
+      framework (Jack 2018, PMID 29653606). Hypothesis: choose a combination whose component mechanisms are
+      DECORRELATED across these subtypes, so at least one mechanism matches each patient (raising the
+      responder fraction) and the variance of outcome across a heterogeneous population falls - the
+      response-diversity revisit at the treatment level rather than the circuit level.
+    novelty: >-
+      Applies portfolio diversification to COMBINATION drug selection (decorrelated mechanisms matched to
+      molecular subtypes), which the scan found only thinly precedented (grey-lit math notes; R&D-pipeline
+      portfolio theory is a different use) and essentially unexploited in peer-reviewed AD - and ties it
+      to the response-diversity idea as decorrelation across patients.
+    against: >-
+      Mean-variance optimizers tend to pick similar-risk assets and can UNDER-diversify if used naively; the
+      CSF subtypes are largely single-center (Tijms, limited replication); and selecting for decorrelation
+      assumes the subtypes are stable, mechanism-matched targets exist, and that "at least one works" is the
+      right objective (it may dilute dose/benefit). Speculative - the weakest of the night's three frames.
+    falsify: >-
+      In silico on the subtype structure (and later on open subtype data), test whether a decorrelated-
+      mechanism combination raises the responder fraction / lowers outcome variance versus a fixed
+      best-single-mechanism combination at matched mean effect. If it does not, the portfolio framing adds
+      nothing over picking the best mechanism.
+    evidence: observational
+    safety: "A selection-method concept on published subtype data + portfolio math; no participant-level data, no intervention. Not medical advice."
+    next: "Prototype the decorrelated-portfolio objective on the published subtype structure (tau-PET / CSF subtypes), comparing responder fraction and outcome variance against a fixed combination."
+    sources:
+      - "https://doi.org/10.1111/j.1540-6261.1952.tb01525.x"
+      - "https://pubmed.ncbi.nlm.nih.gov/33927414/"
+      - "https://pubmed.ncbi.nlm.nih.gov/38195725/"
+      - "https://pubmed.ncbi.nlm.nih.gov/29653606/"
+    history:
+      - date: 2026-12-16
+        note: "Created on the outside-field night (source: Markowitz portfolio theory). Identifiers verified this session (Markowitz 1952 10.1111/j.1540-6261.1952.tb01525.x; tau-PET subtypes Vogel 2021 PMID 33927414; CSF subtypes Tijms 2024 PMID 38195725; ATN Jack 2018 PMID 29653606). Flagged as the weakest frame: mean-variance can under-diversify and the subtypes are partly single-center; ties to the response-diversity revisit as decorrelation across patients."
