@@ -369,3 +369,11 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/28846757/]
     checked: 2026-12-13
     verified_by_us: true
+  - id: sporadic-ad-clearance-not-production
+    claim: Sporadic Alzheimer's is an amyloid-clearance failure, not overproduction, and amyloid is near-ceiling by symptom onset
+    grade: B
+    effect: Stable-isotope kinetics found roughly normal Abeta production but ~30% slower clearance in sporadic AD (Mawuenyega 2010, small n). Amyloid-PET/CSF Abeta are near-ceiling ~15 years before symptoms while tau and neurodegeneration track onset (Bateman 2012, DIAN; Barthelemy amyloid-clock 2024). Consistent with BACE inhibitors (production blockers) failing or worsening cognition at symptomatic/earlier stage (Sperling 2021 and the verubecestat trials) and anti-amyloid antibodies (a clearance mechanism) helping most at lower tau.
+    implication: At the symptomatic stage the rate-limiting step is clearance plus downstream tau, not production; a combination should not stack a production blocker on a clearance drug (the "empty pool" trap). Production is normal, not stopped - do not overstate to "production has halted".
+    sources: [https://pubmed.ncbi.nlm.nih.gov/21148344/, https://pubmed.ncbi.nlm.nih.gov/22784036/, https://pubmed.ncbi.nlm.nih.gov/38400792/, https://pubmed.ncbi.nlm.nih.gov/33464300/]
+    checked: 2026-12-14
+    verified_by_us: true

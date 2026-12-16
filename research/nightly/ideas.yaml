@@ -2420,7 +2420,7 @@ ideas:
     created: 2026-11-05
     lens: resilience
     goal: understand
-    status: new
+    status: investigating
     mechanism: >-
       Borrowed from ecology's insurance hypothesis (Yachi & Loreau 1999, 10.1073/pnas.96.4.1463;
       response diversity, Elmqvist 2003, 10.1890/1540-9295(2003)001[0488:RDECAR]2.0.CO;2): functional
@@ -2433,7 +2433,7 @@ ideas:
     novelty: >-
       Explicitly distinct from the repo's redundancy (Fiedler/algebraic-connectivity) metric - it is
       about the correlation structure of vulnerability across redundant paths, a claim the redundancy
-      metric cannot make. Closest formalism is Edelman & Gally degeneracy (10.1073/pnas.131216798).
+      metric cannot make. Closest formalism is Edelman & Gally degeneracy (10.1073/pnas.231499798).
     against: >-
       AD presents essentially one chronic stressor (tau), so "diversity of responses to different
       stresses" barely applies; per-circuit response curves are unmeasured (we have at best
@@ -2446,14 +2446,18 @@ ideas:
       education. If it adds nothing, the construct is redundant with redundancy and dies.
     evidence: observational
     safety: "A modeling/metric concept on open summary and atlas data; no participant-level data; no intervention. Not medical advice."
-    next: "Prototype the decorrelated-vs-correlated vulnerability contrast in-silico on the synthetic connectome, then scope the Allen/Agora cell-type vulnerability maps needed for a real index."
+    next: "Build the real index: a response-diversity term (1 - vulnerability correlation across the circuits serving one function) from open SEA-AD / Agora cell-type vulnerability maps x a connectome, and test incremental validity over the Fiedler redundancy metric and education."
     sources:
       - "10.1073/pnas.96.4.1463"
       - "10.1890/1540-9295(2003)001[0488:RDECAR]2.0.CO;2"
-      - "10.1073/pnas.131216798"
+      - "10.1073/pnas.231499798"
+      - "https://pubmed.ncbi.nlm.nih.gov/30559469/"
+      - "https://pubmed.ncbi.nlm.nih.gov/39402332/"
     history:
       - date: 2026-11-05
         note: "Created on the resilience / outside-medicine night; deliberately carved apart from reserve-as-redundancy-threshold (spare capacity) - this is decorrelated vulnerability, the insurance-hypothesis reading."
+      - date: 2026-12-14
+        note: "Advanced on the combination-timing night (status new -> investigating). Built the in-silico prototype the idea asked for (scripts/combination_response_diversity_2026_12_14.py): at matched redundancy and matched marginal vulnerability, decorrelated circuit failure preserves function far more often than correlated failure (+0.25 at intermediate load), and a circuit-count/redundancy metric is blind to it - confirming response diversity is a separate axis. Corrected the Edelman & Gally degeneracy DOI to the verified 10.1073/pnas.231499798 (PMID 11698650). A dedicated literature scan found the biology leans toward CORRELATED vulnerability (shared tau-homeostasis / synaptic / convergent-module signatures across vulnerable excitatory neurons: Fu 2019 PMID 30559469; Otero-Garcia 2022 PMID 35882228; Roussarie 2020 PMID 32603655) - i.e. the fragile regime - and that the index is constructible from open SEA-AD (Gabitto 2024 PMID 39402332) and Agora maps but has never been built. The circuit-level correlation term itself is still unmeasured."
   - id: biomarker-futility-gate-platform
     title: "Use p-tau217/tau as an adaptive drop-rule and enrichment gate, never to graduate an arm"
     created: 2026-11-06
@@ -6674,3 +6678,139 @@ ideas:
     history:
       - date: 2026-12-13
         note: "Created and immediately killed on the prevention-population / women night. All core identifiers verified this session (WHIMS Shumaker 2003 PMID 12771112 and 2004 PMID 15213206; KEEPS-Cog Gleason 2015 PMID 26035291; ELITE-Cog Henderson 2016 PMID 27421538; Finnish registry Savolainen-Peltonen 2019 PMID 30842086; USPSTF Grade D 2022 PMID 36318127). A good night kills a tempting idea: the timing-hypothesis RCT built to rescue the observational signal came back null, and guidelines reject it for prevention."
+
+  - id: rate-limiting-step-combination-match
+    title: "At the symptomatic stage, match a combination to the rate-limiting step - do not drug an emptied pool"
+    created: 2026-12-14
+    lens: combination-timing
+    goal: slow
+    status: new
+    mechanism: >-
+      By the time of symptoms, amyloid accumulation is near its ceiling (Bateman 2012, NEJM, PMID
+      22784036; Jack 2013; Barthelemy amyloid-clock, Ann Neurol 2024, PMID 38400792), and sporadic AD is
+      a CLEARANCE disease, not an overproduction disease - amyloid production rates are normal while
+      clearance is ~30% slower (Mawuenyega 2010, Science, PMID 21148344). So a production blocker (a BACE
+      inhibitor) acts on a step that is not rate-limiting at this stage, which fits why BACE inhibition
+      fails and even worsens cognition symptomatically (Egan 2018/2019; Sperling 2021, PMID 33464300),
+      while anti-amyloid antibodies (a clearance mechanism) help most at lower tau / earlier stage
+      (donanemab Sims 2023; lecanemab van Dyck 2023). Hypothesis: a symptomatic-stage combination should
+      pair a clearance mechanism with a downstream (tau) mechanism, and adding a production blocker to a
+      clearance drug is drugging an already-emptied pool - predicted to add toxicity without benefit.
+    novelty: >-
+      Turns the "amyloid cascade" timeline into an explicit COMBINATION-SELECTION rule keyed to the
+      rate-limiting step at the patient's stage, and makes the falsifiable prediction that a
+      production-blocker + clearance pairing is inert-to-harmful at symptomatic stage - a specific
+      "empty pool" claim the field treats only as post-hoc commentary.
+    against: >-
+      "Production has plateaued" is an over-tight phrasing; what is shown is that accumulation is near
+      ceiling and that sporadic AD is clearance-limited - production is normal, not stopped. The exact
+      BACE-inhibitor-on-antibody pairing has never been tested, so the empty-pool prediction for it is
+      mechanistic reasoning, not data; and BACE-inhibitor harm may be on-target APP-processing toxicity
+      rather than a pure rate-limiting-step argument.
+    falsify: >-
+      If, at symptomatic stage, adding a production blocker (BACE inhibitor) to an amyloid-clearing
+      antibody improves outcomes over the antibody alone, the empty-pool / rate-limiting-step rule is
+      wrong. More broadly, if a combination whose two mechanisms hit the same (clearance) step beats a
+      clearance + downstream-tau combination at matched exposure, the rule fails.
+    evidence: RCT
+    safety: >-
+      A trial-design/combination-selection argument grounded in failed and successful trials; no
+      participant-level data, no intervention here. Research hypothesis, not medical advice.
+    next: "Lay out the symptomatic-stage rate-limiting step (clearance + tau spread) against each pipeline mechanism, and flag any proposed combination that stacks two same-step (e.g. two amyloid-lowering) mechanisms as redundant."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/21148344/"
+      - "https://pubmed.ncbi.nlm.nih.gov/22784036/"
+      - "https://pubmed.ncbi.nlm.nih.gov/33464300/"
+      - "https://pubmed.ncbi.nlm.nih.gov/38400792/"
+    history:
+      - date: 2026-12-14
+        note: "Created on the combination-timing / symptomatic-stage night. Identifiers verified this session (Mawuenyega 2010 clearance-not-production PMID 21148344; Bateman 2012 PMID 22784036; Barthelemy amyloid-clock PMID 38400792; atabecestat harm Sperling 2021 PMID 33464300). The exact BACE-on-antibody pairing is untested, so that prediction is reasoning, not data."
+
+  - id: amyloid-first-then-tau-sequencing
+    title: "Clear amyloid first, then add anti-tau: test the sequence, not just the combination, at symptomatic stage"
+    created: 2026-12-14
+    lens: combination-timing
+    goal: slow
+    status: new
+    mechanism: >-
+      Amyloid precedes and is near-ceiling by symptom onset while tau-mediated neurodegeneration tracks
+      symptoms (Bateman 2012; Jack 2013), motivating a SEQUENCE: clear amyloid first, then add an anti-tau
+      agent, rather than giving either alone or both from day one. This is exactly what the open DIAN-TU
+      Tau NexGen platform does in dominantly-inherited AD - anti-amyloid for ~6 months, then randomize to
+      add the microtubule-binding-region anti-tau antibody etalanetug/E2814 (open-label phase 1b/2 safety
+      and target-engagement anchor: Andreozzi 2026, Alzheimers Res Ther, PMID 41964075) - and a planned
+      sporadic-AD factorial (Alzheimer's Tau Platform). Component engagement exists: the MAPT ASO
+      BIIB080/MAPTRx lowered CSF tau ~50% and tau-PET in mild AD (Mummery 2023, Nat Med,
+      10.1038/s41591-023-02326-3), though the AADvac1 tau vaccine missed clinical endpoints (Novak 2021).
+      Hypothesis: at symptomatic stage, amyloid-first-then-tau beats simultaneous or either-alone because
+      lowering amyloid first removes an upstream driver that otherwise keeps re-seeding tau.
+    novelty: >-
+      Frames the question as SEQUENCING (order and interval), not just "combine two drugs", and ties the
+      falsification to an already-running open platform (DIAN-TU Tau NexGen) rather than proposing a new
+      trial - the contribution is the explicit, testable ordering claim and its kill condition.
+    against: >-
+      No combination or sequence has reported efficacy; the DIAN-TU rationale is sourced to protocol +
+      institutional news, not an efficacy result; the clearest component (AADvac1) was clinically null;
+      and "amyloid first" assumes amyloid keeps driving tau at symptomatic stage, which the attenuated
+      anti-amyloid benefit at high tau suggests may already be too late once tau is self-propagating.
+    falsify: >-
+      If a head-to-head shows simultaneous anti-amyloid + anti-tau (or anti-tau alone) matches or beats
+      the amyloid-first-then-tau sequence at symptomatic stage, the sequencing claim is wrong. If anti-tau
+      target engagement and clinical effect are independent of prior amyloid clearance, the ordering adds
+      nothing.
+    evidence: preclinical
+    safety: "A sequencing/trial-design hypothesis anchored to running trials; no participant-level data, no intervention. Not medical advice."
+    next: "Track DIAN-TU Tau NexGen and the Alzheimer's Tau Platform readouts; specify the simultaneous-vs-sequential contrast and the interval that would distinguish 're-seeding removed' from 'too late'."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/22784036/"
+      - "https://pubmed.ncbi.nlm.nih.gov/41964075/"
+      - "10.1038/s41591-023-02326-3"
+    history:
+      - date: 2026-12-14
+        note: "Created on the combination-timing / symptomatic-stage night. Identifiers verified this session (Bateman 2012 PMID 22784036; E2814/etalanetug open-label Andreozzi 2026 PMID 41964075; MAPTRx Mummery 2023 10.1038/s41591-023-02326-3). Honest limit: no combination/sequence has reported efficacy, and the DIAN-TU sequencing rationale is protocol/news, not an efficacy publication."
+
+  - id: response-diversity-combination-decorrelate
+    title: "A combination that DECORRELATES circuit vulnerability may beat one that adds redundancy"
+    created: 2026-12-14
+    lens: combination-timing
+    goal: slow
+    status: new
+    mechanism: >-
+      From the response-diversity frame (revisit idea) and tonight's model
+      (scripts/combination_response_diversity_2026_12_14.py): a cognitive function served by parallel
+      circuits is preserved far more often when the circuits fail INDEPENDENTLY than when they fail
+      together, at matched redundancy and matched marginal vulnerability (model gap +0.25 at intermediate
+      load). The AD biology leans toward CORRELATED failure - vulnerable excitatory neurons share a
+      tau-homeostasis / synaptic / convergent-module susceptibility signature (Fu 2019, Nat Neurosci, PMID
+      30559469; Otero-Garcia 2022, Neuron, PMID 35882228; Roussarie 2020, Neuron, PMID 32603655) - the
+      fragile regime. Hypothesis: a combination whose second agent targets that SHARED failure mode (e.g.
+      a tau-homeostasis / proteostasis or synaptic-vulnerability lever) added to a primary disease-
+      modifying drug buys resilience by DECORRELATING circuit failure, which the model shows beats adding
+      a redundant but equally-vulnerable circuit (model: +0.127 vs +0.018 at a hard load).
+    novelty: >-
+      A dedicated scan found no published therapy or combination framed as decorrelating circuit
+      vulnerability (vs adding redundancy) in brain or AD, and no AI/open project using response diversity
+      as an AD resilience metric - genuinely open ground. The combination goal here is resilience via
+      decorrelation, distinct from the catalogue's redundancy/reserve ideas.
+    against: >-
+      The circuit-level vulnerability-correlation term is unmeasured (only cell-type-level correlation is
+      published), so the target is inferred; AD presents essentially one stressor (tau), so "response
+      diversity to different stresses" barely applies and the shared signature may be irreducible; and it
+      is unclear any drug can selectively decorrelate rather than just lower mean vulnerability. The whole
+      idea inherits the revisit's untestability risk.
+    falsify: >-
+      Build the response-diversity index from open SEA-AD/Agora maps x a connectome; if decorrelating
+      interventions (in-silico, by down-weighting the shared-signature susceptibility) do not improve
+      function-at-matched-tau beyond an equal-magnitude uniform vulnerability reduction, the decorrelation
+      claim adds nothing over just lowering vulnerability.
+    evidence: in-silico
+    safety: "A modeling/combination-design concept on open atlas data; no participant-level data, no intervention. Not medical advice."
+    next: "In-silico, contrast a 'decorrelating' vulnerability reduction (targeting the shared tau-homeostasis signature) against a uniform reduction of the same magnitude on the response-diversity model, then on a real SEA-AD-derived vulnerability map."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/30559469/"
+      - "https://pubmed.ncbi.nlm.nih.gov/35882228/"
+      - "https://pubmed.ncbi.nlm.nih.gov/32603655/"
+      - "10.1073/pnas.231499798"
+    history:
+      - date: 2026-12-14
+        note: "Created on the combination-timing night from tonight's response-diversity model. Identifiers verified this session (Fu 2019 PMID 30559469; Otero-Garcia 2022 PMID 35882228; Roussarie 2020 PMID 32603655; Edelman & Gally degeneracy 10.1073/pnas.231499798). The decorrelation-therapy framing has no published instantiation found - open ground, but the circuit-level correlation it targets is still unmeasured."
