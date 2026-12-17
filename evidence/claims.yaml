@@ -393,3 +393,20 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/1549228/, https://pubmed.ncbi.nlm.nih.gov/22487856/]
     checked: 2026-12-16
     verified_by_us: true
+  - id: tau-engagement-not-sufficient-for-cognition
+    claim: Lowering a tau/amyloid target-engagement marker does not imply cognitive benefit
+    grade: A
+    effect: Anti-tau antibodies engaged their target yet failed cognitively - gosuranemab lowered free N-terminal CSF tau (p<0.0001) with no CDR-SB effect (TANGO); the N-terminal anti-tau class (gosuranemab, tilavonemab, semorinemab) all failed. Gantenerumab cleared substantial amyloid and lowered CSF p-tau181 but missed CDR-SB (GRADUATE). Across 10 verified arms, an "any proximal marker moved" gate kept both cognitive winners but also most losers (specificity ~0.25), whereas a disease-proximal gate (deep amyloid clearance to negativity, tau-PET, or plasma p-tau217) separated winners from losers.
+    implication: Target engagement is a sound STOP/futility gate (drop arms that fail to engage) but a dangerous GO/graduation criterion. A biomarker used to advance an arm must be disease-proximal (amyloid-negativity depth, tau-PET, p-tau217 or MTBR-tau243), never engagement-only (free/total CSF tau, p-tau181, a mere centiloid drop), and a cognitive endpoint is still required to graduate.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/38012285/, https://pubmed.ncbi.nlm.nih.gov/37966285/, https://pubmed.ncbi.nlm.nih.gov/38386949/, https://pubmed.ncbi.nlm.nih.gov/37458272/]
+    checked: 2026-12-17
+    verified_by_us: true
+
+  - id: tau-pet-more-prognostic-than-amyloid
+    claim: Tau-PET predicts future cognitive decline better than amyloid - earliest is not most prognostic
+    grade: A
+    effect: In a multicenter study, baseline tau-PET explained the most variance in future cognitive decline (R-squared ~0.35) versus MRI (~0.24) or amyloid-PET (~0.17), with amyloid often non-significant once tau was controlled (Ossenkoppele 2021). Amyloid (and its cheap proxy plasma p-tau217, Hansson 2025) changes earliest but is the weaker prognostic marker.
+    implication: The earliest marker (amyloid/p-tau217) is best for cheap enrichment, while staging who will progress needs a tau/synaptic marker - motivating a two-tier screen, with the honest caveat that combined panels must beat the single cheap marker on EXTERNAL (not internal) validation.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/34180956/, https://pubmed.ncbi.nlm.nih.gov/40952756/]
+    checked: 2026-12-17
+    verified_by_us: true

@@ -2467,7 +2467,7 @@ ideas:
     created: 2026-11-06
     lens: red-team
     goal: understand
-    status: new
+    status: investigating
     mechanism: >-
       The survivable kernel of the parked treat-to-target idea. Keep the HIV/oncology
       measure-combine-adapt borrowing but change what the tau marker does: use plasma p-tau217 (or
@@ -2499,6 +2499,8 @@ ideas:
     history:
       - date: 2026-11-06
         note: "Spun out of the parked treat-to-target-proximal-biomarker on the red-team night; the biomarker as a drop-rule/enrichment gate, not a graduation surrogate."
+      - date: 2026-12-17
+        note: "Advanced (new -> investigating) on the earliest-signal night, and SHARPENED by tonight's retrospective model (scripts/earliest_signal_futility_gate_2026_12_17.py) over 10 verified anti-amyloid/anti-tau arms. A pure target-ENGAGEMENT gate has high sensitivity but specificity ~0.25 as a GO/graduate rule: it wrongly keeps known losers because engagement does not equal benefit - gosuranemab lowered free N-terminal CSF tau p<1e-4 and still failed cognitively (TANGO PMID 38012285); gantenerumab cleared amyloid and moved p-tau181 and failed (GRADUATE PMID 37966285). A DISEASE-PROXIMAL gate (deep amyloid clearance to negativity / tau-PET / plasma p-tau217) separated both winners from every loser (specificity 1.0 on this set). Conclusion: the gate is sound as a STOP/futility rule (drop non-engagers - solanezumab, zagotenemab were true failures, PMIDs 37458272, 38386949) and dangerous as a GO rule unless the marker is disease-proximal; the cognitive endpoint still graduates. Spawned claim tau-engagement-not-sufficient-for-cognition."
   - id: practice-curve-deviation-endpoint
     title: "Score cognitive improvement as normalization of the practice-learning curve, not raw change"
     created: 2026-11-06
@@ -7087,3 +7089,128 @@ ideas:
     history:
       - date: 2026-12-16
         note: "Created on the outside-field night (source: Markowitz portfolio theory). Identifiers verified this session (Markowitz 1952 10.1111/j.1540-6261.1952.tb01525.x; tau-PET subtypes Vogel 2021 PMID 33927414; CSF subtypes Tijms 2024 PMID 38195725; ATN Jack 2018 PMID 29653606). Flagged as the weakest frame: mean-variance can under-diversify and the subtypes are partly single-center; ties to the response-diversity revisit as decorrelation across patients."
+
+  - id: critical-slowing-down-sign-test
+    title: "Measure the SIGN of critical slowing down on cheap dense data - nobody has, and it is 12-month testable"
+    created: 2026-12-17
+    lens: earliest-signal
+    goal: detect
+    status: new
+    mechanism: >-
+      Dynamical-systems theory predicts that a system approaching a tipping point shows RISING variance
+      and autocorrelation (critical slowing down; the Scheffer early-warning family), while the opposing
+      neurodegenerative logic - lost neurons, shortened timescales - predicts FALLING persistence. A
+      dedicated scan found NO study has measured the sign in densely-sampled human BEHAVIORAL AD
+      (targeted searches returned zero hits); adjacent neural evidence (intrinsic timescales lengthen in
+      MCI/AD: Lee 2024, PMID 38658167; impaired functional criticality: Han 2018, PMID 29358749) is
+      directionally consistent with slowing but was never framed as tipping-point detection. Hypothesis:
+      in amyloid-positive people, a cheap passively-sampled signal (keystroke/typing dynamics, actigraphy,
+      home digital cognition) sampled densely over 12 months will show a measurable sign - variance and
+      lag-1 autocorrelation either rising (approach to a transition) or falling (neuron loss) - and which
+      sign appears, and in whom, is itself the earliest dynamical readout.
+    novelty: >-
+      Turns an unmeasured conceptual question (the SIGN of critical slowing down in AD) into a concrete,
+      cheap, 12-month-testable measurement on passive data, and pairs it with amyloid status so the sign
+      can be read as early-warning vs degeneration. The catalogue's prior tipping-point ideas assumed a
+      basin exists; this one measures whether the dynamical signature is even present and which way it
+      points.
+    against: >-
+      Critical slowing down is unmeasured in human AD partly because it may be undetectable: behavioral
+      series are short, noisy, and confounded by mood/sleep/practice; the sign could be swamped by
+      measurement error at feasible sampling rates; and a snapshot-vs-recovery-rate mismatch (sampling
+      slower than the system recovers) would make it invisible. It may also be neither cleanly rising nor
+      falling.
+    falsify: >-
+      Collect 12 months of dense passive data (typing or actigraphy) in amyloid-positive vs amyloid-
+      negative cognitively unimpaired people and estimate variance and lag-1 autocorrelation trajectories.
+      If neither rises nor falls detectably above a noise floor (pre-registered), or the sign does not
+      differ by amyloid status / progression, the dynamical-early-warning readout is dead for this measure.
+    evidence: observational
+    safety: "A measurement/analysis concept on passive digital data; any deployment needs consent/privacy care; no participant-level data here. Not medical advice."
+    next: "Specify the dense-sampling design and a noise-floor/power calc for detecting a variance or autocorrelation trend over 12 months; dry-run the estimator on simulated near-critical vs degenerating series."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/38658167/"
+      - "https://pubmed.ncbi.nlm.nih.gov/29358749/"
+      - "https://pubmed.ncbi.nlm.nih.gov/29379963/"
+    history:
+      - date: 2026-12-17
+        note: "Created on the earliest-signal / 12-month-testable night. The decisive finding (verified by a dedicated scan) is that the SIGN of critical slowing down has never been measured in densely-sampled human behavioral AD - a genuine open gap. Adjacent neural-timescale evidence (Lee 2024 PMID 38658167; Han 2018 PMID 29358749) and preclinical actigraphy (Ju/Holtzman 2018 PMID 29379963) are verified; the behavioral early-warning measurement is the novel, cheap, falsifiable bet."
+
+  - id: resilient-nonprogressor-earliest-signal
+    title: "Find the signal that predicts who will NOT progress despite being amyloid-positive"
+    created: 2026-12-17
+    lens: earliest-signal
+    goal: detect
+    status: new
+    mechanism: >-
+      Most earliest-signal work predicts who WILL decline; the inverse - who stays stable despite being
+      amyloid-positive - is a distinct, under-built target with direct trial value (it defines the
+      placebo-arm non-progressors who dilute every prevention trial). Non-progression tracks downstream
+      RESISTANCE TO TAU plus brain maintenance (education protective at lower tau, cortical thickness;
+      Ossenkoppele 2023, Brain, PMID 36967222), not lower amyloid. Hypothesis: a baseline signature
+      combining a resistance-to-tau proxy (low tau-PET or plasma p-tau217 for a given amyloid load) with a
+      maintenance proxy (cortical thickness / cognitive reserve) predicts 12-month stability in
+      amyloid-positive cognitively unimpaired people better than amyloid status does - a positive,
+      enrichment-relevant earliest signal.
+    novelty: >-
+      Frames the earliest signal as a NON-progression predictor (negative-predictive / resilience), which
+      the field under-builds relative to decline predictors, and ties it to trial enrichment (excluding
+      predicted non-progressors sharpens prevention trials) - distinct from the catalogue's
+      disease-tolerance-slope idea, which is a group endpoint, not a per-person 12-month enrichment screen.
+    against: >-
+      Non-progression over 12 months may just be low baseline tau (resistance in disguise / regression to
+      the mean), not a separable resilience signal; the resilience determinants are observational and
+      partly education/genetics (hard to act on); and a 12-month window is short for detecting
+      non-progression in a slowly-progressing preclinical group.
+    falsify: >-
+      In amyloid-positive cognitively unimpaired people with baseline tau-PET/p-tau217 and a maintenance
+      proxy, test whether the resilience signature predicts 12-month cognitive stability BEYOND baseline
+      tau alone. If it adds nothing over baseline tau, it is resistance-in-disguise and the separate
+      resilience-signal claim fails.
+    evidence: observational
+    safety: "A prognostic/enrichment concept on open summary-level associations; no participant-level data, no intervention. Not medical advice."
+    next: "Specify the resilience signature (tau-for-amyloid residual + maintenance proxy) and test incremental 12-month predictive value over baseline tau on an open summary dataset."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/36967222/"
+      - "https://pubmed.ncbi.nlm.nih.gov/34180956/"
+    history:
+      - date: 2026-12-17
+        note: "Created on the earliest-signal night. Grounded in verified resilience determinants (Ossenkoppele 2023 resistance-to-tau + maintenance, PMID 36967222) and the tau-prognostic finding (Ossenkoppele 2021 PMID 34180956). The honest kill test is whether the signature beats baseline tau alone - otherwise it is resistance-in-disguise."
+
+  - id: two-tier-earliest-vs-prognostic-screen
+    title: "Two-tier screen: cheap earliest marker to enrich, a prognostic marker to stage - test that the pair beats p-tau217 alone externally"
+    created: 2026-12-17
+    lens: earliest-signal
+    goal: detect
+    status: new
+    mechanism: >-
+      Earliest is not most-prognostic: amyloid (and its cheap proxy plasma p-tau217) changes first, but
+      TAU is the stronger predictor of future decline - tau-PET explained far more variance in future
+      cognitive change (R^2 ~0.35) than amyloid-PET (~0.17), with amyloid often non-significant once tau
+      is controlled (Ossenkoppele 2021, JAMA Neurol, PMID 34180956). Plasma p-tau217 is the cheapest
+      well-validated preclinical enrichment marker (Hansson 2025, JAMA Neurol, PMID 40952756). Hypothesis:
+      a two-tier screen - cheap p-tau217 to ENRICH for amyloid-positive, then a prognostic tier (tau-PET or
+      a p-tau217 SLOPE) to STAGE for likely progression - and the specific 12-month-testable prediction is
+      that adding the prognostic tier beats p-tau217 alone on EXTERNAL validation (not internal
+      cross-validation), by a pre-stated margin.
+    novelty: >-
+      Operationalizes the earliest-vs-most-prognostic distinction as a concrete two-tier screen with a
+      falsifiable external-validation target (the pick's question: does combining signals beat the best
+      single marker externally, and by how much), rather than assuming more markers help.
+    against: >-
+      Combined panels routinely beat single markers on INTERNAL cross-validation but shrink or vanish on
+      EXTERNAL validation (optimism/overfitting); tau-PET is not cheap, so the prognostic tier may break
+      the scale/cost case; and a 12-month cognitive change is a noisy target in preclinical people.
+    falsify: >-
+      On an external cohort (train on one, test on another), test whether p-tau217 + a prognostic tier
+      predicts 12-month decline better than p-tau217 alone by a pre-registered margin. If the external
+      gain is null or within noise, the second tier is not worth its cost and the single cheap marker wins.
+    evidence: observational
+    safety: "A screening-design concept on published marker-performance numbers; no participant-level data, no intervention. Not medical advice."
+    next: "Define the two tiers and the external-validation contrast (p-tau217 alone vs p-tau217 + tau proxy) and the margin that would justify the added cost; scope open cohorts with external-validation structure."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/34180956/"
+      - "https://pubmed.ncbi.nlm.nih.gov/40952756/"
+    history:
+      - date: 2026-12-17
+        note: "Created on the earliest-signal night. Identifiers verified this session (Ossenkoppele 2021 tau-more-prognostic PMID 34180956; Hansson 2025 plasma p-tau217 preclinical PMID 40952756). The falsifiable twist is external (not internal) validation of the combined panel over p-tau217 alone - the usual place multi-marker gains evaporate."
