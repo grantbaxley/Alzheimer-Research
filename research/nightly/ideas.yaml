@@ -1151,6 +1151,8 @@ ideas:
       - "10.1002/dad2.12283"
       - "10.1186/s13195-024-01543-3"
       - "10.1002/alz.087332"
+      - "https://pubmed.ncbi.nlm.nih.gov/15705040/"
+      - "https://pubmed.ncbi.nlm.nih.gov/12603781/"
     history:
       - date: 2026-10-24
         note: "Created on trial-design night, from the scan's central finding that no instrument is validated to detect improvement above baseline."
@@ -1170,6 +1172,20 @@ ideas:
           so far - the crux. Modelled tonight in scripts/improvement_detectability_2026_11_06.py. Also
           corrected a mis-cited source: the old 10.1001/jamaneurol.2014.803 is the PACC decline
           composite, not a practice-effects paper; swapped for FINGER + Jacobs."
+      - date: 2026-12-18
+        note: "Advanced on the frontier-scan night by formalizing the detectability bar as the minimal
+          detectable change MDC95 = 1.96*sqrt(2)*SD*sqrt(1-ICC) (authoritative source Weir 2005, PMID
+          15705040), in scripts/improvement_endpoint_mdc_2026_12_18.py. Per-person: only a high-ICC
+          aggregated measure (M2C2 ICC 0.97 -> MDC 0.48 SD) can call a gain real, and only a LARGE one
+          (a recovery-sleep rebound ~1 SD clears it; a per-person drug effect <=0.25 SD never does);
+          averaged speech (ICC ~0.75 -> MDC 1.39 SD) is group-only. Group-mean MDC falls as 1/sqrt(n),
+          so 'improvement' is reachable as a GROUP contrast long before a personal readout. Two source
+          corrections from this night's verification: the verified connected-speech reliability is ICC
+          >= 0.75 for AVERAGED samples (van den Berg 2024), not the looser '>0.65' stated before; and
+          the recovery-sleep REBOUND should be cited to Belenky 2003 (PMID 12603781, which also shows
+          recovery is often only partial after one night) - the previously cited Grant 2016 validates
+          only the PVT instrument, not the rebound. A dedicated 2026 scan found no new improvement- or
+          reversal-sensitive endpoint, so the gap this idea targets is still open."
 
   - id: remyelination-prevention-window
     title: "Test a cheap remyelination drug early, in high-myelin-risk people, with a myelin imaging endpoint"
@@ -7214,3 +7230,122 @@ ideas:
     history:
       - date: 2026-12-17
         note: "Created on the earliest-signal night. Identifiers verified this session (Ossenkoppele 2021 tau-more-prognostic PMID 34180956; Hansson 2025 plasma p-tau217 preclinical PMID 40952756). The falsifiable twist is external (not internal) validation of the combined panel over p-tau217 alone - the usual place multi-marker gains evaporate."
+
+  - id: ar1001-pde5i-monotherapy-subgroup-watch
+    title: "Catalogue AR1001 (PDE5 inhibitor) as a negative Phase 3 with an unconfirmed monotherapy subgroup"
+    created: 2026-12-18
+    lens: frontier-scan
+    goal: slow
+    status: parked
+    mechanism: >-
+      Frontier-scan catch (CTAD 2026, approved-drug repurposing): AR1001 (mirodenafil), a PDE5 inhibitor
+      approved for erectile dysfunction in South Korea, was tested in early AD in the Phase 3 POLARIS-AD
+      (NCT05531526, verified via ClinicalTrials.gov: Phase 3, Alzheimer disease, active_not_recruiting).
+      Company/CTAD topline: MISSED the primary CDR-SB endpoint in the full ITT population (reported
+      difference ~0.11, not significant); a prespecified monotherapy subgroup (n=604, no cholinesterase
+      inhibitor/memantine) showed ~0.44-point CDR-SB slowing (~31%), with no p-value disclosed and
+      multiplicity control not verifiable from available sources. PDE5 inhibition (raising cGMP/CREB,
+      cerebral blood flow) is the same class as the catalogue's observational sildenafil signal.
+      Hypothesis recorded, not endorsed: the monotherapy subgroup is a candidate effect that must
+      replicate prospectively in a monotherapy-enriched confirmatory trial before it is believed.
+    novelty: >-
+      Records a brand-new (unpublished) Phase 3 repurposing readout the moment it appears and classifies
+      it correctly - a negative primary with a post-hoc-shaped subgroup - rather than as a win; keeps the
+      catalogue current without overstating an announcement.
+    against: >-
+      The headline is a MISS on an adequately-powered Phase 3; the subgroup has the classic post-hoc
+      rescue shape (prespecification claimed but multiplicity not shown, no p-value, unpublished), and
+      monotherapy subgroups are confounded (people not on symptomatic drugs are less advanced and decline
+      differently - see monotherapy-background-confound-gate). Treat as hypothesis-generating only.
+    falsify: >-
+      If a prospective, monotherapy-enriched, multiplicity-controlled trial of AR1001 does not reproduce
+      the ~0.44 CDR-SB slowing, the subgroup was a rescue and the idea dies. If the full peer-reviewed
+      POLARIS-AD paper shows the subgroup does not survive correction, downgrade immediately.
+    evidence: RCT
+    safety: "A frontier-scan catalogue record of a public trial readout; no participant-level data, no intervention. Not medical advice."
+    next: "Watch for the peer-reviewed POLARIS-AD publication and any confirmatory monotherapy trial; do not regrade from 'negative primary' until multiplicity-controlled numbers exist."
+    sources:
+      - "https://clinicaltrials.gov/study/NCT05531526"
+      - "https://pubmed.ncbi.nlm.nih.gov/15705040/"
+    history:
+      - date: 2026-12-18
+        note: "Created on the frontier-scan / approved-drug night. POLARIS-AD verified via ClinicalTrials.gov (NCT05531526, Phase 3, AD). Topline is company/CTAD-level and unpublished: ITT missed CDR-SB (~0.11 ns); monotherapy subgroup (n=604) ~0.44 CDR-SB with no p-value and unverifiable multiplicity. Parked as a negative primary with an unconfirmed subgroup - explicitly not a win."
+
+  - id: monotherapy-background-confound-gate
+    title: "A monotherapy-subgroup 'win' must be confounding-adjusted and pre-registered, not taken at face value"
+    created: 2026-12-18
+    lens: frontier-scan
+    goal: understand
+    status: new
+    mechanism: >-
+      Several AD trials report their cleanest signal in the MONOTHERAPY subgroup (no background
+      cholinesterase inhibitor/memantine) - including AR1001/POLARIS-AD this week. But background
+      symptomatic therapy is a marker of more advanced/faster-declining disease: an individual-patient
+      meta-analysis of ADCS/ADNI datasets found participants on cholinesterase inhibitors/memantine
+      declined FASTER on ADAS-Cog (~1.4 points/year), attributed to confounding by indication (Kennedy
+      2018, JAMA Netw Open, PMID 30646339). So a monotherapy subgroup can look better than the whole
+      trial for reasons unrelated to the drug - its patients are simply earlier/slower. Hypothesis: any
+      monotherapy-subgroup effect must be (a) pre-registered and multiplicity-controlled and (b)
+      adjusted for the baseline-severity/decline imbalance between monotherapy and background-therapy
+      patients, or it should be read as confounding, not efficacy.
+    novelty: >-
+      Turns a recurring, currently-celebrated trial pattern (the monotherapy-subgroup rescue) into an
+      explicit confounding-aware gate, connecting the background-therapy decline confound (Kennedy 2018)
+      to subgroup-rescue skepticism - a specific check the field applies inconsistently.
+    against: >-
+      Monotherapy enrichment can be legitimate (symptomatic drugs genuinely add noise/interactions), so
+      the gate must not auto-reject it; and the confound size (Kennedy 2018) is itself from observational
+      datasets. The gate is a check, not a verdict.
+    falsify: >-
+      Across AD trials with monotherapy-subgroup analyses, test whether monotherapy patients differ at
+      baseline in severity/decline-rate from background-therapy patients. If they do not differ, the
+      confound is absent and the gate adds nothing; if they do, any uncorrected monotherapy-subgroup
+      'win' is suspect.
+    evidence: observational
+    safety: "A trial-interpretation/methodology check on published results; no participant-level data, no intervention. Not medical advice."
+    next: "Apply the gate to AR1001/POLARIS-AD when the full paper appears: is the monotherapy subgroup pre-registered, multiplicity-controlled, and adjusted for the Kennedy-2018 background-therapy decline confound?"
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/30646339/"
+      - "https://clinicaltrials.gov/study/NCT05531526"
+    history:
+      - date: 2026-12-18
+        note: "Created on the frontier-scan night, triggered by AR1001/POLARIS-AD reporting its signal in the no-ChEI/memantine monotherapy subgroup. Grounded in the verified background-therapy decline confound (Kennedy 2018 PMID 30646339). A check, not a verdict - monotherapy enrichment can be legitimate."
+
+  - id: approved-drug-readout-pending-ledger
+    title: "Keep a dated pending-readout ledger for approved-drug AD trials - regrade nothing until the numbers exist"
+    created: 2026-12-18
+    lens: frontier-scan
+    goal: understand
+    status: new
+    mechanism: >-
+      The frontier-scan discipline the pick demands: distinguish an actual RESULT from an ANNOUNCEMENT,
+      record what is pending and when it reads out, and do not regrade a catalogue idea or claim until
+      the numbers exist. This week's scan is the worked example - almost everything was CTAD 2026
+      abstract/press-release level: AR1001/POLARIS-AD topline (unpublished; NCT05531526), a lithium
+      LATTICE biomarker reanalysis (post-hoc abstract, PMID 43184567), GLP-1 observational reviews, a
+      rapamycin single-arm pilot (n=14, no results), and KarXT/Cobenfy open-label psychosis data - with
+      no in-window peer-reviewed RCT of a repurposed approved drug. Hypothesis: maintaining a small dated
+      ledger (item, result-or-announcement, readout date, verified identifier, catalogue status) prevents
+      the recurring error of regrading on a press release, and each pending item carries its own
+      12-month-testable date.
+    novelty: >-
+      Operationalizes the 'announcement vs result' and 'record what is pending' rules into a standing
+      artifact, so the catalogue tracks approved-drug readouts without over-reacting to conference
+      topline - a process idea, distinct from the base-rate and value-of-information gates.
+    against: >-
+      A ledger is only bookkeeping; it adds no scientific insight and could create false precision if
+      'readout dates' slip (they usually do). Its value is purely in preventing premature regrading, and
+      it needs maintenance to stay useful.
+    falsify: >-
+      If, over a few months, no catalogue idea or claim would have been wrongly regraded on an
+      announcement in the ledger's absence - i.e. the project never over-reacts to press releases anyway
+      - the ledger adds nothing and should be dropped.
+    evidence: none
+    safety: "A record-keeping/process method on public trial-status data; no participant-level data. Not medical advice."
+    next: "Seed the ledger with this week's pending approved-drug readouts and their dates: POLARIS-AD peer-reviewed publication, PROTECT-Cog, MET-FINGER, the rapamycin ERAP randomized follow-up, KarXT/Cobenfy ADEPT controlled readout (expected 2027)."
+    sources:
+      - "https://clinicaltrials.gov/study/NCT05531526"
+      - "https://pubmed.ncbi.nlm.nih.gov/43184567/"
+    history:
+      - date: 2026-12-18
+        note: "Created on the frontier-scan night as the process complement to the night's scan. Anchored to verified in-window items (AR1001 NCT05531526; LATTICE abstract PMID 43184567). A bookkeeping idea - its only job is to stop premature regrading on announcements."

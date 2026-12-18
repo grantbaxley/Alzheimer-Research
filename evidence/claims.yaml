@@ -410,3 +410,11 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/34180956/, https://pubmed.ncbi.nlm.nih.gov/40952756/]
     checked: 2026-12-17
     verified_by_us: true
+  - id: ar1001-polaris-ad
+    claim: AR1001 (mirodenafil, a PDE5 inhibitor) missed its primary endpoint in Phase 3 early AD
+    grade: A-null
+    effect: POLARIS-AD (NCT05531526), a Phase 3 trial in early AD (about 1,535 participants, 52 weeks), reported at CTAD 2026 that the primary CDR-SB endpoint was not met in the full intention-to-treat population (difference about 0.11, not significant). A prespecified monotherapy subgroup (about 604 participants, no cholinesterase inhibitor or memantine) showed about 0.44-point CDR-SB slowing, but with no disclosed p-value and multiplicity control not verifiable. Topline/conference-level, not yet peer-reviewed.
+    implication: Another repurposed approved drug (PDE5 inhibitor, approved for erectile dysfunction) with a negative Phase 3 primary. The monotherapy-subgroup signal is post-hoc in shape and must be reproduced in a prospective, multiplicity-controlled, monotherapy-enriched trial, and adjusted for background-therapy confounding, before it is believed.
+    sources: [https://clinicaltrials.gov/study/NCT05531526]
+    checked: 2026-12-18
+    verified_by_us: false
