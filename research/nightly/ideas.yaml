@@ -2522,7 +2522,7 @@ ideas:
     created: 2026-11-06
     lens: red-team
     goal: detect
-    status: new
+    status: investigating
     mechanism: >-
       At-home-only. The retest (practice) effect both mimics improvement (~0.2 SD, the size of a
       plausible treatment gain) and is itself an AD signal - its ATTENUATION tracks amyloid and
@@ -2550,9 +2550,29 @@ ideas:
       - "10.1002/alz.087332"
       - "10.1002/dad2.12283"
       - "10.1016/j.trci.2017.08.010"
+      - "https://pubmed.ncbi.nlm.nih.gov/35095476/"
+      - "https://pubmed.ncbi.nlm.nih.gov/26011114/"
+      - "https://doi.org/10.3389/fnagi.2022.897343"
     history:
       - date: 2026-11-06
         note: "Created on the red-team / at-home night from the finding that the practice effect is both the threat and an AD signal; modelled tonight."
+      - date: 2026-12-19
+        note: "Advanced (new -> investigating) on the modeling night. Tonight's model
+          (scripts/practice_curve_deviation_2026_12_19.py) references each person against their OWN
+          expected practice curve: the deviation reads ~0 under a true null (where raw change carries a
+          ~+0.4 SD practice artifact) and flags disease against a 0 baseline. Dedicated verification
+          upgraded the evidence base and flagged two things. (1) The previous anchor Tort-Merino 2025
+          (10.1002/alz.087332) is a conference ABSTRACT; the real primary support is at-home monthly
+          practice-attenuation tracking amyloid/entorhinal tau and predicting decline (Jutten 2021 PMID
+          35095476, AUC 0.91; Hassenstab 2015 PMID 26011114 'absence of practice effects in preclinical
+          AD'; Duff 2017 PMID 28966919), all ASSOCIATIONAL - a marker that merely RESPONDS to pathology
+          would show the same pattern. (2) The scaling-vs-additive mechanism is genuinely untested; the
+          natural fitting framework is the Oravecz 2022 double-exponential retest model
+          (10.3389/fnagi.2022.897343). The only clearly OPEN at-home tool is M2C2 (m2c2kit, Apache-2.0).
+          Honest limits: a per-person curve needs dense data whose LONGITUDINAL at-home retention is
+          unproven (short bursts reach ~89% compliance, Thompson 2024 PMID 39301587, but in highly
+          selected samples), and the baseline-ability discriminator can be confounded by CEILING effects
+          in high performers (which mimic reduced scaling) - model ceilings explicitly."
   - id: ptau217-athome-slope-coupling
     title: "Test whether within-person change in plasma p-tau217 tracks change in an at-home cognition slope"
     created: 2026-11-06
@@ -7349,3 +7369,123 @@ ideas:
     history:
       - date: 2026-12-18
         note: "Created on the frontier-scan night as the process complement to the night's scan. Anchored to verified in-window items (AR1001 NCT05531526; LATTICE abstract PMID 43184567). A bookkeeping idea - its only job is to stop premature regrading on announcements."
+
+  - id: scaling-vs-additive-practice-discriminator
+    title: "Tell disease that SCALES the practice gain from disease that ADDS a decline, by its baseline-ability slope"
+    created: 2026-12-19
+    lens: modeling
+    goal: detect
+    status: new
+    mechanism: >-
+      Tonight's model (scripts/practice_curve_deviation_2026_12_19.py) formalizes a decisive,
+      usually-unmeasured distinction (the pick's scaling-vs-additive question). Early AD could attenuate
+      the at-home practice-learning curve two ways: MULTIPLICATIVELY, scaling down the person's practice
+      gain (observed = (1-a)*own curve), or ADDITIVELY, a decline slope on top of a normal practice curve
+      (observed = own curve - d*s). Referenced to each person's OWN expected curve the two give similar
+      mean deviations, but OPPOSITE baseline-ability slopes: under scaling, high performers (larger normal
+      practice gain) lose MORE absolute practice, so the deviation correlates POSITIVELY with baseline
+      ability (model r~+0.70); under additive decline the deviation is independent of ability (r~0).
+      Hypothesis: the sign/slope of practice-deviation vs baseline ability, measurable at home on dense
+      repeated testing, identifies which mechanism holds - a quantity no AD study has estimated.
+    novelty: >-
+      A dedicated scan found the scaling-vs-additive mechanism is genuinely untested in AD; turning it
+      into a cheap, at-home, baseline-stratified slope test (fittable with the Oravecz 2022
+      double-exponential retest model) is the contribution, distinct from the deviation-endpoint idea
+      itself (which is the ruler; this is the discriminator the ruler enables).
+    against: >-
+      CEILING effects compress practice gains in high performers and would mimic reduced scaling,
+      confounding the very slope that discriminates - ceilings must be modelled explicitly or the test is
+      invalid. The practice-attenuation evidence is all associational, so even a clean scaling signature
+      need not be causal; and the discriminator assumes the practice-curve shape is correctly specified.
+    falsify: >-
+      Fit the double-exponential model to dense at-home serial testing in amyloid-stratified people and
+      regress each person's practice-deviation on baseline ability, modelling ceilings. If the slope does
+      not differ between amyloid-positive and -negative groups, or ceiling-adjustment removes it, the
+      scaling-vs-additive discriminator fails.
+    evidence: in-silico
+    safety: "A measurement/modeling concept on at-home digital data; no participant-level data, no intervention. Not medical advice."
+    next: "Extend the toy to include a ceiling (floor on the observable), and check whether the baseline-ability slope still separates scaling from additive once ceilings are modelled."
+    sources:
+      - "https://doi.org/10.3389/fnagi.2022.897343"
+      - "https://pubmed.ncbi.nlm.nih.gov/35095476/"
+      - "https://pubmed.ncbi.nlm.nih.gov/26011114/"
+    history:
+      - date: 2026-12-19
+        note: "Created on the modeling / at-home night from tonight's practice-curve-deviation model. The scaling (r~+0.70) vs additive (r~0) baseline-ability slope is the novel discriminator; the Oravecz 2022 double-exponential model (10.3389/fnagi.2022.897343) is the fitting framework. Key confound flagged by verification: ceiling effects in high performers mimic reduced scaling - must be modelled."
+
+  - id: at-home-recovery-sleep-ruler-validation
+    title: "Validate the practice/improvement ruler with an at-home sleep-deprivation-then-recovery positive control"
+    created: 2026-12-19
+    lens: modeling
+    goal: detect
+    status: new
+    mechanism: >-
+      No cognitive endpoint is validated to detect within-person IMPROVEMENT, so a reversal/improvement
+      ruler needs a positive control - a KNOWN within-person gain to test whether the ruler registers it
+      above its retest band. The one at-home-feasible reversible gain is the rebound after recovery sleep
+      following sleep deprivation: a smartphone/tablet PVT is validated against lab PVT for sleep-loss
+      (Grant 2016, 10.3758/s13428-016-0763-8) and recovery sleep restores performance dose-dependently
+      (Belenky 2003, PMID 12603781, though often only partially after one night). Hypothesis: run a dense
+      AT-HOME PVT (or M2C2 burst) through a deprivation-then-recovery protocol and test whether the
+      practice-curve-deviation / improvement estimator detects the recovery rebound above its own retest
+      CI - a days-not-months, cheap, decisive validation of the ruler before trusting it on a drug.
+    novelty: >-
+      Verification found the components exist (at-home PVT instrument; recovery dose-response) but NO
+      single end-to-end at-home deprivation-then-recovery study has measured the rebound as an
+      improvement-ruler validation - a concrete, owner-doable gap.
+    against: >-
+      Recovery after one night is often only PARTIAL (Belenky 2003), so the positive-control gain may be
+      smaller than assumed and may not clear a lower-reliability measure's MDC; sleep-deprivation vigilance
+      recovery is not AD-relevant episodic memory, so a ruler that passes here may still fail for the
+      cognition that matters; and at-home sleep manipulation raises consent/safety handling.
+    falsify: >-
+      If a dense at-home PVT/M2C2 protocol does not register the recovery-sleep rebound beyond the
+      measure's retest CI, no improvement ruler is feasible even against a large reversible gain, and
+      reversal trials cannot be scored on their own terms - a decisive, cheap negative.
+    evidence: observational
+    safety: "An at-home measurement-validation protocol; any sleep manipulation needs consent and care. No participant-level data here. Not medical advice."
+    next: "Specify the at-home deprivation-then-recovery PVT/M2C2 protocol, the retest CI, and the minimal detectable change (per the MDC model) the rebound must clear."
+    sources:
+      - "https://doi.org/10.3758/s13428-016-0763-8"
+      - "https://pubmed.ncbi.nlm.nih.gov/12603781/"
+      - "https://pubmed.ncbi.nlm.nih.gov/39301587/"
+    history:
+      - date: 2026-12-19
+        note: "Created on the modeling / at-home night. Verification confirmed the two components (at-home PVT instrument Grant 2016 10.3758/s13428-016-0763-8; recovery dose-response Belenky 2003 PMID 12603781) but found no integrated at-home deprivation-then-recovery validation study - the gap this idea fills. Recovery is often only partial, the honest risk."
+
+  - id: practice-curve-longitudinal-retention-gate
+    title: "An at-home practice-curve endpoint must pre-specify a retention/selection model - the real failure mode"
+    created: 2026-12-19
+    lens: modeling
+    goal: understand
+    status: new
+    mechanism: >-
+      Estimating a per-person practice-learning curve needs dense repeated at-home testing over months,
+      but the feasibility evidence covers only SHORT bursts in highly selected samples: ~89% compliance
+      over 8 days (Thompson 2024, PMID 39301587), in participants ~87% White with ~16.5 years education,
+      cognitively unimpaired. Single-burst compliance is not longitudinal retention, and differential
+      dropout (faster decliners drop out faster) biases the estimated curve exactly where disease lives.
+      Hypothesis: any at-home practice-curve endpoint must pre-specify (a) a retention/adherence model and
+      (b) a missing-not-at-random sensitivity analysis, or its practice-deviation estimate is confounded
+      by who stays in - and representativeness (not single-burst feasibility) is the binding constraint.
+    novelty: >-
+      Names the binding real-world failure mode of the whole at-home-endpoint program (longitudinal
+      retention + selection), which the feasibility literature systematically under-reports by stopping at
+      short bursts - a design-realism gate distinct from the measurement-reliability framing.
+    against: >-
+      This is a methods caution, not a new measurement; retention modelling cannot manufacture data that
+      were never collected, and if long-horizon at-home adherence turns out adequate in a representative
+      sample the gate adds little. It also risks over-penalizing a promising cheap endpoint.
+    falsify: >-
+      Collect (or find) long-horizon at-home serial cognition in a representative sample. If adherence and
+      dropout are not differential by decline status - i.e. the curve estimate is unbiased without a
+      retention model - the gate is unnecessary.
+    evidence: observational
+    safety: "A trial/measurement design caution on public feasibility data; no participant-level data, no intervention. Not medical advice."
+    next: "Specify the retention/MNAR sensitivity analysis an at-home practice-curve endpoint would require, and flag the representativeness gap (selected samples) in any proposal to use one."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/39301587/"
+      - "https://pubmed.ncbi.nlm.nih.gov/36062528/"
+    history:
+      - date: 2026-12-19
+        note: "Created on the modeling / at-home night. Grounded in verified feasibility data (Thompson 2024 M2C2 PMID 39301587 ~89% 8-day compliance but highly selected; Nicosia 2023 ARC PMID 36062528 >0.85 reliability, single-site). The honest point: short-burst feasibility does not establish months-long retention, and differential dropout biases the practice curve where disease is."

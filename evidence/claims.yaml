@@ -418,3 +418,11 @@ claims:
     sources: [https://clinicaltrials.gov/study/NCT05531526]
     checked: 2026-12-18
     verified_by_us: false
+  - id: practice-effect-attenuation-early-ad-signal
+    claim: Attenuated short-term practice effects are an early AD signal, but the evidence is associational
+    grade: B
+    effect: In cognitively unimpaired people, smaller retest/practice gains on repeated cognitive testing track higher amyloid and entorhinal tau and predict decline. At-home monthly testing found lower 3-month practice effects correlated with global amyloid (about r=-0.20) and entorhinal tau (about r=-0.38), with a 3-month slope AUC about 0.91 for PACC decliners (Jutten 2021). Preclinical progressors failed to show the practice gain that stable people did (Hassenstab 2015), and a low 1-week practice effect gave roughly 13.5x odds of amyloid positivity in a small sample (Duff 2017).
+    implication: Supports a practice-curve-deviation endpoint scored against each person's own expected learning curve. But every source is associational, so a marker that merely RESPONDS to pathology would show the same pattern; attenuated practice is a predictive signal, not demonstrated to be on a causal path. Several sources are single-cohort (HABS) or industry-funded, and ceiling effects in high performers can mimic attenuation.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/35095476/, https://pubmed.ncbi.nlm.nih.gov/26011114/, https://pubmed.ncbi.nlm.nih.gov/28966919/]
+    checked: 2026-12-19
+    verified_by_us: true
