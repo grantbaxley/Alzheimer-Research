@@ -2578,7 +2578,7 @@ ideas:
     created: 2026-11-06
     lens: red-team
     goal: detect
-    status: new
+    status: investigating
     mechanism: >-
       At-home-feasible necessary-condition test for the parked treat-to-target claim. Using serial
       finger-prick/venous plasma p-tau217 (not PET or CSF) plus a passive at-home cognitive slope
@@ -2603,9 +2603,24 @@ ideas:
     sources:
       - "10.1136/bmj.n156"
       - "10.1002/dad2.12283"
+      - "https://pubmed.ncbi.nlm.nih.gov/41913058/"
+      - "https://pubmed.ncbi.nlm.nih.gov/36209495/"
     history:
       - date: 2026-11-06
         note: "Created on the red-team night as the cheapest at-home partial kill of treat-to-target-proximal-biomarker (necessary-condition, within-person, no scanner)."
+      - date: 2026-12-20
+        note: "Advanced (new -> investigating) on the cross-domain / amyloid-wrong night. Tonight's model
+          (scripts/coupling_vs_shared_decline_2026_12_20.py) sharpens the test's logic: a within-person
+          marker-cognition coupling is IDENTICAL (corr +0.52) whether the marker is a steerable target
+          (cognition downstream of it) or a mere downstream readout of a shared decline driver; only a
+          perturbation of the marker independent of the driver separates them (cognition response -0.60
+          vs 0.00). So a POSITIVE coupling is a necessary-condition pass, never proof of steerability -
+          which matters doubly under 'amyloid is wrong', where p-tau217 may be a downstream marker of a
+          non-amyloid driver. Nearest banked data located: Kim 2026 (BRANCH remote-digital + baseline
+          p-tau217, PMID 41913058) - but p-tau217 is a single baseline draw and the remote testing is a
+          one-week burst, so NOT the serial-vs-serial slope coupling this idea needs; ADNI4 (Weiner 2023
+          PMID 36209495, DUA-gated) is the open cohort designed to run it. No true serial-coupling result
+          is published."
   - id: vascular-bistability-hysteresis
     title: "A cerebrovascular tipping point with a reversal window that requires over-correcting the driver"
     created: 2026-11-07
@@ -7489,3 +7504,121 @@ ideas:
     history:
       - date: 2026-12-19
         note: "Created on the modeling / at-home night. Grounded in verified feasibility data (Thompson 2024 M2C2 PMID 39301587 ~89% 8-day compliance but highly selected; Nicosia 2023 ARC PMID 36062528 >0.85 reliability, single-site). The honest point: short-burst feasibility does not establish months-long retention, and differential dropout biases the practice curve where disease is."
+
+  - id: anabolic-window-synaptic-rebuild
+    title: "Borrow osteoporosis's anabolic window: rebuild lost synapses, then consolidate, not just halt loss"
+    created: 2026-12-20
+    lens: cross-domain
+    goal: reverse
+    status: new
+    mechanism: >-
+      Cross-domain (amyloid-agnostic). Osteoporosis treatment crossed from slowing loss to genuine
+      REBUILDING: PTH(1-34) teriparatide raised bone mass and cut fractures (Neer 2001, NEJM, PMID
+      11346808), and anti-sclerostin romosozumab uncouples remodeling to add bone (FRAME, Cosman 2016,
+      NEJM, PMID 27641143), but its anabolic effect attenuates in ~12 months and gains are lost without
+      antiresorptive CONSOLIDATION. Mapped to AD's synaptic loss (the deficit most tied to cognition,
+      amyloid-independent): the lesson is to hunt a true ANABOLIC/synaptogenic signal (e.g. BDNF-TrkB or
+      spine-promoting) that rebuilds synapses rather than only halting loss, and then to consolidate the
+      gain within a finite window. Hypothesis: a rebuild-then-consolidate schedule beats either a pure
+      anabolic pulse (gains fade) or a pure loss-halting agent (no recovery).
+    novelty: >-
+      Imports the bone anabolic-window + consolidation structure (sequence and timing, not just "use a
+      growth factor") into synaptic reversal; the consolidation step and the finite anabolic window are
+      the transferable parts the catalogue's regrowth ideas do not specify.
+    against: >-
+      Bone has a dedicated osteoblast/osteoclast remodeling system; the CNS lacks an equally robust
+      regenerative program, so the analogy may not carry. Open-loop synaptogenic drive into a
+      hyperexcitable AD circuit risks excitotoxicity (see closed-loop-activity-gated-regrowth), and
+      BDNF-class agents have poor CNS pharmacokinetics. No anabolic synapse-rebuild has shown durable
+      human cognitive gain.
+    falsify: >-
+      In an AD model, test a rebuild-then-consolidate schedule vs anabolic-only vs loss-halting-only on
+      durable synaptic density and function. If the anabolic pulse produces no synapse gain, or the gain
+      is not preserved by a consolidation phase, the borrowed structure fails.
+    evidence: preclinical
+    safety: "A cross-domain mechanism analogy; any synaptogenic intervention is high-risk (excitotoxicity) and far off. Not medical advice."
+    next: "Specify candidate anabolic (synaptogenic) + consolidation pairs and the durable-synapse readout; check whether any existing synaptogenic agent shows the fade-without-consolidation pattern."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/11346808/"
+      - "https://pubmed.ncbi.nlm.nih.gov/27641143/"
+    history:
+      - date: 2026-12-20
+        note: "Created on the cross-domain / amyloid-wrong night from osteoporosis anabolic reversal (Neer 2001 teriparatide PMID 11346808; FRAME romosozumab PMID 27641143, both verified). Transferable core is the anabolic WINDOW + consolidation sequence; honest limit is the CNS lacks bone's remodeling system."
+
+  - id: crosslink-threshold-reversal-window
+    title: "Borrow liver fibrosis: a non-amyloid deposit is reversible until it CROSS-LINKS"
+    created: 2026-12-20
+    lens: cross-domain
+    goal: reverse
+    status: new
+    mechanism: >-
+      Cross-domain (amyloid-agnostic). Liver fibrosis is spontaneously reversible when the driver is
+      removed - stellate cells apoptose, MMPs degrade matrix (Iredale 1998, JCI, PMID 9691091) - UNTIL
+      collagen/elastin CROSS-LINK via lysyl oxidase (LOX/LOXL2) into protease-resistant septa, after
+      which resolution is only partial (Issa 2004, Gastroenterology, PMID 15188175). The transferable
+      principle: a deposited material is reversible until it is enzymatically cross-linked. Mapped to a
+      non-amyloid AD substrate - perivascular / vessel-wall and basement-membrane matrix (the catalogue's
+      vascular/FN1 thread) - the hypothesis is that the reversal window closes at a cross-linking
+      (LOX/LOXL2-analog) maturation threshold, and that an anti-cross-linking strategy could hold the
+      window open, distinct from removing the upstream driver.
+    novelty: >-
+      Adds a specific, borrowed irreversibility MECHANISM (enzymatic cross-linking) and a lever
+      (anti-cross-linking) to the vascular-reversal thread, where prior catalogue ideas named a tipping
+      point but not the molecular reason it is irreversible.
+    against: >-
+      The brain parenchyma has little fibrillar collagen, so the nearest real substrate is vessel-wall /
+      perivascular fibrosis, not parenchyma - the analogy is weak outside the vasculature; LOXL2
+      inhibition (simtuzumab) FAILED in systemic fibrosis, so the lever itself has a poor track record;
+      and whether an AD-relevant deposit cross-links at all is unestablished.
+    falsify: >-
+      Test whether a non-amyloid AD-relevant deposit (perivascular matrix) acquires cross-linking with
+      age/stage and whether blocking the cross-linking enzyme preserves reversibility in a model. If the
+      deposit does not cross-link, or anti-cross-linking does not extend the window, the borrowed
+      mechanism does not transfer.
+    evidence: preclinical
+    safety: "A cross-domain mechanism analogy on vascular matrix; no participant-level data, no intervention. Not medical advice."
+    next: "Scope whether cerebral perivascular/vessel-wall matrix shows LOX/LOXL2-dependent cross-linking with stage, and whether an anti-cross-linking lever is even plausible given simtuzumab's failures."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/9691091/"
+      - "https://pubmed.ncbi.nlm.nih.gov/15188175/"
+    history:
+      - date: 2026-12-20
+        note: "Created on the cross-domain / amyloid-wrong night from liver-fibrosis reversal (Iredale 1998 PMID 9691091; crosslinking point-of-no-return Issa 2004 PMID 15188175, both verified). Honest limits: brain has little fibrillar collagen (vascular substrate only) and the anti-crosslinking lever LOXL2-inhibition already failed systemically (simtuzumab)."
+
+  - id: relieve-the-load-state-reversal
+    title: "Borrow heart reverse-remodeling: relieve a maladaptive functional LOAD and the circuit state recovers"
+    created: 2026-12-20
+    lens: cross-domain
+    goal: reverse
+    status: new
+    mechanism: >-
+      Cross-domain (amyloid-agnostic). In heart failure, mechanical/pharmacological UNLOADING reverses
+      pathological hypertrophy and dilation - enough for device explant in selected patients (Levin 1995,
+      PMID 7758175; Birks 2006, NEJM, PMID 17079761) - by relieving a sustained LOAD, recovering a
+      maladaptive STATE rather than regrowing lost tissue. Mapped to AD's amyloid-independent functional
+      load (network hyperexcitability, chronic metabolic/neuroinflammatory drive): the hypothesis is that
+      relieving the load lets circuits re-normalize their maladaptive state before fixed neuronal loss -
+      a reversal target that is about STATE, not structure, and so is available even though neurons are
+      post-mitotic.
+    novelty: >-
+      Reframes AD reversal as relieving a functional load to recover a maladaptive state (the heart's
+      transferable part), explicitly separating recoverable STATE from unrecoverable mass - distinct from
+      the catalogue's regrowth ideas, which target structure.
+    against: >-
+      Myocardium regresses mass; neurons do not, so only the functional-state part transfers, and once
+      the load has caused fixed neuronal loss there is nothing to re-normalize. The clearest AD load-
+      relief test (low-dose levetiracetam for hyperexcitability) MISSED its pivotal primary (HOPE4MCI),
+      so load relief is not an established lever. Heart evidence is small, single-centre, selected.
+    falsify: >-
+      In early-stage disease (before fixed loss), test whether relieving a defined load (hyperexcitability
+      or a metabolic/inflammatory driver) re-normalizes a circuit-state readout. If function does not
+      recover despite documented load relief, the state-reversal frame fails.
+    evidence: preclinical
+    safety: "A cross-domain functional-reversal analogy; no participant-level data, no intervention. Not medical advice."
+    next: "Define the 'load' and a circuit-state readout for an early-stage load-relief test, and reconcile with the levetiracetam/HOPE4MCI miss (was it load relief, wrong stage, or wrong readout?)."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/7758175/"
+      - "https://pubmed.ncbi.nlm.nih.gov/17079761/"
+    history:
+      - date: 2026-12-20
+        note: "Created on the cross-domain / amyloid-wrong night from heart-failure reverse remodeling (Levin 1995 PMID 7758175; Birks 2006 NEJM PMID 17079761, both verified). Transferable part is reversal of a maladaptive functional STATE by relieving load; honest limit is neurons do not regress mass and the levetiracetam load-relief test already missed its primary."
