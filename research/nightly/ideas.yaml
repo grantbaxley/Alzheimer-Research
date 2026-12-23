@@ -6985,7 +6985,7 @@ ideas:
     created: 2026-12-15
     lens: combination-timing
     goal: slow
-    status: parked
+    status: investigating
     mechanism: >-
       The attractive astrocyte combination arm is to boost astrocytic amyloid CLEARANCE - AQP4/glymphatic
       (Iliff 2012, Sci Transl Med, PMID 22896675; AQP4 deletion worsens amyloid, Xu 2015, PMID 26526066;
@@ -7019,6 +7019,18 @@ ideas:
     history:
       - date: 2026-12-15
         note: "Created and parked on the astrocyte night as the skeptical counterweight to gfap-gated-astrocyte-amyloid-combination. Identifiers verified this session (Iliff 2012 PMID 22896675; Xu 2015 AQP4-KO PMID 26526066; Zeppenfeld 2017 PMID 27893874; Cramer/bexarotene PMID 22323736, whose plaque-clearance claim failed replication in four 2013 Science comments). Parked, not killed: AQP4 has independent genetic support."
+      - date: 2026-12-23
+        note: "UNPARKED to investigating by an owner-supplied paper. This idea's falsification condition
+          asked for an astrocytic-clearance enhancer that reduces amyloid in a controlled AD model and then
+          in humans. Choi 2026 (PMID 41272323, verified) meets the MODEL half and adds a cognitive endpoint
+          - astrocyte Sox9 overexpression cleared existing plaques and preserved cognition via MEGF10 - but
+          NOT the human half. Two honest qualifications keep the caution alive rather than killed. First,
+          the route differs - this caution was written about glymphatic/AQP4 and apoE-lipidation clearance,
+          whereas Sox9-MEGF10 is receptor-mediated phagocytosis, a third route the caution never addressed.
+          Second, the deep prior art it should have cited cuts both ways - astrocyte-targeted TF
+          overexpression already lowered plaque load in 2014 (Xiao, PMID 25031402) without a cognitive
+          follow-through, which is itself evidence the lever is weak in the way this idea claimed. Tracked
+          now as sox9-megf10-astrocyte-phagocytic-axis."
 
   - id: liebig-bottleneck-combination-design
     title: "Design AD combinations like Liebig / Theory of Constraints - relieve the limiting step, then the next"
@@ -7913,6 +7925,16 @@ ideas:
     history:
       - date: 2026-12-23
         note: "Created and modelled on the brain-as-ecosystem night. Keystone concept Paine 1966/1969 (DOIs 10.1086/282400, 10.1086/282586, verified); TREM2 causal-direction anchor Jonsson 2013 PMID 23150908 (verified). Honest limit: human glial evidence is overwhelmingly associational; the model shows the misranking, not which state is the keystone."
+      - date: 2026-12-23
+        note: "A second direction-ranking datum arrived the next day, from an owner-supplied paper. Choi
+          2026 (PMID 41272323, verified) is a bidirectional PERTURBATION of an astrocyte node - Sox9
+          overexpression cleared existing plaques and preserved cognition via MEGF10, Sox9 deletion
+          worsened plaque burden - which is exactly the gain-and-loss evidence this idea asked for, and
+          ranks astrocytic phagocytic competence as keystone-like rather than passenger. Two limits keep it
+          from settling anything. It is mouse-only, so it ranks a node in a model organism, not in humans
+          (TREM2 genetics remains the only human direction-ranking anchor). And the ranking is
+          route-specific - it says the Sox9-MEGF10 phagocytic axis is causal in that model, not that
+          astrocyte reactivity in general is. Tracked as sox9-megf10-astrocyte-phagocytic-axis."
 
   - id: continuum-axis-not-two-state-label
     title: "Target the causal AXIS of a glial continuum, not a deprecated two-state label - binarizing destroys the signal"
@@ -7950,6 +7972,20 @@ ideas:
     history:
       - date: 2026-12-23
         note: "Created and modelled on the brain-as-ecosystem night. Anchored to the deprecation consensus (Escartin 2021 PMID 33589835; DAM Keren-Shaul 2017 PMID 28602351, both verified). Model shows a median-split binary attenuates and can misrank vs the continuum; honest limit: an optimized threshold might recover more."
+      - date: 2026-12-23
+        note: "Sharpened by an owner-supplied paper, and NOT in the convenient direction. Choi 2026 (PMID
+          41272323) reports a PROTECTIVE astrocyte programme (Sox9-MEGF10 phagocytosis) while human data
+          associate astrocyte reactivity with WORSE outcomes (Bellaver 2023 PMID 37248300, plasma GFAP).
+          The tempting resolution - that these are different axes of the continuum with opposite valence -
+          is exactly what this idea predicts, which is why it should be held to a higher bar before being
+          believed. Against it - SOX9 was reported NOT to decline with aging and to be UPREGULATED in
+          reactive astrocytes (Sun 2017 PMID 28336567, verified), so the protective phagocytic axis may be
+          CORRELATED with the harmful GFAP-high axis rather than orthogonal to it. For it - Sanchez-Mico
+          2021 (PMID 33283891, verified) found astrocyte phagocytic impairment persisted after removing
+          microglia-driven reactivity gene expression, the best published hint that phagocytic competence
+          and the reactivity programme are separable. Nobody has measured a Sox9-MEGF10 axis in humans or
+          shown plasma GFAP dissociating from phagocytic competence, so 'different axes, opposite valence'
+          stays a hypothesis - a testable one, and the cleanest near-term test of this idea."
 
   - id: neuroimmune-alternative-stable-states-biomanipulation
     title: "Treat the neuroimmune ecosystem as having alternative stable states - flip one keystone node, expect hysteresis"
@@ -7990,3 +8026,59 @@ ideas:
     history:
       - date: 2026-12-23
         note: "Created on the brain-as-ecosystem night. Alternative stable states Scheffer 2001 PMID 11595939; single-node reversal with hysteresis Meijer 1999 DOI 10.1007/978-94-017-2986-4_2 (both verified). Honest limit: no AD biomanipulation exists and the self-sustaining glial state is unproven in humans - a hypothesis-generating frame, not evidence."
+
+  - id: sox9-megf10-astrocyte-phagocytic-axis
+    title: "Drive an astrocytic Sox9-MEGF10 phagocytic axis to clear existing plaques - and find where it overshoots"
+    created: 2026-12-23
+    lens: reversal-biology
+    goal: slow
+    status: investigating
+    mechanism: >-
+      From a newly published mouse result (Choi 2026, Nature Neuroscience, PMID 41272323). Astrocyte
+      overexpression of the transcription factor Sox9 cleared EXISTING amyloid-beta plaques and preserved
+      cognition in Alzheimer's mouse models, acting through the phagocytic receptor MEGF10; MEGF10
+      elevation alone was sufficient to preserve cognition, and Sox9 deletion increased plaque burden.
+      The design is therapeutic rather than preventive (intervention after plaques and deficits were
+      established), which is the harder and more translationally relevant direction. Hypothesis - astrocyte
+      phagocytic COMPETENCE, not astrocyte reactivity in general, is a steerable node for removing
+      established amyloid, and the Sox9-MEGF10 axis is its handle.
+    novelty: >-
+      The narrow, defensible novelty is a specific transcription-factor-to-receptor axis (Sox9 to MEGF10)
+      plus MEGF10 sufficiency for a cognitive endpoint. The broad thesis is NOT new - astrocytes were shown
+      to degrade amyloid-beta in 2003 (Wyss-Coray, PMID 12612547), astrocyte-targeted transcription-factor
+      overexpression already lowered plaque load in 2014 (Xiao, AAV-GFAP-TFEB, PMID 25031402), and
+      receptor-mediated glial amyloid phagocytosis already improved behaviour in 2022 (Jung, Gas6,
+      PMID 35927581).
+    against: >-
+      Three kills, in ascending strength. (1) The obvious one - MEGF10 also prunes synapses - is NOT well
+      supported as stated. MEGF10 LOSS impairs hippocampal memory (Lee 2021, Nature, PMID 33361813),
+      amyloid-beta IMPAIRS astrocyte phagocytosis rather than over-driving it (Sanchez-Mico 2021, Glia,
+      PMID 33283891), and the one study that drove glial phagocytosis while measuring synapse elimination
+      found it REDUCED versus an amyloid antibody (Jung 2022). So the risk is an untested overshoot/dose
+      question, not a documented harm. (2) A framing tension - a Trends spotlight describes this as
+      reinstating an aging-declined Sox9 axis (PMID 41925474), but SOX9 was reported NOT to decline with
+      aging and to be UPREGULATED in reactive astrocytes (Sun 2017, PMID 28336567), so the intervention may
+      push cells further along a reactivity-associated axis rather than restore a lost one. (3) The
+      strongest - translation. Mouse plaque-clearing rescues have a long record of not translating (Zahs and
+      Ashe 2010, PMID 20542579), and the human version of this logic gives only modest slowing (-0.45 to
+      -0.67 CDR-SB). The paper also carries an Author Correction (PMID 42032434) we have not read.
+    falsify: >-
+      Cheapest first - read the Author Correction; if it touches the plaque-clearance or cognition figures,
+      the result is weakened at once. Then, in the Sox9-overexpressing mice, measure synapse density and
+      MEGF10-dependent synapse engulfment across a dose range - if cognitive preservation appears only in a
+      narrow band and higher Sox9/MEGF10 causes synapse loss, the lever has no therapeutic window. Finally,
+      if Sox9-driven clearance lowers plaque but moves neither tau nor neurodegeneration, it reproduces the
+      modest human anti-amyloid pattern and is not a reversal lever.
+    evidence: preclinical
+    safety: "A mouse genetic result read skeptically; animal-only, no human evidence, no participant-level data, and no intervention proposed for anyone. Not medical advice."
+    next: "Read the Author Correction (PMID 42032434) and the full text - specifically whether synapse-density safety readouts were reported, the treatment-onset timepoint relative to plaque deposition, and whether plaque reduction is a true decrease from a matched pre-treatment baseline or a reduced accumulation rate."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/41272323/"
+      - "https://pubmed.ncbi.nlm.nih.gov/42032434/"
+      - "https://pubmed.ncbi.nlm.nih.gov/33361813/"
+      - "https://pubmed.ncbi.nlm.nih.gov/35927581/"
+      - "https://pubmed.ncbi.nlm.nih.gov/28336567/"
+      - "https://pubmed.ncbi.nlm.nih.gov/20542579/"
+    history:
+      - date: 2026-12-23
+        note: "Created off-loop from an owner-supplied news article about Choi 2026 (PMID 41272323, verified, Nature Neuroscience 29(1) 88-99, epub Nov 2025). All supporting identifiers verified this session. Logged as investigating rather than promising - the mechanism is specific and the design therapeutic, but prior art is deep, the aging-decline framing conflicts with Sun 2017, and an unread Author Correction sits on the paper."

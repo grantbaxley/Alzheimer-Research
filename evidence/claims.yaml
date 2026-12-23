@@ -442,3 +442,11 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/23150908/]
     checked: 2026-12-23
     verified_by_us: true
+  - id: astrocytic-sox9-megf10-clears-plaques-mice
+    claim: Astrocytic Sox9 overexpression clears existing amyloid plaques and preserves cognition in AD mice
+    grade: D
+    effect: In Alzheimer's mouse models, astrocyte Sox9 overexpression cleared EXISTING amyloid-beta plaques and preserved cognitive function, acting through the phagocytic receptor MEGF10, which was itself sufficient to preserve cognition; Sox9 deletion increased plaque burden and reduced astrocytic clearance (Choi 2026, Nature Neuroscience 29(1) 88-99). Animal-only, no human data. The paper carries an Author Correction (Nature Neuroscience 2026 May, 29(5), 1266) whose content we have NOT read - treat the result as provisional until it is.
+    implication: A mechanism lead, not a therapeutic signal. The nearest human test of the same logic - clear plaques to preserve cognition - yields only modest slowing (lecanemab -0.45, donanemab -0.67 CDR-SB), and APP-transgenic mouse rescues have a long record of not translating (Zahs and Ashe 2010). Prior art is deep - astrocytes were shown to degrade amyloid-beta in 2003 (Wyss-Coray) and astrocyte-targeted transcription-factor overexpression already lowered plaque load in 2014 (Xiao, AAV-GFAP-TFEB) - so the narrow novelty is the Sox9-to-MEGF10 axis plus MEGF10 sufficiency for cognition.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/41272323/, https://pubmed.ncbi.nlm.nih.gov/42032434/, https://pubmed.ncbi.nlm.nih.gov/20542579/, https://pubmed.ncbi.nlm.nih.gov/25031402/, https://pubmed.ncbi.nlm.nih.gov/12612547/]
+    checked: 2026-12-23
+    verified_by_us: true
