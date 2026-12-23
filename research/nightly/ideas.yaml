@@ -2621,6 +2621,12 @@ ideas:
           one-week burst, so NOT the serial-vs-serial slope coupling this idea needs; ADNI4 (Weiner 2023
           PMID 36209495, DUA-gated) is the open cohort designed to run it. No true serial-coupling result
           is published."
+      - date: 2026-12-21
+        note: "Revisited on the DS/ADAD night. ADAD/DS are a setting where the amyloid DRIVER is fixed by
+          genotype, which partly addresses this idea's central confound (a coupling driven by shared
+          upstream decline): in a fixed-driver cohort, a within-person p-tau217 x cognition coupling that
+          still varied would point to downstream/modifier dynamics rather than the amyloid clock. Not a
+          full perturbation, but the nearest natural control. No new coupling data tonight."
   - id: vascular-bistability-hysteresis
     title: "A cerebrovascular tipping point with a reversal window that requires over-correcting the driver"
     created: 2026-11-07
@@ -7622,3 +7628,118 @@ ideas:
     history:
       - date: 2026-12-20
         note: "Created on the cross-domain / amyloid-wrong night from heart-failure reverse remodeling (Levin 1995 PMID 7758175; Birks 2006 NEJM PMID 17079761, both verified). Transferable part is reversal of a maladaptive functional STATE by relieving load; honest limit is neurons do not regress mass and the levetiracetam load-relief test already missed its primary."
+
+  - id: ds-interferonopathy-jak-neuroinflammation
+    title: "Down syndrome reveals a chronic interferonopathy - test JAK inhibition as a neuroinflammation-reversal lever"
+    created: 2026-12-21
+    lens: cross-domain
+    goal: slow
+    status: new
+    mechanism: >-
+      Natural-experiment + cross-domain reversal. Chromosome 21 carries four interferon-pathway receptor
+      subunits (IFNAR1, IFNAR2, IFNGR2, IL10RB), so trisomy 21 drives constitutive interferon
+      hyperactivation - Down syndrome is a chronic INTERFERONOPATHY (Sullivan 2016, eLife, PMID 27472900).
+      The reversal hook from the autoimmune field: JAK inhibition (tofacitinib) reduces the DS autoimmune
+      burden (Rachubinski/Espinosa 2024, eLife, PMID 39737640), i.e. the interferon state is pharmacologically
+      reversible. Since DS has near-universal AD neuropathology by ~40, the hypothesis is that chronic
+      interferon/innate-immune activation is an amyloid-adjacent accelerant of AD neurodegeneration, and that
+      JAK inhibition (already dampening the DS interferon state) is a candidate neuroinflammation-reversal lever
+      - testable first in DS, where the interferonopathy is strongest.
+    novelty: >-
+      Imports a specific, reversible immune mechanism (chr21 interferonopathy + JAK inhibition) that the DS
+      natural experiment makes concrete, rather than generic "target neuroinflammation"; the DS JAK trials are a
+      ready human reversal readout for the immune arm.
+    against: >-
+      The DS JAK-inhibitor trials are single-group/open-label with autoimmune/immune endpoints, NOT AD-cognitive
+      or neurodegeneration endpoints - the AD-reversal step is cross-domain inference, not demonstrated. Interferon
+      activation may be a downstream marker, not a driver of neurodegeneration; chronic JAK inhibition carries
+      infection/immunosuppression risk in an older brain-aging population.
+    falsify: >-
+      If JAK inhibition in DS (or an interferon-high AD model) dampens the interferon state but does not slow
+      tau/neurodegeneration or cognitive decline, the interferon-as-accelerant reversal hypothesis fails. If AD
+      neurodegeneration is interferon-independent, drop it.
+    evidence: preclinical
+    safety: "A cross-domain mechanism hypothesis; JAK inhibition carries real immunosuppression risk; any use is a monitored trial. Not medical advice."
+    next: "Track DS JAK-inhibitor trial cognitive/neuro sub-studies; scope whether an interferon-high AD subgroup exists and whether JAK inhibition moves a neurodegeneration readout."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/27472900/"
+      - "https://pubmed.ncbi.nlm.nih.gov/39737640/"
+    history:
+      - date: 2026-12-21
+        note: "Created on the cross-domain / DS-ADAD night. Identifiers verified this session (DS interferonopathy Sullivan 2016 PMID 27472900; JAK-inhibition reduces DS autoimmune burden Rachubinski/Espinosa 2024 eLife PMID 39737640). Honest limit: DS JAK trials have immune, not AD-cognitive, endpoints - the AD-reversal step is inference."
+
+  - id: dyrk1a-gene-dose-tau-kinase
+    title: "Down-syndrome gene dose points to DYRK1A as an amyloid-independent tau-phosphorylation lever"
+    created: 2026-12-21
+    lens: cross-domain
+    goal: slow
+    status: new
+    mechanism: >-
+      Natural-experiment target nomination. DYRK1A sits on chromosome 21 and is triplicated in Down syndrome;
+      it hyperphosphorylates tau, giving a direct gene-dose mechanistic link between the DS trisomy and AD tau
+      pathology (Ryoo 2007, J Biol Chem, PMID 17906291). Because this lever acts on tau phosphorylation
+      downstream of (and partly independent of) amyloid, a selective DYRK1A inhibitor is an amyloid-independent
+      anti-tau candidate that the DS natural experiment makes visible. Hypothesis: lowering DYRK1A activity
+      reduces pathological tau phosphorylation and slows tau spread, in DS-AD and sporadic AD alike.
+    novelty: >-
+      Uses the DS gene-dosage experiment to nominate a specific, druggable tau kinase (DYRK1A) as an
+      amyloid-independent lever, distinct from the catalogue's amyloid-centred and antibody-based tau ideas.
+    against: >-
+      DYRK1A is pleiotropic (neurodevelopment, splicing, cell cycle), so inhibition risks on-target toxicity and
+      narrow therapeutic window; the tau-kinase role is established biochemically but no DYRK1A inhibitor has shown
+      tau-lowering with cognitive benefit in vivo; and tau-phospho lowering may not translate to clinical benefit
+      (the engagement-not-sufficient lesson).
+    falsify: >-
+      If a selective DYRK1A inhibitor does not lower pathological tau phosphorylation / tau-PET in an AD or DS-AD
+      model, or lowers it without slowing neurodegeneration, the lever fails. Tolerability may kill it first.
+    evidence: preclinical
+    safety: "A target-nomination hypothesis from gene dosage; DYRK1A inhibition is pleiotropic and high-risk. Not medical advice."
+    next: "Check whether any selective DYRK1A inhibitor shows in-vivo tau lowering and tolerability; relate to the engagement-not-sufficient gate (tau-phospho lowering must reach a disease-proximal readout)."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/17906291/"
+      - "https://pubmed.ncbi.nlm.nih.gov/27472900/"
+    history:
+      - date: 2026-12-21
+        note: "Created on the cross-domain / DS-ADAD night. DYRK1A tau-kinase link verified (Ryoo 2007 PMID 17906291). Amyloid-independent, druggable, but pleiotropic; must clear the engagement-not-sufficient bar."
+
+  - id: onset-residual-is-the-modifiable-target
+    title: "In ADAD the amyloid clock sets onset, but the residual - downstream tau brakes - is the modifiable target"
+    created: 2026-12-21
+    lens: cross-domain
+    goal: understand
+    status: new
+    mechanism: >-
+      From the ADAD natural experiment + tonight's model (scripts/adad_onset_variance_decomposition_2026_12_21.py).
+      Mutation + family predict individual onset with r^2 > 0.38 (Ryman 2014, Neurology, PMID 24928124), so the
+      amyloid clock explains at least ~38% of onset timing - but the residual (up to ~62%, an upper bound since
+      parental-AAO prediction understates the full clock) is modifier + measurement, with the amyloid driver held
+      fixed by genotype. And the modifier TAIL is large: single ADAD carriers with APOE3-Christchurch (Arboleda-
+      Velasquez 2019, Nat Med, PMID 31686034) or RELN-COLBOS (Lopera 2023, Nat Med, PMID 37188781) delayed onset by
+      a decade or more despite maximal amyloid, both by braking downstream TAU. Hypothesis: the ADAD experiment
+      locates the actionable leverage on onset timing DOWNSTREAM (tau / APOE / Reelin), not on the (genetically
+      fixed) amyloid driver - so a non-amyloid downstream brake has a high ceiling.
+    novelty: >-
+      Turns the ADAD onset-prediction literature into an explicit variance-partition argument for where leverage
+      lives (downstream residual, not the fixed driver), and ties the extreme protective variants to that residual
+      as evidence the modifiable ceiling is high - a target-prioritization framing distinct from cataloguing the
+      variants themselves.
+    against: >-
+      Much of the residual is measurement and stochastic, not a steerable modifier, so the modifiable fraction is
+      an upper bound; the protective variants are N=1 case reports from a single kindred/group (not independent
+      cohorts), so their generalizability is unproven; and r^2>0.38 is from parental-AAO prediction, which
+      understates the clock, so the modifiable share is likely smaller than the residual suggests.
+    falsify: >-
+      If, within a fixed ADAD mutation, the onset residual does not track any measurable modifier (i.e. it is
+      essentially all measurement/stochastic), there is no steerable downstream target and the framing fails. If
+      downstream tau-brake mechanisms do not generalize beyond the Christchurch/RELN kindred, the ceiling claim is
+      overstated.
+    evidence: observational
+    safety: "A variance-partition / target-prioritization argument on published summary statistics; no participant-level data, no intervention. Not medical advice."
+    next: "Read the real within-mutation onset residual SD from DIAN onset-prediction work; scope whether any measured modifier (beyond APOE) explains part of the residual as a steerable target."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/24928124/"
+      - "https://pubmed.ncbi.nlm.nih.gov/31686034/"
+      - "https://pubmed.ncbi.nlm.nih.gov/37188781/"
+    history:
+      - date: 2026-12-21
+        note: "Created and modelled on the cross-domain / DS-ADAD night. Anchored to Ryman 2014 (r^2>0.38, PMID 24928124) and the protective variants (Arboleda-Velasquez 2019 PMID 31686034; Lopera 2023 PMID 37188781, both N=1, same kindred). Honest limits: residual is an upper bound on modifiable (part is measurement/stochastic); variants are single-case."
