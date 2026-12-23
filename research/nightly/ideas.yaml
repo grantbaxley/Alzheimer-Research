@@ -7986,6 +7986,15 @@ ideas:
           and the reactivity programme are separable. Nobody has measured a Sox9-MEGF10 axis in humans or
           shown plasma GFAP dissociating from phagocytic competence, so 'different axes, opposite valence'
           stays a hypothesis - a testable one, and the cleanest near-term test of this idea."
+      - date: 2026-12-23
+        note: "Follow-up after reading the Choi 2026 full text. The correlated-axes worry STRENGTHENS - the
+          paper itself reports Sox9 ELEVATED in 18-month astrocytes, agreeing with Sun 2017, so its
+          protective phagocytic programme is being driven on top of an already-elevated, reactivity-
+          associated background rather than restoring a lost one. That makes (protective phagocytic axis)
+          and (harmful GFAP-high axis) harder to treat as orthogonal, and makes the human test sharper -
+          if a Sox9-MEGF10-like phagocytic readout could be measured alongside plasma GFAP in the same
+          people, this idea predicts they would dissociate in valence while remaining positively
+          correlated in level. Nobody has measured that."
 
   - id: neuroimmune-alternative-stable-states-biomanipulation
     title: "Treat the neuroimmune ecosystem as having alternative stable states - flip one keystone node, expect hysteresis"
@@ -8050,28 +8059,37 @@ ideas:
       receptor-mediated glial amyloid phagocytosis already improved behaviour in 2022 (Jung, Gas6,
       PMID 35927581).
     against: >-
-      Three kills, in ascending strength. (1) The obvious one - MEGF10 also prunes synapses - is NOT well
-      supported as stated. MEGF10 LOSS impairs hippocampal memory (Lee 2021, Nature, PMID 33361813),
-      amyloid-beta IMPAIRS astrocyte phagocytosis rather than over-driving it (Sanchez-Mico 2021, Glia,
-      PMID 33283891), and the one study that drove glial phagocytosis while measuring synapse elimination
-      found it REDUCED versus an amyloid antibody (Jung 2022). So the risk is an untested overshoot/dose
-      question, not a documented harm. (2) A framing tension - a Trends spotlight describes this as
-      reinstating an aging-declined Sox9 axis (PMID 41925474), but SOX9 was reported NOT to decline with
-      aging and to be UPREGULATED in reactive astrocytes (Sun 2017, PMID 28336567), so the intervention may
-      push cells further along a reactivity-associated axis rather than restore a lost one. (3) The
-      strongest - translation. Mouse plaque-clearing rescues have a long record of not translating (Zahs and
-      Ashe 2010, PMID 20542579), and the human version of this logic gives only modest slowing (-0.45 to
-      -0.67 CDR-SB). The paper also carries an Author Correction (PMID 42032434) we have not read.
+      Three objections. The first two were largely ANSWERED by reading the full text (2026-12-23);
+      the third stands. (1) The obvious kill - MEGF10 also prunes synapses - was tested by the authors.
+      Synaptic phagocytosis DID rise after MEGF10 overexpression, but NET synapse number rose too, which
+      they attribute to reduced plaque load outrunning the extra indiscriminate pruning. Supporting
+      literature points the same way - MEGF10 LOSS impairs hippocampal memory (Lee 2021, Nature, PMID
+      33361813), amyloid-beta IMPAIRS astrocyte phagocytosis rather than over-driving it (Sanchez-Mico
+      2021, Glia, PMID 33283891), and driving glial phagocytosis reduced synapse elimination versus an
+      amyloid antibody (Jung 2022, PMID 35927581). So the overshoot risk is real, measured, and
+      net-favourable at THIS dose and duration; no dose-response above the tested level is published.
+      (2) The aging-decline framing is wrong, but not in this idea's favour. A Trends spotlight describes
+      the work as reinstating an aging-declined Sox9 axis (PMID 41925474); the paper itself reports Sox9
+      ELEVATED in 18-month astrocytes, agreeing with Sun 2017 (PMID 28336567) that SOX9 does not decline
+      with aging and rises in reactive astrocytes. The intervention is therefore a supraphysiological push
+      ABOVE an already-elevated level, which sharpens the overshoot question rather than removing it.
+      (3) The strongest objection - translation plus design. Mouse plaque-clearing rescues have a long
+      record of not translating (Zahs and Ashe 2010, PMID 20542579) and the human version of this logic
+      gives only modest slowing (-0.45 to -0.67 CDR-SB). Within the paper, the plaque comparison is
+      treated versus contralateral control hemisphere at the same 8-month timepoint with NO matched
+      pre-treatment baseline, so (clears existing plaques) is not established as a fall below the starting
+      level; and the authors state Sox9 does not restore memory to wild-type, only suppresses the decline.
     falsify: >-
-      Cheapest first - read the Author Correction; if it touches the plaque-clearance or cognition figures,
-      the result is weakened at once. Then, in the Sox9-overexpressing mice, measure synapse density and
-      MEGF10-dependent synapse engulfment across a dose range - if cognitive preservation appears only in a
-      narrow band and higher Sox9/MEGF10 causes synapse loss, the lever has no therapeutic window. Finally,
-      if Sox9-driven clearance lowers plaque but moves neither tau nor neurodegeneration, it reproduces the
-      modest human anti-amyloid pattern and is not a reversal lever.
+      The decisive missing experiment is a matched pre-treatment baseline - harvest a 6-month App NL-G-F
+      cohort at the time of injection and show plaque burden at 8 months FALLS below that starting level,
+      not merely below contralateral control. If burden only accumulates more slowly, this is plaque-load
+      suppression, not clearance, and the reversal framing dies. Second, push Sox9/MEGF10 above the tested
+      dose and over longer durations while counting synapses - if net synapse number turns negative, the
+      therapeutic window is narrow. Third, if the axis lowers plaque but moves neither tau nor
+      neurodegeneration, it reproduces the modest human anti-amyloid pattern and is not a reversal lever.
     evidence: preclinical
     safety: "A mouse genetic result read skeptically; animal-only, no human evidence, no participant-level data, and no intervention proposed for anyone. Not medical advice."
-    next: "Read the Author Correction (PMID 42032434) and the full text - specifically whether synapse-density safety readouts were reported, the treatment-onset timepoint relative to plaque deposition, and whether plaque reduction is a true decrease from a matched pre-treatment baseline or a reduced accumulation rate."
+    next: "Price the baseline-cohort experiment and the dose-response synapse count - both are ordinary mouse work, not new technology. Watch for independent replication outside the Deneen lab, and for any Sox9-MEGF10 readout measurable in humans, since the human arm here is only n=4 AD versus n=4 control post-mortem hippocampus stained for Sox9 and S100B."
     sources:
       - "https://pubmed.ncbi.nlm.nih.gov/41272323/"
       - "https://pubmed.ncbi.nlm.nih.gov/42032434/"
@@ -8082,3 +8100,14 @@ ideas:
     history:
       - date: 2026-12-23
         note: "Created off-loop from an owner-supplied news article about Choi 2026 (PMID 41272323, verified, Nature Neuroscience 29(1) 88-99, epub Nov 2025). All supporting identifiers verified this session. Logged as investigating rather than promising - the mechanism is specific and the design therapeutic, but prior art is deep, the aging-decline framing conflicts with Sun 2017, and an unread Author Correction sits on the paper."
+      - date: 2026-12-23
+        note: "Full text read the same day via PMC13159067, and the Author Correction (PMID 42032434) read
+          at the publisher - it is COSMETIC (switched SLC1A2/AQP4 y-axis labels and misplaced Human Con/AD
+          labels in Fig. 2b) and does not bear on the findings, so the provisional flag is lifted. Design
+          as published - App NL-G-F knock-in, AAV-Sox9 into one hemisphere and AAV-control into the other
+          at 6 months, harvest at 8 months, longitudinal memory at 8 and 10 months, n=5 mice per group for
+          histology. Two things the full text settled against the headline - there is no matched
+          pre-treatment baseline cohort, so a lower burden than control is shown rather than a measured
+          fall from the 6-month level; and the authors state Sox9 does not restore memory to wild-type but
+          suppresses the decline. One thing it settled in the paper's favour - the synapse-pruning risk was
+          measured, and net synapse number ROSE."
