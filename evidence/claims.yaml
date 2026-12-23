@@ -426,3 +426,11 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/35095476/, https://pubmed.ncbi.nlm.nih.gov/26011114/, https://pubmed.ncbi.nlm.nih.gov/28966919/]
     checked: 2026-12-19
     verified_by_us: true
+  - id: antiamyloid-efficacy-not-stage-differentiated-meta
+    claim: Pooled across trials, anti-amyloid antibody efficacy did not differ by disease stage
+    grade: B
+    effect: A 2025 meta-analysis of anti-amyloid monoclonal antibodies found efficacy did not differ by disease stage (MCI vs mild AD) or by APOE4 status, although APOE4 homozygotes carried roughly 5.5x the ARIA-E risk (Hsu 2025). This is trial-LEVEL subgroup pooling; within individual trials a prespecified low/medium-tau benefit stratum does exist (donanemab, Sims 2023).
+    implication: Tempers the catalogue's reliance on a cross-trial early-stage benefit signal - the within-trial low-tau subgroup story does not clearly survive pooling. An individual-patient-data, continuous-stage meta-analysis is the un-run analysis that would confirm or finally kill it.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/40316479/, https://pubmed.ncbi.nlm.nih.gov/37459141/]
+    checked: 2026-12-22
+    verified_by_us: true

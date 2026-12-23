@@ -2627,6 +2627,12 @@ ideas:
           upstream decline): in a fixed-driver cohort, a within-person p-tau217 x cognition coupling that
           still varied would point to downstream/modifier dynamics rather than the amyloid clock. Not a
           full perturbation, but the nearest natural control. No new coupling data tonight."
+      - date: 2026-12-22
+        note: "Revisited on the signal-in-failures night. The banked arms of NEGATIVE anti-amyloid trials
+          are the concrete place to run the within-person coupling + perturbation-identifiability test:
+          they already contain a marker trajectory and a dose contrast, so the steerable-vs-marker
+          ambiguity (the 12-20 model) could be resolved there rather than in a new trial - if their
+          serial p-tau217 and any repeated cognitive readout are obtainable. No new data tonight."
   - id: vascular-bistability-hysteresis
     title: "A cerebrovascular tipping point with a reversal window that requires over-correcting the driver"
     created: 2026-11-07
@@ -7743,3 +7749,120 @@ ideas:
     history:
       - date: 2026-12-21
         note: "Created and modelled on the cross-domain / DS-ADAD night. Anchored to Ryman 2014 (r^2>0.38, PMID 24928124) and the protective variants (Arboleda-Velasquez 2019 PMID 31686034; Lopera 2023 PMID 37188781, both N=1, same kindred). Honest limits: residual is an upper bound on modifiable (part is measurement/stochastic); variants are single-case."
+
+  - id: two-signals-not-one-amyloid-curve
+    title: "The negative AD trials carry TWO signals, not one amyloid dose-response - do not conflate them"
+    created: 2026-12-22
+    lens: cross-domain
+    goal: understand
+    status: new
+    mechanism: >-
+      Reading the last decade's negatives as one "amyloid dose-response" is an error. There are two
+      distinct, non-conflatable signals. (1) Amyloid-REMOVAL antibodies: clinical benefit concentrates in
+      LESS-advanced disease and with DEPTH of amyloid clearance - donanemab's prespecified low/medium-tau
+      primary population (Sims 2023, JAMA, PMID 37459141), lecanemab's lowest-tangle stratum (van Dyck
+      2023, NEJM, PMID 36449413), and gantenerumab's shallow-clearance miss (GRADUATE, Bateman 2023, PMID
+      37966285). (2) Amyloid-PRODUCTION blockers (BACE/gamma-secretase): net cognitive HARM, dose-graded
+      for semagacestat (Doody 2013, PMID 23883379) and seen for verubecestat (APECS, Egan 2019, PMID
+      30970186) and atabecestat (Sperling 2021, PMID 33464300) - a substrate/off-target (Notch/BACE1)
+      effect, NOT a late-stage dose-response. Hypothesis: any claim of an "amyloid dose-response" must
+      separate the removal signal (benefit early + with clearance depth) from the production-blocker harm
+      signal (mechanism/substrate), or it misreads the evidence.
+    novelty: >-
+      Names and separates the two signals the negatives actually carry, correcting the common single-curve
+      reading; a framing/kill idea distinct from the catalogue's stage and dose ideas, which treat one
+      mechanism at a time.
+    against: >-
+      The separation is itself an interpretation; some argue BACE harm is partly stage/engagement-related,
+      and the removal-benefit-by-stage pattern is from within-trial subgroups whose cross-trial robustness
+      is contested (see stage-stratified-failure-ipd-meta). The two-signal frame could be too tidy.
+    falsify: >-
+      If BACE/gamma-secretase harm is shown to be purely a late-stage effect (same direction as the
+      removal-benefit-by-stage axis) rather than a substrate/Notch mechanism, the two-signal separation
+      collapses into one curve and the idea is wrong.
+    evidence: RCT
+    safety: "A trial-evidence interpretation argument on published results; no participant-level data, no intervention. Not medical advice."
+    next: "Tabulate each negative trial as removal-vs-production, with its stage/tau stratum effect and its harm mechanism, to keep the two signals explicitly apart in the catalogue."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/37459141/"
+      - "https://pubmed.ncbi.nlm.nih.gov/23883379/"
+      - "https://pubmed.ncbi.nlm.nih.gov/30970186/"
+    history:
+      - date: 2026-12-22
+        note: "Created on the cross-domain / signal-in-failures night. Anchors verified this session (donanemab Sims 2023 PMID 37459141; semagacestat Doody 2013 PMID 23883379; verubecestat APECS Egan 2019 PMID 30970186; atabecestat Sperling 2021 PMID 33464300; gantenerumab GRADUATE PMID 37966285). The two signals are different mechanisms - removal-benefit-early vs production-blocker-harm - not one dose-response."
+
+  - id: stage-stratified-failure-ipd-meta
+    title: "Run an individual-patient-data stage-stratified meta-analysis of the banked negative trials"
+    created: 2026-12-22
+    lens: cross-domain
+    goal: understand
+    status: new
+    mechanism: >-
+      Tonight's model (scripts/failed_trials_stage_signal_2026_12_22.py) shows that if a true effect is
+      stage-dependent (benefit early, nothing/harm late), each mixed-stage trial can net to null and
+      naive pooling stays null, while a stage-stratified meta recovers the early benefit and late harm
+      (early +0.23, p~1e-15; late -0.31, p~1e-25 in the toy). BUT the honest reality check: the one AD
+      meta-analysis that tested disease stage found anti-amyloid mAb efficacy did NOT differ by stage
+      (Hsu 2025, J Prev Alz Dis, PMID 40316479), using TRIAL-LEVEL subgroups. Hypothesis: an
+      INDIVIDUAL-PATIENT-DATA stage-stratified meta (continuous baseline tau/stage, not trial-level
+      strata) across the banked negatives is the un-run analysis that could either confirm or finally
+      kill the early-stage-benefit story - the method works (toy), the IPD analysis has not been done.
+    novelty: >-
+      Specifies the exact un-run analysis (IPD, continuous-stage) that distinguishes a real stage-
+      dependent effect from the null Hsu 2025 trial-level result, with tonight's model as the
+      proof-of-method.
+    against: >-
+      Hsu 2025 already found no stage difference at trial level, so the IPD version may simply confirm the
+      null; IPD from sponsor trials is hard to obtain; continuous-stage stratification across trials risks
+      multiplicity and ecological confounding; and if the true effect is zero everywhere, stratifying
+      manufactures nothing (the toy's own caveat).
+    falsify: >-
+      If an IPD stage-stratified meta of the negative/mixed anti-amyloid trials shows no early-stage
+      efficacy gradient beyond Hsu 2025's null, the early-benefit story is a within-trial subgroup
+      artifact, not a cross-trial truth, and should be downgraded.
+    evidence: observational
+    safety: "A meta-analysis design on trial-level/IPD summary data; no participant-level data handled here. Not medical advice."
+    next: "Scope which negative anti-amyloid trials have obtainable IPD or fine-grained baseline-tau strata; pre-register the continuous-stage meta and its multiplicity control."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/40316479/"
+      - "https://pubmed.ncbi.nlm.nih.gov/37459141/"
+    history:
+      - date: 2026-12-22
+        note: "Created and modelled on the signal-in-failures night. Model shows stage-stratification recovers a stage-dependent effect IF one exists; the honest reality check is Hsu 2025 (PMID 40316479) finding NO stage difference in a trial-level meta - so the un-run IPD continuous-stage analysis is the decider, and may well confirm the null."
+
+  - id: responder-enriched-salvage-trial
+    title: "Borrow oncology's MSI move: prospectively re-test a failed AD drug in a mechanistic-responder stratum"
+    created: 2026-12-22
+    lens: cross-domain
+    goal: slow
+    status: new
+    mechanism: >-
+      Cross-domain. In oncology, a run of heterogeneous/disappointing checkpoint-inhibitor results became
+      a selective success by enrolling a mechanistic responder biomarker: PD-1 blockade in mismatch-repair-
+      deficient / MSI-high tumours (Le 2015, NEJM, DOI 10.1056/NEJMoa1500596, PMID 26028255), later the
+      basis of a tissue-agnostic approval. Principle: a failed drug is often a wrong-POPULATION result, not
+      a wrong-idea result. Mapped to AD: prospectively re-test a "failed" agent in a mechanistic-responder
+      stratum (amyloid-confirmed, low-tau/early, and - for removal mAbs - capable of deep clearance),
+      rather than abandoning the mechanism. Hypothesis: a responder-enriched salvage trial converts some
+      AD failures into selective successes.
+    novelty: >-
+      Imports the MSI responder-selection precedent as an explicit salvage-trial design for AD failures,
+      paired with its cautionary sibling; distinct from merely noting subgroup signals.
+    against: >-
+      The cautionary anchor is real: dal-GenE prospectively tested a genotype-selected subgroup after a
+      CETP failure and still MISSED its primary (Tardif 2022, Eur Heart J, PMID 35856777) - prospective
+      responder selection is not a guaranteed rescue. And Hsu 2025's null stage signal warns the AD
+      responder stratum may not replicate prospectively. Enrichment also narrows generalizability.
+    falsify: >-
+      Pre-register a responder-enriched (low-tau/early, deep-clearance-capable) salvage trial of a failed
+      removal mAb. If it does not beat the original mixed-population result, the wrong-population reading
+      was wrong and the mechanism, not the population, failed.
+    evidence: observational
+    safety: "A trial-design borrow from oncology; no participant-level data, no intervention. Not medical advice."
+    next: "Pick one failed removal-mAb arm and specify its responder-enriched salvage design (stratum definition, endpoint, and the dal-GenE-style pre-registration that guards against a post-hoc rescue)."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/26028255/"
+      - "https://pubmed.ncbi.nlm.nih.gov/35856777/"
+    history:
+      - date: 2026-12-22
+        note: "Created on the cross-domain / signal-in-failures night from the oncology MSI precedent (Le 2015 PMID 26028255 / 10.1056/NEJMoa1500596) with the dal-GenE cautionary sibling (Tardif 2022 PMID 35856777, prospective genetic selection that still missed). The wrong-population-not-wrong-idea reading is the transferable principle; Hsu 2025's null stage signal is the warning it may not replicate."
