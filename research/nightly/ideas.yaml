@@ -2633,6 +2633,12 @@ ideas:
           they already contain a marker trajectory and a dose contrast, so the steerable-vs-marker
           ambiguity (the 12-20 model) could be resolved there rather than in a new trial - if their
           serial p-tau217 and any repeated cognitive readout are obtainable. No new data tonight."
+      - date: 2026-12-23
+        note: "Revisited on the brain-as-ecosystem night. The coupling is a two-node (marker <-> cognition)
+          slice of a larger ecosystem, so the keystone-vs-passenger lesson (tonight's model) sharpens the
+          caution: a strong within-person marker <-> cognition coupling does NOT make the marker a keystone
+          - a passenger state driven by the same upstream node shows the same coupling. Rank by
+          perturbation, not by coupling strength. No new coupling data tonight."
   - id: vascular-bistability-hysteresis
     title: "A cerebrovascular tipping point with a reversal window that requires over-correcting the driver"
     created: 2026-11-07
@@ -7866,3 +7872,121 @@ ideas:
     history:
       - date: 2026-12-22
         note: "Created on the cross-domain / signal-in-failures night from the oncology MSI precedent (Le 2015 PMID 26028255 / 10.1056/NEJMoa1500596) with the dal-GenE cautionary sibling (Tardif 2022 PMID 35856777, prospective genetic selection that still missed). The wrong-population-not-wrong-idea reading is the transferable principle; Hsu 2025's null stage signal is the warning it may not replicate."
+
+  - id: keystone-vs-passenger-glial-state
+    title: "Rank candidate reactive glial states by keystone (causal) vs passenger (marker), not by abundance"
+    created: 2026-12-23
+    lens: cross-domain
+    goal: understand
+    status: new
+    mechanism: >-
+      Borrowing ecology's keystone-vs-passenger distinction (Paine 1966/1969): a keystone node's removal
+      reorganizes the whole community, a passenger's does nothing, yet both can be abundant and correlated
+      with the community state. Tonight's model
+      (scripts/ecosystem_keystone_vs_marker_2026_12_23.py) makes the trap quantitative: when a keystone
+      state K drives both the outcome and several passenger states, observational association ranks the
+      passengers (r 0.58-0.63) nearly as high as the keystone (r 0.74), so correlation cannot separate
+      cause from marker - only a perturbation reveals the keystone (causal 0.60) and passengers (0.00).
+      Hypothesis: candidate reactive glial states (astrocyte and microglial programmes) must be ranked by
+      CAUSAL effect under perturbation, not by abundance/correlation with pathology. The one existing
+      direction-ranking datum is human genetics - TREM2 R47H raises AD risk several-fold (Jonsson 2013,
+      NEJM, PMID 23150908), placing a microglial-function node upstream - while most glial signals (GFAP,
+      DAM signatures) are associational.
+    novelty: >-
+      Imports the explicit keystone/passenger causal-ranking frame and pairs it with a model showing why
+      abundance misranks; distinct from the catalogue's individual glial-marker ideas, which do not rank
+      cause vs marker across states.
+    against: >-
+      Perturbation experiments in glia are hard and model-dependent; TREM2 ranks one node but its
+      mechanism is debated; a state could be keystone in mouse and passenger in human; and "rank by
+      perturbation" is easy to say, expensive to do. Most human evidence will stay associational.
+    falsify: >-
+      If perturbing the top causally-ranked glial state (genetic or CRISPR/knockdown in a model) does not
+      move downstream pathology, it was a passenger and the ranking failed; if no reactive state is
+      keystone (all passengers of amyloid/tau), the frame does not apply to glia.
+    evidence: observational
+    safety: "A causal-ranking frame plus a synthetic model; no participant-level data, no intervention. Not medical advice."
+    next: "List candidate reactive states with any existing perturbation/genetic evidence (TREM2, APOE, others) and mark each keystone-supported, passenger-supported, or untested."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/23150908/"
+      - "https://doi.org/10.1086/282586"
+    history:
+      - date: 2026-12-23
+        note: "Created and modelled on the brain-as-ecosystem night. Keystone concept Paine 1966/1969 (DOIs 10.1086/282400, 10.1086/282586, verified); TREM2 causal-direction anchor Jonsson 2013 PMID 23150908 (verified). Honest limit: human glial evidence is overwhelmingly associational; the model shows the misranking, not which state is the keystone."
+
+  - id: continuum-axis-not-two-state-label
+    title: "Target the causal AXIS of a glial continuum, not a deprecated two-state label - binarizing destroys the signal"
+    created: 2026-12-23
+    lens: cross-domain
+    goal: understand
+    status: new
+    mechanism: >-
+      The binary cell-state labels are deprecated: an 80-author consensus rejects astrocyte A1/A2 for
+      context-specific, continuous, multidimensional reactive states (Escartin 2021, Nat Neurosci, PMID
+      33589835), and single-cell work replaced microglial M1/M2 with data-driven continua such as
+      disease-associated microglia (DAM; Keren-Shaul 2017, Cell, PMID 28602351). Tonight's model shows the
+      methodological cost of ignoring this: collapsing a keystone's continuous state to a binary A1/A2-style
+      label drops its association with the outcome below some passengers' continuous association (binary r
+      ~0.59 vs passenger r up to 0.63), so a two-state label can make the real cause look like a weaker
+      marker. Hypothesis: identifying and targeting the CAUSAL AXIS of the continuum (the direction along
+      which perturbation moves pathology) is required; a binary label both loses power and can misrank.
+    novelty: >-
+      Ties the field's continua-not-labels consensus to a concrete identifiability cost (binarizing
+      attenuates and misranks), making "keep the continuum" a measurable analytic requirement rather than a
+      nomenclature preference.
+    against: >-
+      In practice a well-chosen threshold near the causal boundary can retain most of the signal, and some
+      states may genuinely be near-binary; continuous axes are harder to measure reliably and to drug. The
+      cost shown is for an arbitrary median split, not an optimized one.
+    falsify: >-
+      If an optimized binary threshold recovers the causal/predictive signal as well as the continuous
+      axis across real glial datasets, the two-state label is adequate and the idea is wrong for that state.
+    evidence: observational
+    safety: "A measurement/target-definition argument plus a synthetic model; no participant-level data. Not medical advice."
+    next: "On a real reactive-glia dataset, compare continuous-axis vs best-threshold binary for predicting/ranking a perturbation outcome; quantify the attenuation."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/33589835/"
+      - "https://pubmed.ncbi.nlm.nih.gov/28602351/"
+    history:
+      - date: 2026-12-23
+        note: "Created and modelled on the brain-as-ecosystem night. Anchored to the deprecation consensus (Escartin 2021 PMID 33589835; DAM Keren-Shaul 2017 PMID 28602351, both verified). Model shows a median-split binary attenuates and can misrank vs the continuum; honest limit: an optimized threshold might recover more."
+
+  - id: neuroimmune-alternative-stable-states-biomanipulation
+    title: "Treat the neuroimmune ecosystem as having alternative stable states - flip one keystone node, expect hysteresis"
+    created: 2026-12-23
+    lens: cross-domain
+    goal: stop
+    status: new
+    mechanism: >-
+      Borrowing ecology's regime-shift theory: ecosystems can occupy two stable states under the same
+      conditions, and a threshold flip requires pushing conditions well past the original tipping point
+      (hysteresis) - canonically shallow lakes, clear vs turbid (Scheffer 2001, Nature, PMID 11595939) -
+      and such a degenerative state can be REVERSED by perturbing one keystone node: removing planktivorous
+      fish released grazing and flipped turbid to clear in a majority of 18 whole-lake interventions, often
+      reverting without stabilization (Meijer 1999, Hydrobiologia, DOI 10.1007/978-94-017-2986-4_2).
+      Hypothesis: the AD neuroimmune ecosystem may sit in a degenerative stable state (self-sustaining
+      glial reactivity) with an alternative resolving state, so a single keystone-node perturbation - not
+      tuning downstream markers - could flip it, but reversal would show hysteresis and need
+      over-correction past the tipping point (connecting to bistable-overshoot-reversal and
+      vascular-bistability-hysteresis at the glial/neuroimmune level).
+    novelty: >-
+      Applies alternative-stable-states + single-node biomanipulation specifically to the neuroimmune
+      compartment with the hysteresis/over-correction corollary, distinct from the catalogue's vascular and
+      generic bistability ideas.
+    against: >-
+      No AD "biomanipulation" reversal exists; the lake evidence is single-field observational case-study
+      synthesis with variable durability; the neuroimmune ecosystem may be monostable or lack a clean
+      keystone; and "self-sustaining glial state" is itself unproven in humans (mostly associational).
+    falsify: >-
+      If the neuroimmune/glial state shows no bistability or hysteresis (returns smoothly to baseline when
+      the driver is removed), or if perturbing the best keystone node does not shift the ecosystem state,
+      the alternative-stable-states frame does not apply and the idea fails.
+    evidence: preclinical
+    safety: "A cross-domain dynamical-systems hypothesis; no participant-level data, no intervention. Not medical advice."
+    next: "Scope whether any neuroimmune readout shows hysteresis (different thresholds for onset vs recovery) in a model; link to the existing overshoot-reversal model's over-correction requirement."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/11595939/"
+      - "https://doi.org/10.1007/978-94-017-2986-4_2"
+    history:
+      - date: 2026-12-23
+        note: "Created on the brain-as-ecosystem night. Alternative stable states Scheffer 2001 PMID 11595939; single-node reversal with hysteresis Meijer 1999 DOI 10.1007/978-94-017-2986-4_2 (both verified). Honest limit: no AD biomanipulation exists and the self-sustaining glial state is unproven in humans - a hypothesis-generating frame, not evidence."

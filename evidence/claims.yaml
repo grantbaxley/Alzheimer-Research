@@ -434,3 +434,11 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/40316479/, https://pubmed.ncbi.nlm.nih.gov/37459141/]
     checked: 2026-12-22
     verified_by_us: true
+  - id: trem2-genetics-ranks-microglia-upstream
+    claim: A TREM2 coding variant raises Alzheimer's risk, ranking microglial function upstream not downstream
+    grade: B
+    effect: The rare TREM2 R47H coding variant is associated with several-fold higher Alzheimer's risk (Jonsson 2013). Because germline genotype precedes disease, this ranks a microglial-function node as upstream/causal rather than a downstream marker, although the precise microglial mechanism remains debated.
+    implication: Among the overwhelmingly associational glial-reactivity signals (GFAP, DAM, PET glial markers), TREM2 genetics is the strongest direction-ranking anchor - evidence that some microglial states are causal gates. Supports ranking reactive glial states by perturbation/genetics (keystone vs passenger) rather than by abundance.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/23150908/]
+    checked: 2026-12-23
+    verified_by_us: true
