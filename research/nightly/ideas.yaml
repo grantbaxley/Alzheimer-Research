@@ -2690,7 +2690,7 @@ ideas:
     created: 2026-11-07
     lens: inversion
     goal: reverse
-    status: new
+    status: parked
     mechanism: >-
       The minimal vascular change that could restore function is relieving reversible capillary
       hypoperfusion in tissue whose neurons are still alive. In mice, neutrophil plugging stalls
@@ -2716,6 +2716,27 @@ ideas:
     history:
       - date: 2026-11-07
         note: "Created on the vascular-inversion night; the 'smallest change that restores function' answer (flow to surviving neurons) turned into a reversible-flow readout. Mouse-grounded rescue; human CTH test undone."
+      - date: 2026-12-24
+        note: "Revisited on the causal-chain night and DOWNGRADED from new to parked. The mouse rescue is
+          real and partly replicated, but three verified findings undercut the lever, two of them from
+          inside the supporting papers. (1) Cruz Hernandez 2019 (PMID 30742116) measured roughly 1.8% of
+          cortical capillaries stalled versus 0.4% in controls, and anti-Ly6G raised CBF by 13% on
+          two-photon and 26-32% on ASL-MRI - but their OWN network simulation predicts only about a 5%
+          CBF deficit from 2% of capillaries stalled, so the measured gain exceeds what stall-clearing
+          should produce and the authors concede other mechanisms may contribute. The abstract's claim
+          that stalls explain the majority of the CBF reduction is not reconciled with their own model.
+          (2) Bracko 2020 (PMID 31495298) found that at 17-18 months and older there was NO acute
+          cognitive improvement even though stalls were still reduced and CBF was still up 17% - the
+          flow-to-cognition link dissociates with age, which is damaging because aged brains are the
+          target. (3) Lucker 2018 (PMID 29755365) showed diffusive interaction between red cells
+          collapses haemoglobin-saturation heterogeneity with a time constant of 0.12-0.21 s, far shorter
+          than real transit times, concluding that transit-time heterogeneity influences but does not
+          determine oxygen extraction - a direct physiological challenge to the CTH readout half of this
+          idea. Add that a targeted search returned ZERO human records of capillary stalling, that CTH is
+          inferred from DSC-MRI deconvolution rather than measured, and that the human CTH evidence comes
+          from the same centre as the theory. Revive if a human capillary-stalling observation appears,
+          or if a CTH readout is validated against something other than itself."
+
   - id: stage-indexed-vascular-point-of-no-return
     title: "Map the latest stage a perfusion rescue can still work by coupling vascular load to neuron loss"
     created: 2026-11-07
@@ -8111,3 +8132,222 @@ ideas:
           fall from the 6-month level; and the authors state Sox9 does not restore memory to wild-type but
           suppresses the decline. One thing it settled in the paper's favour - the synapse-pruning risk was
           measured, and net synapse number ROSE."
+
+  - id: lc-pretangle-conversion-rate-unmeasured
+    title: "The locus-coeruleus origin story rests on an untested premise - nobody has measured whether pretangles progress"
+    created: 2026-12-24
+    lens: causal-chain
+    goal: understand
+    status: new
+    mechanism: >-
+      The locus coeruleus (LC) is the earliest site of abnormal tau, and the ordering claim is strong -
+      in a non-selected 2,332-brain series the first neocortical plaques appeared only AFTER brainstem
+      tauopathy had begun (Braak 2011, JNEN, PMID 22002422). But pretangle tau is close to universal in
+      the young - 38 of 42 brains aged 4-29, nearly all with no amyloid at all (Braak and Del Tredici
+      2011, Acta Neuropathol, PMID 21170538). The originating authors state the dependency in their own
+      abstract, conditioning their conclusion on ASSUMING the pretangle alterations are not transient and
+      do not regress. Post-mortem material cannot measure within-person progression, so that assumption
+      has never been tested and no published conversion rate exists. Tonight's model
+      (scripts/pretangle_conversion_bound_2026_12_24.py) makes the consequence quantitative - if the
+      pretangle is necessary for AD, then across plausible prevalence and lifetime-risk inputs 71-89% of
+      carriers never convert. Hypothesis - the earliest lesion explains WHERE pathology starts but
+      almost nothing about WHO gets the disease, so the causal leverage lies in whatever GATES
+      conversion, not in the origin lesion.
+    novelty: >-
+      Turns a hedge buried in the foundational abstract into a quantitative bound on explanatory power,
+      and separates the question (why there) from the question (why them), which the selective-
+      vulnerability literature routinely runs together.
+    against: >-
+      The bound assumes the pretangle is necessary for AD, which is itself the ordering claim and could
+      be wrong; if only a subtype of pretangle counts, the conversion rate among that subtype could be
+      far higher. Competing mortality is ignored, which would push non-conversion higher still but also
+      muddies the arithmetic. And a near-universal early lesion is not useless - it can be a required
+      substrate even when it is not the discriminating cause, exactly as the Jacobs permission result
+      suggests.
+    falsify: >-
+      Measure the thing nobody has measured. LC-sensitive MRI now resolves LC integrity in vivo, so a
+      longitudinal cohort could test whether LC signal declines monotonically or fluctuates, and estimate
+      a conversion rate from early LC change to cortical tau. If LC pretangle burden turns out to predict
+      conversion strongly after all, this idea is wrong and the origin lesion is also the discriminator.
+      If LC changes prove transient or reversible in some people, the whole staging inference weakens.
+    evidence: observational
+    safety: "An argument about published aggregate autopsy statistics plus arithmetic; no participant-level data, no intervention, nothing about any individual's risk. Not medical advice."
+    next: "Look for any in-vivo LC-sensitive MRI cohort with repeat imaging that could estimate the conversion or fluctuation rate; if none exists, that absence is itself the finding to report."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/22002422/"
+      - "https://pubmed.ncbi.nlm.nih.gov/21170538/"
+      - "https://pubmed.ncbi.nlm.nih.gov/25348064/"
+    history:
+      - date: 2026-12-24
+        note: "Created and modelled on the causal-chain night. Identifiers verified this session (Braak 2011 JNEN PMID 22002422; Braak and Del Tredici 2011 PMID 21170538; PART PMID 25348064). The load-bearing point is that the originating abstract conditions its conclusion on an assumption post-mortem material cannot test, and that no conversion rate has ever been published."
+
+  - id: amyloid-as-permission-step-not-initiator
+    title: "Amyloid may be the permission step that lets medial-temporal tau escape, not the initiator of tau"
+    created: 2026-12-24
+    lens: causal-chain
+    goal: understand
+    status: new
+    mechanism: >-
+      The chicken-and-egg argument between amyloid-first and tau-first has a candidate resolution that
+      fits both orderings. Jacobs 2021 (Sci Transl Med, PMID 34550726) combined LC-sensitive MRI with
+      tau and amyloid PET in 174 people plus autopsy verification in large cohorts, and found that lower
+      LC integrity was associated with elevated entorhinal tau in unimpaired people - but that it was IN
+      THE CONTEXT OF ELEVATED AMYLOID that lower LC integrity and tangle density predicted tau burden
+      BEYOND the medial temporal lobe and predicted memory decline. Read that way, tau starts early and
+      locally (LC, entorhinal cortex) in most people and stays confined, and amyloid acts as a gate that
+      permits escape into neocortex. Hypothesis - amyloid's causal role is permissive for SPREAD rather
+      than initiating for tau, which predicts that anti-amyloid therapy should restrain tau accumulation
+      outside the medial temporal lobe while leaving medial-temporal tau largely untouched.
+    novelty: >-
+      Converts a reconciliation that is usually stated qualitatively into a specific, already-testable
+      prediction about WHERE anti-amyloid therapy should and should not move tau, which existing trial
+      tau-PET data could check without new collection.
+    against: >-
+      Jacobs is observational and cross-sectional in its imaging arm, so the permission framing is an
+      interpretation of an interaction, not a demonstrated mechanism. Aksman 2023 (Brain, PMID 37433038)
+      finds multiple distinct spatiotemporal subtypes including amyloid-independent tau spreading beyond
+      the medial temporal lobe, which means the chain is not one chain and a single permission rule will
+      not cover everyone. And dominantly-inherited and Down syndrome genetics still put amyloid clearly
+      upstream in those populations.
+    falsify: >-
+      In existing anti-amyloid trial tau-PET data, compare treatment effects on tau SEPARATELY inside and
+      outside the medial temporal lobe. The permission model predicts a larger relative effect on
+      neocortical than on medial-temporal tau. If anti-amyloid treatment reduces medial-temporal tau as
+      much as neocortical tau, amyloid is not acting selectively as a spread gate and this is wrong. If
+      it moves neither while still clearing plaque, the permission step is not amyloid at all.
+    evidence: observational
+    safety: "An interpretation of published imaging and trial-level results; no participant-level data, no intervention. Not medical advice."
+    next: "Check whether published anti-amyloid trial tau-PET analyses already report regional breakdowns separating medial-temporal from neocortical tau; if they report only a composite, that is the analysis to request."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/34550726/"
+      - "https://pubmed.ncbi.nlm.nih.gov/37433038/"
+    history:
+      - date: 2026-12-24
+        note: "Created on the causal-chain night. Jacobs 2021 PMID 34550726 and Aksman 2023 PMID 37433038 verified this session. The testable edge is the inside-versus-outside medial temporal lobe contrast in existing trial tau-PET data."
+
+  - id: tangle-burden-and-death-are-separate-questions
+    title: "Vulnerability to tangles and vulnerability to death may be different questions with different answers"
+    created: 2026-12-24
+    lens: causal-chain
+    goal: understand
+    status: new
+    mechanism: >-
+      The selective-vulnerability literature almost always asks why certain neurons get tangles, and then
+      treats that as the explanation for why they die. Otero-Garcia 2022 (Neuron, PMID 35882228) profiled
+      single somas with and without neurofibrillary tangles across 20 neocortical subtypes and reported
+      that the susceptibilities of tangle-bearing and tangle-free neurons for death were HIGHLY SIMILAR,
+      concluding that tangles represent cell-type-specific responses to stress and synaptic dysfunction.
+      Hypothesis - if carrying a tangle does not raise a neuron's chance of dying, then the regional
+      vulnerability question splits in two. Explaining why the entorhinal cortex and locus coeruleus
+      accumulate tau first may not explain why those regions lose neurons, and an intervention that
+      prevents tangle formation might leave the neuronal loss untouched.
+    novelty: >-
+      Takes a single surprising result seriously enough to split a question the field treats as one, and
+      makes the split actionable - it predicts a dissociation between tangle-lowering and neuron-sparing
+      that drug programmes can be scored against.
+    against: >-
+      This is one study and I found no independent replication; a null difference in death susceptibility
+      could reflect limited power or the difficulty of inferring death propensity from a cross-sectional
+      snapshot of surviving cells, which is a serious survivorship problem. Strong counter-evidence
+      exists for tangles tracking loss - entorhinal layer II neuron number was inversely proportional to
+      tangle counts at the earliest clinical stage (Gomez-Isla 1996, PMID 8699259). And tangle-bearing
+      cells that already died cannot be profiled, which biases exactly this comparison.
+    falsify: >-
+      If a better-powered study, or one with a design that can see cells near death rather than only
+      survivors, shows tangle-bearing neurons dying at clearly higher rates, the dissociation fails. In
+      the clinic, if a tau-lowering agent reduces tangle burden AND slows neurodegeneration measures in
+      proportion, the two questions are one after all.
+    evidence: observational
+    safety: "A reading of published single-cell post-mortem results; no participant-level data, no intervention. Not medical advice."
+    next: "Watch for replication of the death-susceptibility comparison, and check whether any tau-lowering trial reports tangle or tau-PET change alongside a neurodegeneration measure in the same participants."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/35882228/"
+      - "https://pubmed.ncbi.nlm.nih.gov/8699259/"
+    history:
+      - date: 2026-12-24
+        note: "Created on the causal-chain night. Otero-Garcia 2022 PMID 35882228 and Gomez-Isla 1996 PMID 8699259 verified this session. Logged with its strongest counter-evidence attached, because the survivorship problem in profiling only surviving neurons is severe."
+
+  - id: lc-primacy-may-be-a-conspicuity-artifact
+    title: "The locus coeruleus may look first partly because it is the easiest brainstem nucleus to find"
+    created: 2026-12-24
+    lens: causal-chain
+    goal: understand
+    status: new
+    mechanism: >-
+      A selection worry that the staging literature rarely states. The LC is neuromelanin-pigmented and
+      therefore trivially locatable in gross and histological material, while most other brainstem nuclei
+      are not. If sampling effort has concentrated where the landmark is obvious, LC primacy would be
+      partly a conspicuity artifact rather than a biological fact. There is direct evidence that the
+      search has been too narrow - Stratmann 2016 (Brain Pathol, PMID 26193084) found AT8 tau across a
+      BROAD set of subcortical nuclei projecting to entorhinal cortex, not the LC alone, and stated that
+      earlier work considerably underestimated the extent of precortical involvement. Hypothesis - the
+      true earliest event is distributed across a set of subcortical projection nuclei sharing some
+      property, and naming the LC as the origin has narrowed the search for that property.
+    novelty: >-
+      Applies a measurement-bias critique to a staging claim the field treats as settled anatomy, and
+      names a concrete mechanism for the bias (pigmentation-driven conspicuity) rather than gesturing at
+      sampling in general.
+    against: >-
+      LC primacy is not based only on ease of finding - Braak's series applied systematic staining
+      protocols, and the LC's early involvement has been reproduced in independent imaging work. Stratmann
+      is small (n=17, mostly Braak stage I), so the broader distribution it reports needs replication.
+      Pigmentation also plausibly contributes to genuine vulnerability through catecholamine chemistry,
+      in which case conspicuity and causation point the same way and the artifact framing misleads.
+    falsify: >-
+      Unbiased whole-brainstem screening with a sampling protocol blind to pigmentation. If systematic
+      coverage still puts the LC clearly first, the conspicuity worry is answered and should be dropped.
+      If several nuclei are affected equally early, LC-specific mechanisms are being over-fitted to a
+      sampling artifact and the field's search for a cause should widen.
+    evidence: observational
+    safety: "A methodological critique of published neuropathology; no participant-level data. Not medical advice."
+    next: "See whether any systematic unbiased brainstem survey exists; pair with the tonight's spatial-filter model, where a rival that tracks measurement bias is exactly the failure mode this describes."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/26193084/"
+      - "https://pubmed.ncbi.nlm.nih.gov/22002422/"
+    history:
+      - date: 2026-12-24
+        note: "Created on the causal-chain night. Stratmann 2016 PMID 26193084 verified this session. Deliberately a kill-attempt on a premise the catalogue has been treating as fixed anatomy, and it pairs with the spatial-filter model's bias-rival result."
+
+  - id: spatial-origin-filter-needs-a-bias-rival
+    title: "A spatial match is stronger evidence than assumed - but only once an atlas-bias rival competes"
+    created: 2026-12-24
+    lens: causal-chain
+    goal: understand
+    status: new
+    mechanism: >-
+      Hypotheses about AD causation are routinely supported by noting that the proposed driver is
+      regionally enriched where disease starts. Tonight's model
+      (scripts/spatial_origin_filter_power_2026_12_24.py) asks what that argument can carry. The expected
+      objection - that regional molecular profiles are collinear, so rivals all partly match - turned out
+      to be WRONG. With 34 or more regions the filter picks the true driver essentially always even
+      against rivals correlated with it at 0.7, and coarsening the readout into six Braak-like ordered
+      stages costs almost nothing. The real failure mode is different. Regional vulnerability is measured,
+      not observed, and the measurement carries its own regional biases. When one rival tracks that bias
+      instead of biology, power collapses to roughly chance once bias and signal are comparable, and falls
+      BELOW chance when bias dominates - and adding regions makes it worse, sharpening the wrong answer.
+      Hypothesis - spatial-match arguments are worth running, but are only interpretable when a deliberate
+      measurement-bias profile is entered as a competing candidate.
+    novelty: >-
+      Inverts the usual objection to spatial arguments (collinearity) and replaces it with a sharper and
+      more tractable one (bias rivals), with a quantified crossover point and the counter-intuitive result
+      that more regions can hurt.
+    against: >-
+      The model is synthetic, Gaussian and linear, with equal-count stage bins that real Braak staging
+      does not have. A hypothesis predicting a specific cell type or axon geometry makes a sharper claim
+      than any regional average and would have more power than modelled here. And constructing an honest
+      bias profile is itself hard - if the bias is mis-specified, entering it as a rival gives false
+      comfort rather than protection.
+    falsify: >-
+      Run the filter on real data with a pre-registered bias profile (for example, regional sampling
+      density, neuron density, or how reliably a region can be staged) entered as a competing candidate.
+      If the bias profile wins, the spatial argument is measuring the atlas rather than biology. If a
+      real-data version shows collinearity dominating after all, the model's main claim is wrong.
+    evidence: in-silico
+    safety: "A synthetic identifiability study; no participant-level data, no human or animal data of any kind. Not medical advice."
+    next: "Specify the bias profile before touching data. Note the open-data obstacle found tonight - no single open dataset covers both regions of interest, so any cross-dataset join introduces exactly the batch confound this idea warns about."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/22002422/"
+      - "https://pubmed.ncbi.nlm.nih.gov/33432193/"
+    history:
+      - date: 2026-12-24
+        note: "Created and modelled on the causal-chain night. The model overturned the objection it was written to demonstrate - collinearity does not break the filter, measurement-bias rivals do, and more regions amplify rather than fix that failure. Recorded because the reversal is the finding."

@@ -450,3 +450,29 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/41272323/, https://pubmed.ncbi.nlm.nih.gov/42032434/, https://pubmed.ncbi.nlm.nih.gov/20542579/, https://pubmed.ncbi.nlm.nih.gov/25031402/, https://pubmed.ncbi.nlm.nih.gov/12612547/]
     checked: 2026-12-23
     verified_by_us: true
+  - id: lc-tau-precedes-cortical-amyloid
+    claim: Abnormal tau appears in the locus coeruleus before neocortical amyloid, and is near-universal in the young
+    grade: B
+    effect: In a non-selected series of 2,332 brains aged 1-100, 58 cases had subcortical tau predominantly in the locus coeruleus with NO cortical tau, and the first neocortical plaques appeared only after brainstem tauopathy had begun (Braak 2011). In a companion series of 42 brains aged 4-29, 38 had pretangle tau while 41 had no amyloid at all. Crucially the authors condition their conclusion on ASSUMING pretangles are not transient and do not regress - post-mortem material cannot measure within-person progression, and no conversion rate from pretangle to disease has been published.
+    implication: Strong support for the ordering (tau first, locally) but NOT for the locus coeruleus being the origin of disease. If the lesion is near-universal by age 30 while lifetime risk is far lower, then 71-89% of carriers never convert, so the discriminating cause lies in whatever gates conversion. Treat as a constraint any causal chain must satisfy, not as an identified driver.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/22002422/, https://pubmed.ncbi.nlm.nih.gov/21170538/, https://pubmed.ncbi.nlm.nih.gov/25348064/]
+    checked: 2026-12-24
+    verified_by_us: true
+
+  - id: atomoxetine-mci-biomarker-only
+    claim: Atomoxetine engaged the noradrenergic system in MCI and lowered CSF tau, with no cognitive benefit
+    grade: B
+    effect: A single-centre 12-month double-blind crossover phase II trial in 39 people with MCI and biomarker evidence of AD (Levey 2022, Brain). Target engagement was achieved - plasma and CSF norepinephrine rose robustly. CSF total tau and pTau181 fell significantly versus placebo, with changes in synaptic and glial protein panels and increased FDG-PET uptake in temporal regions. CSF amyloid-beta 42 did not change, and there was NO significant treatment effect on cognition or clinical outcomes. The prespecified primary outcomes (CSF IL-1 alpha and TECK) were not measurable in most samples, so every positive result is secondary or exploratory.
+    implication: A clean example of target engagement plus biomarker movement without clinical signal - useful as a calibration point for how little a CSF tau reduction guarantees. Weakened further by unmeasurable primaries, n=39, and the authors' own report of FDG-PET carry-over persisting 6 months, which undermines the crossover washout. Pooled across 19 noradrenergic RCTs the cognitive effect is SMD 0.14 while apathy is 0.45, so apathy is the better-supported target. Do not describe this as atomoxetine slowing Alzheimer's.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/34919634/, https://pubmed.ncbi.nlm.nih.gov/35790417/]
+    checked: 2026-12-24
+    verified_by_us: true
+
+  - id: nft-bearing-neurons-not-preferentially-dying
+    claim: Tangle-bearing and tangle-free neurons showed highly similar susceptibility to death
+    grade: C
+    effect: Single-soma profiling of neurons with and without neurofibrillary tangles across 20 neocortical subtypes found that tangle-bearing neurons upregulated synaptic-vesicle-cycling genes, but that the susceptibilities of tangle-bearing and tangle-free neurons for death were highly similar; the authors conclude tangles represent cell-type-specific responses to stress and synaptic dysfunction (Otero-Garcia 2022, Neuron). Single study, no independent replication found, and subject to a severe survivorship problem since neurons that already died cannot be profiled.
+    implication: If it holds, vulnerability to tangles and vulnerability to death are separate questions, and explaining why the entorhinal cortex and locus coeruleus accumulate tau first would not explain why they lose neurons. Counter-evidence exists - entorhinal layer II neuron number was inversely proportional to tangle counts at the earliest clinical stage (Gomez-Isla 1996). Graded C deliberately, as a provocative single result worth tracking rather than a settled finding.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/35882228/, https://pubmed.ncbi.nlm.nih.gov/8699259/]
+    checked: 2026-12-24
+    verified_by_us: true

@@ -6,12 +6,12 @@ resources:
     url: https://platform.opentargets.org/
     kind: knowledge-base
     triage: A
-    license: {spdx: CC0-1.0 (to confirm), class: permissive, source: secondary}
+    license: {spdx: CC0-1.0, class: permissive, source: docs}
     peer_reviewed: "yes"
     independent_replication: "yes"
-    reason: Free, open-source target prioritisation with per-source evidence; do not rely on literature score alone.
-    to_verify: [Confirm data license from the platform's license page]
-    checked: 2026-10-18
+    reason: Free, open-source target prioritisation with per-source evidence; do not rely on literature score alone. Confirmed CC0-1.0 on the platform's licence page; constituent sources keep their own licences but are usable without restriction. The separate Genetics portal is retired and redirects into the Platform. Note it has no locus coeruleus or entorhinal cortex biosample, so it cannot adjudicate regional vulnerability.
+    to_verify: []
+    checked: 2026-12-24
 
   - id: agora
     name: Agora (AMP-AD target explorer)

@@ -177,7 +177,7 @@ A curated, skeptical list of open resources for modeling the brain and Alzheimer
 
 | Resource | License | Our status | Why |
 |---|---|---|---|
-| [Open Targets Platform](https://platform.opentargets.org/) | CC0-1.0 (to confirm) (secondary) | not-started | Free, open-source target prioritisation with per-source evidence; do not rely on literature score alone. |
+| [Open Targets Platform](https://platform.opentargets.org/) | CC0-1.0 (docs) | not-started | Free, open-source target prioritisation with per-source evidence; do not rely on literature score alone. Confirmed CC0-1.0 on the platform's licence page; constituent sources keep their own licences but are usable without restriction. The separate Genetics portal is retired and redirects into the Platform. Note it has no locus coeruleus or entorhinal cortex biosample, so it cannot adjudicate regional vulnerability. |
 
 ### B: Promising: vet and re-model first
 
