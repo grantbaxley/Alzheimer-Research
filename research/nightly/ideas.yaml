@@ -1192,7 +1192,7 @@ ideas:
     created: 2026-10-25
     lens: prevention-population
     goal: slow
-    status: investigating
+    status: parked
     mechanism: >-
       Myelin breakdown is demonstrably early in Alzheimer's - visible in preclinical disease and even
       in APOE4-carrier infants - and remyelination is druggable (clemastine shortened visual-evoked
@@ -1248,6 +1248,24 @@ ideas:
           the oligodendrocyte swims against the genetics - the defensible mechanism is oligo-myelin <->
           microglial clearance. Tonight's preventable-fraction toy shows how little of the WMH-attributed
           fraction survives causal restriction."
+      - date: 2026-12-25
+        note: "DOWNGRADED investigating -> parked on the reversal-biology night, and the CLEMASTINE route
+          specifically is killed. This idea already flagged clemastine's anticholinergic risk; tonight
+          supplies decisive human evidence. A clemastine arm in an NIH platform trial was STOPPED under
+          protocol-defined criteria when 3 of 9 patients triggered individual safety stopping criteria,
+          with significantly higher treatment-induced disability progression slopes, and the mechanism was
+          worked out - clemastine plus sublytic extracellular ATP activates the inflammasome and induces
+          pyroptosis in macrophages AND in human iPSC-derived oligodendrocytes, the very cell type it is
+          meant to recruit (PMID 40371642, verified; n=9, open-label, progressive MS, not AD). Set against
+          a benefit of 1.7 ms of visual-evoked latency in 50 MS patients (PMID 29029896), and an
+          anticholinergic class with an adjusted dementia odds ratio of 1.49 at high cumulative exposure
+          (PMID 31233095, verified), this is pharmacologically backwards in a disease treated with
+          cholinesterase INHIBITORS. Cost also fails - the efficacious dose is 10.72 mg/day, roughly eight
+          OTC tablets, well above the under-100-dollar bar. CORRECTION recorded - tonight's briefing
+          asserted an AD-mouse harm paper for clemastine; no such paper exists, and every AD or aging
+          mouse study found is POSITIVE (the one negative report concerns DEVELOPMENTAL myelination in
+          young animals). The harm signal is human, not murine. Parked rather than killed because the idea
+          is broader than one drug - revive only for a non-anticholinergic remyelinator."
 
   - id: wmh-enriched-prevention-trial
     title: "Enrich a blood-pressure prevention trial for high white-matter-lesion burden before concluding BP does not prevent dementia"
@@ -2742,7 +2760,7 @@ ideas:
     created: 2026-11-07
     lens: inversion
     goal: reverse
-    status: new
+    status: parked
     mechanism: >-
       Working backwards from reversal: the durable floor is not vascular but neuronal. Vascular states
       (CBF, BBB leak, pericyte constriction, WMH penumbra) are functionally reversible, yet a perfusion
@@ -2771,6 +2789,26 @@ ideas:
     history:
       - date: 2026-11-07
         note: "Created on the vascular-inversion night; makes the 'latest reversal point is set by surviving neurons, not vessels' finding into an explicit stage-indexed map."
+      - date: 2026-12-25
+        note: "Revisited on the reversal-biology night and DOWNGRADED new -> parked, re-scoped. Three
+          verified findings weaken the premise. (1) The one randomised test of perfusion rescue stratified
+          by hemodynamic impairment - precisely the gradient this idea proposes to stage - was FLAT.
+          CREST-H (PMID 42747834, JAMA 2026, 291 analysable) found no cognitive difference by treatment
+          group (adjusted difference -0.15 SD, 95% CI -0.54 to 0.24) and no treatment-by-hemodynamic-status
+          interaction (P=.40). It is asymptomatic carotid stenosis rather than AD small-vessel
+          hypoperfusion, so it is not decisive, but it shifts the burden of proof substantially onto this
+          proposal. (2) White-matter-hyperintensity REGRESSION is real (decreased in 37% at one year,
+          associated with larger blood-pressure reduction) but the authors' own reading is that
+          interstitial fluid alterations may account for it (PMID 28794252) - so WMH shrinkage must NOT be
+          coded as recovered tissue. (3) The falsification test this idea names - does residual
+          neuron/synapse count add predictive value over vascular burden alone - has never been run, and
+          the one dataset coupling the two in the same people found WMH-connected cortex has lower
+          synaptic density AND higher amyloid and tau (PMID 38648354), i.e. vascular burden and synaptic
+          loss are CONFOUNDED rather than orthogonal, so there may be little independent variance for
+          residual substrate to contribute. Re-scope - the live question is the untested incremental-value
+          analysis, not the perfusion-rescue premise. Revive with a cohort carrying vascular burden, a
+          synaptic readout and longitudinal cognition together; none exists in the published literature."
+
   - id: maoa-dopegal-wrong-isoform-repurposing
     title: "Trial a MAO-A inhibitor (not MAO-B) at the locus coeruleus DOPEGAL step the field skipped"
     created: 2026-11-08
@@ -5237,6 +5275,20 @@ ideas:
     history:
       - date: 2026-12-03
         note: "Created on the frontier-scan night from the CTAD 2026 HOPE readout. Trial size and completion verified by us in the registry (no results posted there yet); missed-primary and subgroup figures are from CTAD press. Linked to the gamma-40hz claim, regraded A-null this night."
+      - date: 2026-12-25
+        note: "Strengthened on the reversal-biology night with evidence from BELOW the pivotal trial. The
+          founding mouse result has failed independent replication TWICE, which summaries of this
+          programme routinely omit. Buzsaki's lab, recording multisite in visual cortex, entorhinal cortex
+          and hippocampus of APP/PS1 and 5xFAD mice, found 40 Hz flicker did not entrain native gamma
+          oscillations and reported no reliable change in plaque count, microglial morphology or
+          amyloid-beta 40/42 - the paper's title states the first half outright (PMID 36879142, verified).
+          A second lab, dosing 5 weeks rather than days, found 40 Hz failed to increase microglial size or
+          noticeably reduce amyloid load, explicitly contrary to the shorter-treatment findings (PMID
+          37550065, verified). The founding Nature paper also carries TWO author corrections eight years
+          apart (PMIDs 30046102 and 39592835, verified). Registry status re-checked by us this session -
+          NCT05637801 COMPLETED, n=673 actual, industry sponsor, primary endpoint iADMARS, hasResults
+          FALSE, no peer-reviewed publication. So the verified position is unchanged and firmer - no
+          published clinical benefit, and now a foundation that two independent labs could not reproduce."
 
   - id: tau-lowering-overshoot-ecology
     title: "Does the tau-ASO inverse dose-response mean we are removing a needed function, not just pathology?"
@@ -8351,3 +8403,142 @@ ideas:
     history:
       - date: 2026-12-24
         note: "Created and modelled on the causal-chain night. The model overturned the objection it was written to demonstrate - collinearity does not break the filter, measurement-bias rivals do, and more regions amplify rather than fix that failure. Recorded because the reversal is the finding."
+
+  - id: cheap-intervention-demonstrability-gap
+    title: "A cheap intervention needs only a 2% effect to win on scale - and that is exactly why it can never be proven"
+    created: 2026-12-25
+    lens: reversal-biology
+    goal: understand
+    status: new
+    mechanism: >-
+      Tonight's constraint (under 100 dollars per person per year) looks like a handicap on effect size.
+      The model (scripts/cheap_reach_vs_strong_effect_2026_12_25.py) says the opposite. An expensive
+      therapy reaches only those who can be diagnosed, biomarker-confirmed and infused - on the order of
+      5% of the at-risk population - while a cheap, safe intervention needs no diagnosis and can reach
+      most of it. Since cases averted scale with reach TIMES effect, a 16-fold reach advantage means a
+      cheap intervention needs only about a 1.7-2% relative risk reduction to avert MORE cases than a
+      27%-effective therapy, at roughly a twentieth of the spend and a twentieth of the cost per case
+      averted. But the same arithmetic contains the trap. A 2% relative risk reduction is far below what
+      any feasible randomised trial can detect, so the crossover is trivial to clear in arithmetic and
+      nearly impossible to DEMONSTRATE. Hypothesis - the binding constraint on cheap interventions is
+      evidence generation, not biology, and the right response is to stop trying to prove them with
+      conventional RCTs and instead design for the regime (very large pragmatic or registry-embedded
+      trials, or target-trial emulation on routine data) where a 2% effect is estimable.
+    novelty: >-
+      Inverts the usual reading of a cost constraint and locates the bottleneck precisely - not in whether
+      cheap interventions work, but in the mismatch between the effect size that would matter and the
+      effect size that is measurable. Gives a number for the crossover rather than gesturing at Rose's
+      prevention paradox.
+    against: >-
+      Reach multiplies efficacy, it does not create it, so at a true effect of zero no amount of cheapness
+      or reach helps - and for most cheap candidates the trials cannot exclude zero, which is exactly the
+      state this catalogue keeps finding them in. Population-wide deployment also spreads harms across
+      everyone treated while concentrating benefit in few, so a cheap intervention's safety profile, not
+      its efficacy, usually decides it. And registry or emulation designs trade detectability for
+      confounding, which at a 2% effect size is likely larger than the effect.
+    falsify: >-
+      Take any cheap candidate with a plausible mechanism and compute the sample size a conventional RCT
+      would need for 2% relative risk reduction at ordinary power. If that number is achievable, the
+      demonstrability gap does not exist and conventional trials are fine. If the required emulation
+      design cannot control confounding below the effect size, then cheap interventions are not merely
+      unproven but unprovable by current methods, which is a stronger and more uncomfortable claim.
+    evidence: in-silico
+    safety: "Plain decision arithmetic on illustrative inputs; no participant-level data, no intervention, and no claim that any specific cheap intervention works. Not medical advice."
+    next: "Compute the actual required n for a 2% relative risk reduction, and check whether any AD prevention trial has ever been powered near that; then test whether target-trial emulation on routine data can bound confounding below 2%."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/30688979/"
+      - "https://pubmed.ncbi.nlm.nih.gov/24965307/"
+    history:
+      - date: 2026-12-25
+        note: "Created and modelled on the reversal-biology night under the under-100-dollar constraint. The model's crossover (about 1.7-2% relative risk reduction at 80% reach versus a 27%-effective therapy at 5% reach) is the quantitative core; the demonstrability trap is the point. Anchored to two verified cases where exactly this played out - SPRINT MIND's null primary dementia endpoint (PMID 30688979) and the B-vitamin meta-analysis null for cognition in about 22,000 people (PMID 24965307)."
+
+  - id: synapse-present-but-degraded-third-state
+    title: "Silenced versus lost is a false binary - synapses can be present but biochemically degraded"
+    created: 2026-12-25
+    lens: reversal-biology
+    goal: understand
+    status: new
+    mechanism: >-
+      Staging reversibility as silenced-but-alive versus truly-lost assumes two states. There is a third,
+      and it is already documented. In the regulatable tau model rTg4510, roughly 30% of apical dendritic
+      spines were lost by in-vivo multiphoton imaging, yet overall neuropil synapse density was MAINTAINED
+      (suggesting compensatory increase in other synapse subtypes), while synaptosomal synaptic PROTEINS
+      were significantly decreased - a functional deficit of the remaining synapses (Kopeikina 2013,
+      J Comp Neurol, PMID 23047530). So synapses can be structurally present and biochemically hollow.
+      Hypothesis - this third state matters for every proposed reversal readout, because SV2A PET counts a
+      vesicle protein and would score a present-but-degraded synapse as intact. A substrate gate built on
+      synaptic density could therefore admit patients whose synapses are physically there but
+      functionally spent, and a rebuilding trial could show no SV2A change while function changes, or the
+      reverse.
+    novelty: >-
+      Adds a third tier to a binary the catalogue has been using to stage reversibility, and identifies a
+      specific consequence - that the leading human readout is blind to it - rather than treating synapse
+      count as a sufficient description of substrate.
+    against: >-
+      The evidence is one mouse study in a line with a known transgene insertion-site confound, and
+      maintained neuropil density with reduced synaptosomal protein could reflect tissue-fractionation
+      artefact rather than a genuine hollow-synapse state. It is also possible that degraded synapses are
+      functionally equivalent to lost ones, in which case the third tier adds nothing operationally. And
+      no human data establish the state exists at all.
+    falsify: >-
+      Pair a synapse-count readout with a synapse-FUNCTION readout in the same tissue or the same people
+      and test whether they dissociate. If synaptic protein content tracks synapse count closely, the
+      third state collapses into the binary. In humans, if an SV2A PET signal and a functional synaptic
+      measure (for example a task-evoked or electrophysiological readout) move together, the blindness
+      this idea predicts does not exist.
+    evidence: preclinical
+    safety: "A reinterpretation of published mouse synaptic measurements; no participant-level data, no intervention. Not medical advice."
+    next: "Check whether any study has measured SV2A binding alongside synaptic protein content in the same tissue; that comparison is the direct test and would say whether the leading human readout is blind to the third state."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/23047530/"
+      - "https://pubmed.ncbi.nlm.nih.gov/32400950/"
+    history:
+      - date: 2026-12-25
+        note: "Created on the reversal-biology night. Kopeikina 2013 PMID 23047530 verified this session. Logged because it complicates the catalogue's existing substrate-gate idea, which treats SV2A-PET synaptic density as the measure of remaining plastic substrate - a present-but-degraded synapse would be counted as substrate that is not there."
+
+  - id: activity-rebuilds-spines-pathology-removal-may-not
+    title: "The verified evidence says ACTIVITY rebuilds spines - nothing yet says removing pathology does"
+    created: 2026-12-25
+    lens: reversal-biology
+    goal: reverse
+    status: new
+    mechanism: >-
+      Reading the rebuilding literature carefully, the restorations that actually happened were driven by
+      ACTIVITY, not by clearing pathology. Optogenetic long-term-potentiation induction at perforant
+      path to dentate engram synapses restored both spine density and durable long-term memory in early-AD
+      mice, and ablating those restored engram cells abolished the rescue (Roy 2016, Nature, PMID
+      26982728); chemogenetic reactivation of learning-tagged ensembles promoted dendritic spine
+      maturation and rescued memory in a second model and a second effector technology (Guglielmo 2025,
+      PMID 41307180). By contrast, suppressing the driver is documented to ARREST loss rather than
+      reverse it - in rTg4510 memory recovered and neuron numbers STABILISED while tangles continued to
+      accumulate, with no synaptic density measured (Santacruz 2005, Science, PMID 16020737), and no
+      verified study shows synapse or spine density RECOVERING after a pathological driver is suppressed.
+      Hypothesis - pathology removal buys arrest, activity buys rebuilding, and a reversal programme that
+      only removes pathology will plateau at stabilisation.
+    novelty: >-
+      Separates two things the field runs together under reversal, and makes a prediction that
+      discriminates them - anti-amyloid and anti-tau agents should stabilise but not raise synaptic
+      measures, while an activity-based intervention should raise them.
+    against: >-
+      All of it is mouse, the activity manipulations use tools with no human route (optogenetic and
+      chemogenetic ensemble tagging cannot be done in people), and absence of a published
+      synapse-recovery-after-driver-suppression result is absence of evidence, not evidence of absence -
+      the experiment may simply not have been run with synaptic endpoints. Santacruz did not measure
+      synapses at all, so citing it for no-rebuilding is an argument from silence.
+    falsify: >-
+      Measure synaptic or spine density after suppressing the driver in a regulatable model - the
+      experiment that appears never to have been done with synaptic endpoints. If spines recover, the
+      distinction collapses. In humans, if an anti-amyloid or anti-tau agent ever raises a synaptic
+      readout above its measurement floor, pathology removal does rebuild and this is wrong. Note a
+      second untested edge - engram reactivation has never been tried at a late, neuron-loss stage, so
+      the far end of the reversible window is unmapped.
+    evidence: preclinical
+    safety: "A reading of published mouse experiments; no participant-level data, and the activity tools discussed have no human application. Not medical advice."
+    next: "Look for any regulatable-model study with synaptic or spine endpoints after driver suppression; and check whether any human trial pairs a pathology-lowering agent with a synaptic readout, which would test the prediction directly."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/26982728/"
+      - "https://pubmed.ncbi.nlm.nih.gov/41307180/"
+      - "https://pubmed.ncbi.nlm.nih.gov/16020737/"
+    history:
+      - date: 2026-12-25
+        note: "Created on the reversal-biology night. Roy 2016 PMID 26982728, Guglielmo 2025 PMID 41307180 and Santacruz 2005 PMID 16020737 verified this session, with two independent replications of engram-reactivation rescue (Perusini 2017 PMID 28667669, chemogenetic Guglielmo 2025). Correction recorded - Santacruz 2005 reports memory recovery and neuron-number STABILISATION, not synapse regrowth, and measures no synaptic density, so it cannot be cited as rebuilding evidence either way."
