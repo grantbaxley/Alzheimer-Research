@@ -2662,7 +2662,7 @@ ideas:
     created: 2026-11-07
     lens: inversion
     goal: reverse
-    status: investigating
+    status: parked
     mechanism: >-
       The two-hit vascular loop (amyloid-beta -> pericyte constriction -> hypoperfusion -> more
       amyloid and worse clearance) is a positive feedback that a published model formalises as a
@@ -2703,6 +2703,27 @@ ideas:
     history:
       - date: 2026-11-07
         note: "Spun out of the parked regime-shift-trial-signatures on the inversion/vascular night; the vascular lane is where bistability stops being metaphor (Ahern 2025 saddle-node + Nortley 2019 empirical first arm). Modelled tonight as a reduction of Ahern 2025."
+      - date: 2026-12-26
+        note: "Revisited on the resilience night and DOWNGRADED to parked. A terminological trap sits at
+          the centre of this idea and tonight's search exposed it. The cerebrovascular literature DOES use
+          the word hysteresis, but it means direction-dependent GAIN, not two stable states - the
+          vasculature buffers cerebral blood flow better when arterial pressure RISES than when it falls
+          (0.91 versus 1.01 cm/s per mmHg, significant at 0.10 Hz only, in 74 healthy participants of
+          median age 26, PMID 34264130, verified). That is asymmetry within a MONOSTABLE system, not a
+          basin, not a saddle-node, and not a different threshold for onset than for recovery. Searches for
+          actual cerebrovascular bistability returned nothing empirical - the only AD cerebrovascular
+          bistability remains the mathematical model this idea was built on (DOI 10.1098/rspa.2024.0548), a
+          model and not a measurement. Three distinct things were being conflated and should stay
+          separated - a REVERSIBLE autoregulation threshold shift in chronic hypertension, which is not
+          hysteresis; one-way irreversibility via pericyte death in post-ischaemic no-reflow (PMID
+          24670647, verified), which is genuine path-dependence but a one-way door through dead cells
+          rather than a two-attractor switch, and which does NOT predict that over-correcting the driver
+          recovers anything; and true bistability, asserted only in silico. So this idea's distinguishing
+          prescription - that reversal requires over-correcting the driver past the original threshold -
+          rests on the in-silico case alone, and the measured directional asymmetry points the OPPOSITE
+          way, since it is easier to drop flow than to restore it by pushing pressure up. Revive only on a
+          measurement - amyloid-matched vascular bimodality, or post-clearance CBF path-dependence."
+
   - id: capillary-stall-transit-time-readout
     title: "Capillary stalls / transit-time heterogeneity as a reversible-flow lever and an early readout"
     created: 2026-11-07
@@ -8542,3 +8563,196 @@ ideas:
     history:
       - date: 2026-12-25
         note: "Created on the reversal-biology night. Roy 2016 PMID 26982728, Guglielmo 2025 PMID 41307180 and Santacruz 2005 PMID 16020737 verified this session, with two independent replications of engram-reactivation rescue (Perusini 2017 PMID 28667669, chemogenetic Guglielmo 2025). Correction recorded - Santacruz 2005 reports memory recovery and neuron-number STABILISATION, not synapse regrowth, and measures no synaptic density, so it cannot be cited as rebuilding evidence either way."
+
+  - id: onset-protection-and-progression-protection-dissociate
+    title: "Protecting against getting the disease and protecting against its progression are different properties"
+    created: 2026-12-26
+    lens: resilience
+    goal: understand
+    status: new
+    mechanism: >-
+      The catalogue, like the field, has treated protective variants as having one property. Tonight's
+      evidence says they have at least two, and they dissociate in both directions. APOE2 has exceptionally
+      strong protection against ever developing AD dementia (Reiman 2020, Nat Commun, DOI
+      10.1038/s41467-019-14279-8) yet the best-powered test of progression - a GWAS of rate of decline in
+      3,946 diagnosed AD cases - found no genome-wide hits and concluded that known risk variants,
+      APOE epsilon-4 and epsilon-2 included, do not have a major impact on rate of decline (Sherva 2020,
+      PMID 32573913). PLCG2 P522R runs the opposite way - carriers among 3,595 MCI patients declined more
+      slowly, mediated by lower CSF pTau181, with an effect comparable in size to APOE epsilon-4's and more
+      pronounced in amyloid-positive MCI, while showing NO protective effect on decline in 10,097
+      population-based individuals (Kleineidam 2020, Acta Neuropathol, PMID 32166339). Hypothesis - onset
+      protection and progression protection are separate mechanisms, so a variant screen for one is the
+      wrong screen for the other, and a therapeutic programme aimed at already-symptomatic people should be
+      mining progression-protective variants specifically.
+    novelty: >-
+      States an empirical dissociation rather than a conceptual distinction, with a verified case in each
+      direction, and draws the operational consequence - that resilience target lists built from
+      cognition-at-matched-pathology are not lists of progression targets.
+    against: >-
+      A null for common variants on rate of decline does not exclude small effects, and rate-of-decline
+      composites are noisy and differ from clinical endpoints, so Sherva's null may be underpowered rather
+      than true. Kleineidam is observational, P522R is rare (about 1% minor allele frequency) so carrier
+      counts inside the MCI sample are modest, and its population-level null is interpreted post hoc.
+      Also, any progression analysis in symptomatic cohorts is exposed to the collider problem logged
+      tonight in a sibling idea, which could itself manufacture or mask a dissociation.
+    falsify: >-
+      Test the same variant for onset and for post-onset progression in the same cohort with the same
+      design. If protective variants that delay onset also slow progression once the collider is blocked by
+      conditioning on measured pathology, the dissociation is an artifact of comparing different studies.
+      If PLCG2's progression benefit fails to replicate in an independent amyloid-positive MCI sample, the
+      one clear positive goes away.
+    evidence: observational
+    safety: "An argument from published genetic association results; no participant-level data and no genotype of any individual. Not medical advice."
+    next: "List which resilience nominations have ANY post-diagnosis progression evidence versus onset-only evidence - tonight's check suggests almost none do - and treat that column as the screen for a symptomatic-phase programme."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/32573913/"
+      - "https://doi.org/10.1007/s00401-020-02138-6"
+      - "https://doi.org/10.1038/s41467-019-14279-8"
+    history:
+      - date: 2026-12-26
+        note: "Created on the resilience night under the symptomatic-only constraint. Sherva 2020 PMID 32573913 verified by us; Reiman 2020 verified by us via Crossref; Kleineidam PMID 32166339 confirmed to exist and be on topic by PubMed esearch (esummary was transiently failing). The dissociation runs in both directions, which is what makes it more than a definitional point."
+
+  - id: resilience-collider-in-symptomatic-cohorts
+    title: "Studying resilience only in symptomatic people conditions on a collider and can erase a real benefit"
+    created: 2026-12-26
+    lens: resilience
+    goal: understand
+    status: new
+    mechanism: >-
+      Enrolling only people who have already crossed the symptom threshold is conditioning on a collider,
+      and the conditioning has a direction. Tonight's model
+      (scripts/resilience_collider_in_symptomatic_2026_12_26.py) sets a resilience factor and pathology
+      growth rate to be strictly INDEPENDENT in the population, then enrols the symptomatic. To be
+      symptomatic despite strong protection a person needs fast pathology growth, so inside the enrolled
+      sample the protective factor correlates with growth rate at up to +0.46, and high-reserve patients
+      appear to decline faster - the reserve paradox, from no biology at all. A factor with no protective
+      effect induces nothing, so the artifact requires genuine protection. Worse, when the factor TRULY
+      slows progression, the artifact runs the other way and erases it - a real population correlation of
+      -0.447 reads as +0.012 in the enrolled sample. Hypothesis - post-diagnosis associations between any
+      resilience factor and decline rate are uninterpretable without blocking the collider, and the cheap
+      diagnostic is to report baseline pathology by resilience stratum, because if the high-reserve group
+      carries more pathology at entry the collider is open.
+    novelty: >-
+      Targeted searches found no published paper formally treating the reserve paradox as collider or
+      selection bias, so the quantification appears to be new. Its contribution is the magnitude and
+      especially the masking direction, which is the opposite of how the paradox is usually discussed.
+    against: >-
+      The decisive honest caveat - this is NOT artifact-versus-reserve, because reserve theory PREDICTS the
+      same thing. Stern's founding 1999 paper states the reasoning as its own rationale, that at matched
+      clinical severity higher-attainment patients carry more advanced pathology and so should progress
+      faster (PMID 10599762). So the mechanical account and the reserve account are the same hypothesis,
+      and the observation cannot discriminate them - which means this model debunks nothing; it quantifies
+      why the observation carries no evidential weight either way. Separately, the strongest counter to a
+      pure-selection reading is that one study adjusted for measured atrophy and still found the
+      interaction, though atrophy is a crude pathology proxy and the interaction replicated in only one of
+      three ethnic groups. And the paradox itself is weaker than its reputation - the founding education
+      effect is p<0.057, the ADNI reversal appears only in the dementia stratum and not in MCI (PMID
+      31266904), and the largest community study is negative (PMID 19188578).
+    falsify: >-
+      Sample at fixed AGE rather than fixed symptom status, or measure pathology and condition on it, and
+      see whether the association between the resilience factor and decline rate survives. If it does, the
+      collider is not doing the work. If reported baseline pathology does NOT differ by resilience stratum
+      in a symptomatic cohort, the collider is closed in that cohort and its estimates can be trusted.
+    evidence: in-silico
+    safety: "A synthetic selection-bias demonstration on simulated data; no participant-level data and nothing about any individual's risk. Not medical advice."
+    next: "Check published symptomatic-cohort resilience papers for whether any reports baseline pathology by resilience stratum; that one table decides whether its estimate is interpretable."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/10599762/"
+      - "https://pubmed.ncbi.nlm.nih.gov/31266904/"
+      - "https://pubmed.ncbi.nlm.nih.gov/19188578/"
+    history:
+      - date: 2026-12-26
+        note: "Created and modelled on the resilience night, prompted by the night's own constraint. Identifiers verified this session. Reframed after research - the model does NOT show the reserve paradox is an artifact, because reserve theory derives the same prediction; it shows the observation cannot distinguish them and that a true benefit can be fully erased. Recorded with that correction rather than the stronger claim first drafted."
+
+  - id: mci-reversion-is-mostly-diagnostic-noise
+    title: "MCI reversion is largely diagnostic instability, and that has a concrete trial consequence"
+    created: 2026-12-26
+    lens: resilience
+    goal: understand
+    status: new
+    mechanism: >-
+      A substantial fraction of people diagnosed with MCI later test as cognitively normal - two
+      independent 2016 meta-analyses of 25 studies each put it at 18% (95% CI 14-22) and about 24%, with a
+      robust roughly threefold split between clinic cohorts (8-14%) and population cohorts (25-31%)
+      (PMIDs 27502450, 26908276). The spread from 8% to 38% across cohorts tracks sampling frame, not
+      biology. The adjudication favours misclassification over recovery. Cluster analysis of 825 ADNI MCI
+      participants found a 282-person subtype performing within normal limits, with fewer APOE epsilon-4
+      carriers and CSF AD biomarker profiles NOT differing from the normative reference group - about a
+      third of conventionally diagnosed MCI was arguably never impaired (Edmonds 2015, PMID 24857234). And
+      reverters re-convert heavily - 65% of reverters later redeveloped MCI or dementia, hazard ratio 6.6
+      versus never-impaired (PMID 24353333). Hypothesis - reversion is noise around a real trajectory
+      rather than resilience, with the concrete consequence that a trial enrolling conventionally
+      diagnosed MCI includes a large never-impaired fraction who cannot improve and cannot decline on
+      schedule, diluting any treatment effect; biomarker confirmation is what removes them.
+    novelty: >-
+      Treats reversion as a measurement property with a quantified trial cost rather than as a curiosity or
+      as evidence of spontaneous recovery, and uses the clinic-versus-population gap as the discriminating
+      test rather than arguing from mechanism.
+    against: >-
+      Absence of a demonstrated recovery mechanism is not proof that none exists, and a minority of
+      reversions could be genuine - the ADNI follow-up found reverters who declined again had higher
+      amyloid PET and CSF tau, implying biomarkers separate noise reverters from real ones rather than
+      showing all reversion is noise. Practice effects are documented but their contribution to reversion
+      has not been quantified. And the predictors of reversion (lower CDR, single-domain, epsilon-4
+      negative) are equally consistent with mild-but-real disease that regresses.
+    falsify: >-
+      Apply biomarker confirmation at baseline and re-measure the reversion rate. If reversion persists at
+      a similar rate among biomarker-confirmed participants, it is not mainly misclassification and some
+      genuine recovery or tolerance is occurring. If it largely disappears, the trial-dilution argument is
+      right and the fix is enrolment criteria.
+    evidence: observational
+    safety: "An appraisal of published cohort and meta-analytic figures; no participant-level data, and nothing here is a diagnostic statement about any person. Not medical advice."
+    next: "Find whether any trial reports its reversion or non-progression rate separately for biomarker-confirmed versus clinically diagnosed MCI; that comparison would price the dilution directly."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/27502450/"
+      - "https://pubmed.ncbi.nlm.nih.gov/24857234/"
+      - "https://pubmed.ncbi.nlm.nih.gov/24353333/"
+    history:
+      - date: 2026-12-26
+        note: "Created on the resilience night. All identifiers verified this session. The clinic-versus-population threefold gap replicates across two independently conducted meta-analyses and is the cleanest available evidence that the phenomenon is sampling and classification rather than recovery."
+
+  - id: symptomatic-slow-progression-is-staging-plus-copathology
+    title: "The slow progressor among the symptomatic mostly dissolves into low tau and absent copathology"
+    created: 2026-12-26
+    lens: resilience
+    goal: understand
+    status: new
+    mechanism: >-
+      Tonight's search for a replicated, defined slow-progressor phenotype among biomarker-confirmed
+      SYMPTOMATIC AD came back empty - the resilience literature is almost entirely about asymptomatic
+      people with pathology, and the field's own resilience/resistance frameworks are explicitly scoped to
+      preclinical studies. What does predict slow decline once symptomatic appears to be two mundane things.
+      First, low tau - tau PET outperformed amyloid PET and MRI as a prognostic marker across 8 cohorts and
+      1,431 participants (Ossenkoppele 2021, PMID 34180956), which is a STAGING statement, not a resilience
+      phenotype. Second, absent copathology - in 1,161 autopsies only 41.0% of Alzheimer's dementia was
+      attributable to pathologic AD, with TDP-43 at 11.7%, Lewy bodies 10.8% and infarcts 8.9% (Boyle 2019,
+      PMID 30421454), and in 1,079 autopsied participants AD accounted for about half of cognitive loss on
+      average but 22-100% individually, across more than 230 distinct pathology combinations each seen in
+      under 6% of the cohort (Boyle 2018, PMID 29244218). Hypothesis - most of what would be called
+      post-onset resilience is earlier stage plus fewer copathologies, so hunting a protective biology in
+      slow progressors is hunting a residual that mostly is not there.
+    novelty: >-
+      A deflationary idea that prices the phenotype before the catalogue invests in it, and names the two
+      mundane explanations with their effect sizes rather than asserting that confounding exists.
+    against: >-
+      Deflation can go too far. Showing that staging and copathology explain much of the variance does not
+      show they explain all of it, and the individual-level range of 22-100% means some people genuinely do
+      lose less cognition per unit pathology. Autopsy cohorts are brain-donor samples with consent-based
+      selection and high education. And residual-based resilience metrics do predict outcomes, though they
+      carry a circularity problem - regressing cognition on pathology and calling the residual a mechanism
+      guarantees some predictive success by construction.
+    falsify: >-
+      Condition on tau stage AND on copathology status (where available in vivo or at autopsy) and see
+      whether a slow-progressor group still exists with excess slowness. If a well-defined residual
+      phenotype survives both adjustments and replicates, there is a real target and this idea is wrong.
+      If it vanishes, the catalogue should stop treating post-onset resilience as a discovery target.
+    evidence: observational
+    safety: "An appraisal of published prognostic and autopsy aggregate figures; no participant-level data. Not medical advice."
+    next: "Before any post-onset resilience work, require the two adjustments - tau stage and copathology - and check whether any published slow-progressor definition survives them."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/34180956/"
+      - "https://pubmed.ncbi.nlm.nih.gov/30421454/"
+      - "https://pubmed.ncbi.nlm.nih.gov/29244218/"
+    history:
+      - date: 2026-12-26
+        note: "Created on the resilience night as a deliberate deflation. All identifiers verified this session. The honest negative - no replicated slow-progressor phenotype among symptomatic biomarker-confirmed AD could be found - is itself the finding, and the frameworks the field uses for resilience were built for the preclinical phase, so symptomatic-phase claims are extrapolation."

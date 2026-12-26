@@ -502,3 +502,38 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/40371642/, https://pubmed.ncbi.nlm.nih.gov/29029896/, https://pubmed.ncbi.nlm.nih.gov/31233095/]
     checked: 2026-12-25
     verified_by_us: true
+  - id: apoe-does-not-govern-progression-rate
+    claim: APOE genotype strongly affects whether you get Alzheimer's but not how fast you decline once diagnosed
+    grade: B
+    effect: A genome-wide association study of rate of cognitive decline in 3,946 diagnosed Alzheimer's cases, testing variant-by-time-since-diagnosis, found no genome-wide significant hits (best p=1.1e-7) and concluded that previously identified risk variants, APOE epsilon-4 and epsilon-2 included, do not have a major impact on progression (Sherva 2020). Set against APOE2's exceptionally low odds of ever developing AD dementia (Reiman 2020). Conversely PLCG2 P522R carriers among 3,595 MCI patients declined more slowly, mediated by lower CSF pTau181, with no such effect in 10,097 population-based individuals (Kleineidam 2020).
+    implication: Onset protection and progression protection are empirically dissociated, in both directions. A variant screen built on risk-of-ever-developing-disease is the wrong screen for a therapy aimed at people who are already symptomatic. Caveat - a null for common variants does not exclude small effects, and rate-of-decline composites are noisy, so this is a weak-evidence null rather than a demonstration of no effect.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/32573913/, https://doi.org/10.1038/s41467-019-14279-8, https://doi.org/10.1007/s00401-020-02138-6]
+    checked: 2026-12-26
+    verified_by_us: true
+
+  - id: mci-reversion-mostly-diagnostic-instability
+    claim: Roughly a fifth of MCI diagnoses revert to normal, mostly reflecting classification instability
+    grade: B
+    effect: Two independent 2016 meta-analyses of 25 studies each put reversion at 18% (95% CI 14-22) and about 24%, with a replicated roughly threefold gap between clinic cohorts (8-14%) and population cohorts (25-31%); single-cohort rates run 8% to 38% and track sampling frame. Cluster analysis of 825 ADNI MCI participants found a 282-person (34%) subtype performing within normal limits whose CSF AD biomarker profiles did not differ from the normative reference group. And 65% of reverters later redeveloped MCI or dementia, hazard ratio 6.6 versus never-impaired.
+    implication: Reversion is best read as noise around a real trajectory rather than resilience or recovery, though biomarkers partly separate noise reverters from those who decline again. Concrete consequence for trials - enrolling conventionally diagnosed MCI admits a large never-impaired fraction that can neither improve nor decline on schedule, diluting any treatment effect. An MCI diagnosis retains prognostic value even when it reverts.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/27502450/, https://pubmed.ncbi.nlm.nih.gov/26908276/, https://pubmed.ncbi.nlm.nih.gov/24857234/, https://pubmed.ncbi.nlm.nih.gov/24353333/]
+    checked: 2026-12-26
+    verified_by_us: true
+
+  - id: bp-lowering-no-benefit-after-symptom-onset
+    claim: Blood-pressure lowering shows no cognitive benefit in people who are already symptomatic
+    grade: A-null
+    effect: NILVAD randomised 511 people with mild-to-moderate Alzheimer's to nilvadipine or placebo for 78 weeks and prespecified primary analyses showed no treatment benefit on ADAS-Cog 12. DANTE Study Leiden randomised 385 people aged 75 or over with mild cognitive deficits to discontinue or continue antihypertensives; discontinuation raised systolic pressure by 7.36 mmHg and changed nothing (overall cognition difference 0.02, 95% CI -0.19 to 0.23, P=.84), though at 16 weeks it is a weak test. An observational harm signal exists - in 172 memory-clinic patients the lowest daytime systolic tertile lost 2.8 MMSE points versus 0.7, only among those on antihypertensives - but it is small, short and exposed to reverse causation since advancing dementia itself lowers blood pressure. Directly against the mechanism behind that harm story, nilvadipine lowered systolic pressure by 11.5 mmHg while whole-brain grey-matter cerebral blood flow stayed flat and hippocampal flow rose, which the authors read as preserved cerebral autoregulation in Alzheimer's disease.
+    implication: No demonstrated benefit after onset, with an unresolved observational harm signal at low systolic pressure in treated patients. Note the contrast with prevention, where blood-pressure lowering does reduce dementia incidence - another instance of onset protection and progression protection dissociating. Every claim of harm here is observational and every null is a trial.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/30248105/, https://pubmed.ncbi.nlm.nih.gov/26301603/, https://pubmed.ncbi.nlm.nih.gov/25730775/, https://pubmed.ncbi.nlm.nih.gov/31203725/]
+    checked: 2026-12-26
+    verified_by_us: true
+
+  - id: ad-dementia-only-partly-attributable-to-ad-pathology
+    claim: Less than half of Alzheimer's dementia is attributable to Alzheimer's pathology itself
+    grade: B
+    effect: In 1,161 autopsies, only 41.0% of Alzheimer's dementia was attributable to pathologic AD, with TDP-43 at 11.7%, Lewy bodies 10.8%, macroscopic infarcts 8.9%, cerebral amyloid angiopathy 8.1% and hippocampal sclerosis 5.2%; all eight indices combined reached 83.3%, falling to 67.5% after adjustment (Boyle 2019). In 1,079 autopsied participants with 2-22 cognitive evaluations, AD accounted for about half of observed cognitive loss on average but 22-100% at the individual level, with 94% carrying at least one pathology, 35% at least four, and more than 230 distinct pathology combinations each seen in under 6% of the cohort (Boyle 2018).
+    implication: Much of what looks like post-onset resilience or slow progression is plausibly earlier tau stage plus fewer copathologies rather than a protective biology. Any slow-progressor definition should be required to survive adjustment for tau stage and copathology before being treated as a discovery target. Caveat - these are brain-donor cohorts with consent-based selection and high education, and the wide individual range means some people genuinely do lose less cognition per unit pathology.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/30421454/, https://pubmed.ncbi.nlm.nih.gov/29244218/]
+    checked: 2026-12-26
+    verified_by_us: true
