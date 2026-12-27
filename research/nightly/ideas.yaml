@@ -1329,7 +1329,7 @@ ideas:
     created: 2026-10-25
     lens: prevention-population
     goal: understand
-    status: investigating
+    status: tested
     mechanism: >-
       Two recent preclinical findings conflict: myelin loss drives amyloid accumulation (so repairing
       myelin should lower it), yet oligodendrocytes themselves produce amyloid-beta and contribute to
@@ -1378,6 +1378,24 @@ ideas:
           enriches in MICROGLIA, not oligodendrocytes (Nott 2019; Bryois 2020), so the mechanism likely
           runs oligo-myelin <-> microglial clearance (BIN1, an Agora-nominated 'Myelination' target),
           not oligo-amyloid-source in isolation. Not closed (all causal data mouse)."
+      - date: 2026-12-27
+        note: "RED-TEAMED and flipped from leans-lower/GO to LEANS NULL; status investigating -> tested,
+          because the question has been answered in the literature rather than left open. Three findings.
+          (1) The decisive gain-of-function experiment was already done, by labs independent of the
+          myelin-amyloid originators - Chen 2021 (Neuron, PMID 34102111, verified) promoted myelin renewal
+          two ways in APP/PS1, oligodendroglial M1R conditional knockout and clemastine, improved memory
+          and sharp-wave ripples, and found plaque load NOT significantly changed by either route,
+          concluding the benefit seemed unrelated to amyloid. (2) This idea's GO was resting on the weaker
+          of two conflicting results - Xie 2021 (PMID 34746130, verified) reported clemastine REDUCED
+          amyloid in aged APP/PS1, the same drug and model, opposite outcome, lower-profile venue. (3) The
+          foundation is thinner than assumed - no lab outside the originating group has reproduced the
+          genetic myelin-dysfunction-to-amyloid step; an independent in-vivo attempt is still an
+          unpublished preprint; Wu 2023 (PMID 36736651, verified) found myelinogenesis NOT directly linked
+          to amyloid in APP/PS1 with only about 15% of plaques near new myelin; and Ferreira 2020 (PMID
+          32557778, verified) reported amyloidosis associated with THICKER myelin, the opposite direction.
+          Also verified by us directly - ClinicalTrials.gov returns ZERO clemastine trials in Alzheimer's.
+          Consequence for the spun-out factorial - its prior is now no-amyloid-effect, so its value is
+          confirming an amyloid-INDEPENDENT benefit, not avoiding an amyloid penalty."
 
   - id: sleep-regularity-vs-duration
     title: "Night-to-night regularity of consolidated slow-wave sleep may predict pathology better than sleep duration"
@@ -3025,6 +3043,16 @@ ideas:
         note: "Created on the trial-design / oligodendrocyte night; operationalises the oligodendrocyte-amyloid-source-test go/no-go as a factorial with an oligo-Bace1 control arm."
       - date: 2026-12-01
         note: "2026-12-01: a real 2x2 factorial trial now exists in a predictable-onset population - donanemab crossed with a production-shifting gamma-secretase modulator (RG6289) in dominant-mutation carriers (NCT06996730, FACTORIAL model, Phase 2/3, 240 people, recruiting; registry checked). It isolates synergy as this idea urged, though between two anti-amyloid mechanisms (clear existing plus suppress new) on an amyloid endpoint, not amyloid-by-tau. Our kinetic model predicts the sign of its result, see factorial-tests-autocatalysis."
+      - date: 2026-12-27
+        note: "PRIOR CHANGED by the red-team night. This factorial was designed to decide whether
+          remyelination carries an amyloid PENALTY. The decisive gain-of-function experiment turns out to
+          have been run already - Chen 2021 (PMID 34102111, verified) promoted myelin renewal two
+          independent ways in APP/PS1 and found plaque load unchanged by either, with cognition improved.
+          So the prior is now no-amyloid-effect in either direction, and this experiment's value shifts
+          from avoiding a penalty to CONFIRMING an amyloid-independent benefit - which also means its
+          endpoint should be soluble amyloid-beta 42 plus a myelin or circuit-function readout, not plaque
+          load alone, since plaque counts in a small underpowered arm are what produced the existing null."
+
   - id: surrogate-gated-myelin-trial
     title: "Use myelin imaging as a go/no-go gate, not an endpoint, to beat the benefit-stops-at-imaging failure"
     created: 2026-11-09
@@ -8756,3 +8784,134 @@ ideas:
     history:
       - date: 2026-12-26
         note: "Created on the resilience night as a deliberate deflation. All identifiers verified this session. The honest negative - no replicated slow-progressor phenotype among symptomatic biomarker-confirmed AD could be found - is itself the finding, and the frameworks the field uses for resilience were built for the preclinical phase, so symptomatic-phase claims are extrapolation."
+
+  - id: myelin-amyloid-link-fails-red-team
+    title: "The myelin-dysfunction-drives-amyloid result has no independent replication and contradicts itself"
+    created: 2026-12-27
+    lens: red-team
+    goal: understand
+    status: new
+    mechanism: >-
+      The catalogue has treated it as settled that myelin dysfunction drives amyloid deposition (Depp
+      2023, Nature, PMID 37258678). Tonight's red-team finds the foundation much weaker than that. No lab
+      outside the originating group has reproduced the genetic myelin-dysfunction-to-amyloid result; the
+      one independent in-vivo attempt remains an unpublished preprint more than three years on, and its
+      own arms diverge (cuprizone raised intraneuronal amyloid in one model but not another). Worse, the
+      paper contradicts itself in places that are easy to miss. Forebrain shiverer mice crossed to 5xFAD -
+      near-total loss of cortical myelin, the most extreme demyelination tested - were strongly PROTECTED
+      against amyloid deposition at 3 months. Whole-brain light-sheet imaging showed cuprizone appeared to
+      AMELIORATE cortical and hippocampal amyloid, with the positive claim preserved by attributing that
+      to copper chelation and restricting analysis to one hippocampal tract. EAE crossed to 5xFAD showed
+      no brain amyloid difference at all. Hypothesis - the myelin-to-amyloid relationship is non-monotonic
+      at best, and the headline survives on region-restricted analysis rather than on a dose-response.
+    novelty: >-
+      Attacks a premise the catalogue had promoted to settled, using the originating paper's own arms
+      rather than outside contradiction, and names the specific analytic choice (region restriction) that
+      the positive claim depends on.
+    against: >-
+      Reading contradictions out of arms that differ in timing, model and severity is not the same as a
+      failed replication - shiverer protection was lost by 6 months, so the 3-month result could be a
+      developmental timing effect rather than a refutation. Cuprizone genuinely does chelate copper, so
+      the authors' attribution is not obviously special pleading. And absence of independent replication
+      is partly a function of how recent and how laborious the models are.
+    falsify: >-
+      An independent lab reproducing the core genetic result - myelin dysfunction raising amyloid in a
+      knock-in rather than overexpression model, with whole-brain rather than region-restricted
+      quantification. If that lands, this red-team is answered. Conversely, if the shiverer and light-sheet
+      directions replicate, the stated direction of the effect is wrong, not merely unconfirmed.
+    evidence: preclinical
+    safety: "A methodological critique of published mouse work; no participant-level data, no intervention. Not medical advice."
+    next: "Watch whether the independent cuprizone preprint reaches peer review and with which arms intact; that single publication would resolve most of this."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/37258678/"
+      - "https://pubmed.ncbi.nlm.nih.gov/34102111/"
+    history:
+      - date: 2026-12-27
+        note: "Created on the red-team night, cell type oligodendrocyte. Depp 2023 PMID 37258678 verified by us. The self-contradicting arms (forebrain shiverer protected, light-sheet cuprizone ameliorated, EAE null) were read from the paper's own full text by the research assistant; we verified the paper's identity but not those passages directly, so they are flagged as assistant-read rather than independently confirmed."
+
+  - id: remyelination-as-amyloid-independent-cognitive-play
+    title: "Remyelination improved cognition without touching amyloid - so stop measuring amyloid for it"
+    created: 2026-12-27
+    lens: red-team
+    goal: slow
+    status: new
+    mechanism: >-
+      The catalogue's go/no-go asked whether remyelination raises or lowers amyloid, and a previous night
+      judged it leaning LOWER. Tonight's red-team finds the decisive experiment has already been done, by
+      labs independent of the myelin-amyloid originators, and the answer is NEITHER. Chen 2021 (Neuron,
+      PMID 34102111) promoted myelin renewal two independent ways in APP/PS1 - oligodendroglial M1R
+      conditional knockout and clemastine - and reported improved memory and restored sharp-wave ripples
+      while amyloid plaque load was not significantly changed by either route, concluding the functional
+      improvement seemed unrelated to amyloid pathology. Hypothesis - remyelination, if it has value in
+      Alzheimer's at all, is an AMYLOID-INDEPENDENT cognitive play. That both voids the combination worry
+      the catalogue built (no amyloid penalty to avoid) and changes what a trial should measure - a
+      myelin or circuit-function readout, not plaque load.
+    novelty: >-
+      Converts an unresolved go/no-go into a resolved-but-reframed one, and draws the operational
+      consequence that the field's default endpoint is the wrong endpoint for this mechanism.
+    against: >-
+      The null is weak on its own terms - n=6 per group, an overexpression model, and plaque COUNTS rather
+      than soluble amyloid-beta 42, so it is underpowered to exclude a modest effect in either direction.
+      It also directly conflicts with a lower-profile report that clemastine REDUCED amyloid in aged
+      APP/PS1 (PMID 34746130), which is the result the catalogue's GO was resting on - same drug, same
+      model, opposite amyloid outcome. Two conflicting results do not make a resolved question; they make
+      an unresolved one with the higher-profile paper on the null side.
+    falsify: >-
+      Repeat the gain-of-function arm in a knock-in model with soluble amyloid-beta 42 as the endpoint and
+      adequate power. If amyloid moves in either direction, the amyloid-independent framing is wrong. If a
+      remyelination agent ever improves cognition in humans without moving an amyloid biomarker, the
+      framing is confirmed and amyloid endpoints should be dropped for this class.
+    evidence: preclinical
+    safety: "A reading of published mouse experiments; no participant-level data. The drug named here was killed for Alzheimer's use on a separate human safety signal logged 2026-12-25. Not medical advice."
+    next: "Flag to the spun-out factorial idea that its prior is now no-amyloid-effect, so its value is confirming an amyloid-independent benefit rather than avoiding an amyloid penalty."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/34102111/"
+      - "https://pubmed.ncbi.nlm.nih.gov/34746130/"
+    history:
+      - date: 2026-12-27
+        note: "Created on the red-team night. Chen 2021 PMID 34102111 and Xie 2021 PMID 34746130 verified by us. Note the catalogue previously cited Chen 2021 (on 2026-12-25) as positive AD-mouse evidence for clemastine - it is, for COGNITION, while being null for amyloid. That distinction was missed then and is recorded now."
+
+  - id: oligodendrocyte-amyloid-share-unmeasured-in-human
+    title: "The whole oligodendrocyte-amyloid question turns on one number nobody has measured in people"
+    created: 2026-12-27
+    lens: red-team
+    goal: understand
+    status: new
+    mechanism: >-
+      Tonight's model (scripts/remyelination_amyloid_breakeven_2026_12_27.py) reduces the remyelination
+      go/no-go to a break-even - the oligodendrocyte penalty beats the myelin-repair benefit when the
+      oligodendrocyte share of total amyloid-beta PRODUCTION times the activity rise exceeds the share of
+      amyloid burden the repair removes. The decision turns out to be far more sensitive to the production
+      share than to how hard the cells are pushed - doubling the activity rise only halves the break-even,
+      while the share spans two orders of magnitude across plausible values and can flip the answer alone.
+      And that share is unmeasured in humans. The strongest source paper quantifies it only in mice -
+      oligodendrocyte Bace1 deletion cut plaques about 30% while excitatory-neuron Bace1 deletion cut them
+      95-98% (Sasmita 2024, PMID 39103558), figures that sum past 100% and so are non-additive, implying
+      neuronal amyloid is a threshold requirement the oligodendrocyte term cannot substitute for. The human
+      evidence is expression only. Hypothesis - bounding the human oligodendrocyte share of amyloid
+      production is cheaper and more decisive than the factorial animal experiment the catalogue planned.
+    novelty: >-
+      Identifies the single rate-limiting unknown behind a go/no-go the catalogue was going to settle with
+      an expensive experiment, and shows the sensitivity structure that makes it rate-limiting.
+    against: >-
+      Expression share is a poor proxy for secreted amyloid - nuclear transcript abundance is not protein
+      and not secretion rate - so bounding it from single-nucleus data may not constrain the real parameter
+      much. The break-even framing also assumes the two channels are separable and additive, which flatters
+      the benefit side; if pushing oligodendrocytes also repairs myelin, the decomposition is wrong. And if
+      the amyloid-independent reading in the sibling idea is right, both terms are near zero and the whole
+      break-even is moot.
+    falsify: >-
+      Estimate the oligodendrocyte share of APP and BACE1 expression from human single-nucleus datasets and
+      bound the production share. If it lands well below the break-even band, the penalty worry is dead and
+      the go/no-go closes on the measurement rather than the experiment. If it lands near or above it, the
+      factorial becomes necessary. If expression proves uninformative about secretion, this route fails and
+      the animal experiment is unavoidable.
+    evidence: in-silico
+    safety: "An elasticity sketch over illustrative parameters plus published mouse figures; no participant-level data. Not medical advice."
+    next: "Scope which open human single-nucleus datasets carry enough oligodendrocyte APP and BACE1 signal to bound the share; several are openly downloadable without application."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/39103558/"
+      - "https://pubmed.ncbi.nlm.nih.gov/37258678/"
+    history:
+      - date: 2026-12-27
+        note: "Created and modelled on the red-team night. Sasmita 2024 PMID 39103558 verified by us; it uses an APP knock-in rather than an overexpression model, which is to its credit. The non-additivity (about 30% plus 95-98% exceeding 100%) and the human expression-only status were reported by the research assistant from full text and are flagged as assistant-read."

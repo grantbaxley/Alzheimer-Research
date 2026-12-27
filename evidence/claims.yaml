@@ -537,3 +537,20 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/30421454/, https://pubmed.ncbi.nlm.nih.gov/29244218/]
     checked: 2026-12-26
     verified_by_us: true
+  - id: remyelination-improved-cognition-without-changing-amyloid
+    claim: Promoting myelin renewal improved cognition in AD mice without changing amyloid plaque load
+    grade: D
+    effect: In APP/PS1 mice, myelin renewal was promoted by two independent routes - oligodendroglial M1R conditional knockout and clemastine - and both improved memory and restored sharp-wave ripples, while amyloid plaque load was not significantly changed by either, leading the authors to conclude the functional improvement seemed unrelated to amyloid pathology (Chen 2021, Neuron). Animal-only, roughly 6 mice per group so underpowered to exclude a modest effect, an amyloid-overexpression model, and plaque counts rather than soluble amyloid-beta 42. A lower-profile report using the same drug in the same model found amyloid REDUCED (Xie 2021), so the two conflict.
+    implication: If it holds, remyelination is an amyloid-independent cognitive play, which voids the worry that combining it with anti-amyloid therapy carries an amyloid penalty, and implies a trial should measure myelin or circuit function rather than plaque load. Treat as a weak null that reframes the question rather than settling it. Note separately that the drug used here was killed for Alzheimer's purposes on a human safety signal - a halted treatment arm with accelerated disability - so this is about the mechanism, not that molecule.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/34102111/, https://pubmed.ncbi.nlm.nih.gov/34746130/, https://pubmed.ncbi.nlm.nih.gov/36736651/]
+    checked: 2026-12-27
+    verified_by_us: true
+
+  - id: ad-genetics-does-not-converge-on-oligodendrocytes
+    claim: Alzheimer's genetic risk converges on microglia and neurons, not oligodendrocytes
+    grade: B
+    effect: A multi-ancestry genome-wide study of 109,479 cases plus 74,141 proxy cases identified 118 loci plus 9 additional, with SNP heritability about 16%, and reported enrichment in microglia-upregulated and neuron-downregulated gene sets - the paper's title states the convergence is on microglial and neuronal dysregulation (Uffelmann and Wightman 2026, Nature). No oligodendrocyte convergence emerged at this sample size, extending earlier smaller cell-type enrichment analyses that pointed the same way.
+    implication: A structural argument against betting a programme on oligodendrocytes as a primary causal cell type in Alzheimer's. It does not exclude an oligodendrocyte role in progression or as a modifier - common-variant enrichment speaks to inherited risk, not to downstream mechanism - but a cell type that does not surface at this N is a weaker prior than microglia or neurons. Weigh it against the fact that the myelin-to-amyloid mechanism also lacks independent replication.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/42951976/]
+    checked: 2026-12-27
+    verified_by_us: true
