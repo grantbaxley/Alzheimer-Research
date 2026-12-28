@@ -3058,7 +3058,7 @@ ideas:
     created: 2026-11-09
     lens: trial-design
     goal: slow
-    status: new
+    status: investigating
     mechanism: >-
       No remyelination trial has translated a myelin imaging/electrophysiology surrogate (myelin-water
       fraction, g-ratio, MTR, VEP latency) into a clinical endpoint - benefit stops at the imaging
@@ -3087,6 +3087,22 @@ ideas:
     history:
       - date: 2026-11-09
         note: "Created on the trial-design / oligodendrocyte night; turns the recurring 'benefit stops at the imaging marker' finding into a gate-not-endpoint design."
+      - date: 2026-12-28
+        note: "Advanced on the inversion night (start from sleep); status new -> investigating, with a
+          NECESSARY new criterion. This design assumed a surrogate gate is worth having if the surrogate
+          tracks disease. Tonight's model (scripts/surrogate_gate_bypass_2026_12_28.py) shows that is the
+          wrong test, because a gate is evaluated on INTERVENTIONS rather than on people. The decisive
+          property is BYPASSABILITY - whether a candidate can move the surrogate without touching the
+          disease. With no bypass route the gate performs well (positive predictive value about 40-68%
+          over the illustrative pool). At a 30% bypass share with weak reporting it scores 12% against a
+          15% base rate, i.e. WORSE than not gating, because it selects for exactly the candidates it was
+          meant to screen out. And strengthening the surrogate as a reporter of disease does not rescue it
+          - signal and bypass pass the gate together. Practical amendment to this design - before adopting
+          any gate, name the cheapest intervention that would move the surrogate without plausibly
+          touching disease, and treat an easy answer as disqualifying. Sleep architecture is the limiting
+          example (any sedative moves it), myelin imaging is less bypassable but not immune, which is a
+          point in this idea's favour and should be argued explicitly rather than assumed."
+
   - id: epileptiform-gated-lev-prevention
     title: "A low-dose levetiracetam prevention trial gated on amyloid-positive AND sleep-epileptiform-positive"
     created: 2026-11-10
@@ -8915,3 +8931,138 @@ ideas:
     history:
       - date: 2026-12-27
         note: "Created and modelled on the red-team night. Sasmita 2024 PMID 39103558 verified by us; it uses an APP knock-in rather than an overexpression model, which is to its credit. The non-additivity (about 30% plus 95-98% exceeding 100%) and the human expression-only status were reported by the research assistant from full text and are flagged as assistant-read."
+
+  - id: sleep-as-brainstem-readout-not-lever
+    title: "Sleep failed as a lever - invert it and read it as the output of wake-system degeneration"
+    created: 2026-12-28
+    lens: inversion
+    goal: detect
+    status: new
+    mechanism: >-
+      This project already parked sleep as a therapeutic lever - Mendelian randomization is largely null
+      for sleep traits causing AD, the glymphatic bulk-flow account is contested, and controlled
+      sleep-improvement trials are null on cognition and amyloid. The inversion is to stop asking whether
+      fixing sleep fixes the disease and start asking what disrupted sleep is REPORTING. The wake-promoting
+      nuclei are among the earliest and hardest hit - post-mortem stereology finds the locus coeruleus, the
+      histaminergic tuberomammillary nucleus and the orexinergic lateral hypothalamus all accumulate tau in
+      AD, PSP and CBD, but substantial neuronal LOSS occurs only in AD (PMID 31416793). Two 2026 human
+      studies then closed the in-vivo gap, linking locus coeruleus microstructure and activity on 7T
+      imaging to objectively measured sleep duration, fragmentation and stage composition in cognitively
+      unimpaired older adults, with the association strongest at high plasma p-tau217 and GFAP (PMIDs
+      42982755, 43224505). In mice the arrow is causal - tau in locus coeruleus noradrenergic neurons
+      drives hyperexcitability and fragmented NREM, and optogenetic suppression reverses both the sleep and
+      the memory deficits (PMID 42981191). Hypothesis - sleep architecture is a readable output of
+      subcortical wake-system loss, which makes it a candidate early DETECTION channel even though it
+      failed as a treatment target.
+    novelty: >-
+      Flips a parked idea into a different role rather than reviving it, and connects this project's own
+      locus-coeruleus work on earliest pathology to a measurement channel. The 2026 in-vivo human link did
+      not exist when sleep was last assessed here.
+    against: >-
+      The two 2026 human studies are cross-sectional, small (n=39 and n=55), and probably share a cohort -
+      treat them as roughly one dataset, not two confirmations. The clinicopathological correlations
+      linking sleep in life to neuron counts at death rest on n=19, where reported coefficients of 0.78 to
+      0.85 are near-certainly inflated. The causal arrow is mouse-only and in an overexpression model. And
+      the mapping is not clean - in Parkinson's disease, locus coeruleus imaging tracked spindle density
+      but NOT slow-wave activity, so not every sleep feature indexes the same nucleus.
+    falsify: >-
+      The open experiment nobody has run - repeated polysomnography bracketing a measured within-person
+      biomarker transition, to show sleep architecture changing AFTER the biomarker moves. No human study
+      with repeated sleep measurement around a within-person biomarker change was found. If sleep change
+      instead precedes biomarker change, the readout framing is wrong and sleep is upstream after all. If
+      locus coeruleus integrity does not predict sleep architecture in an independent, non-overlapping
+      cohort, the in-vivo link collapses.
+    evidence: observational
+    safety: "An appraisal of published imaging, post-mortem and rodent work; no participant-level data, no intervention. Not medical advice."
+    next: "Look for any cohort with repeated polysomnography spanning a biomarker transition; and check whether the two 2026 locus coeruleus studies genuinely share participants before counting them as independent."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/31416793/"
+      - "https://pubmed.ncbi.nlm.nih.gov/42982755/"
+      - "https://pubmed.ncbi.nlm.nih.gov/42981191/"
+    history:
+      - date: 2026-12-28
+        note: "Created on the inversion night under the start-from-sleep constraint. All identifiers verified by us. Deliberately does NOT relitigate the parked lever question - the MR null, contested glymphatics and null sleep-improvement trials stand. The new content is the 2026 in-vivo locus coeruleus to sleep link, which post-dates this project's last look at sleep."
+
+  - id: wearables-measure-the-wrong-sleep-feature
+    title: "The cheap at-home sleep route is blocked by a measurement mismatch, not by biology"
+    created: 2026-12-28
+    lens: inversion
+    goal: detect
+    status: new
+    mechanism: >-
+      If sleep reads out wake-system degeneration, the obvious next move is cheap continuous home
+      monitoring. Tonight's evidence says that route is blocked, and for an unexpected reason. The sleep
+      features that actually carry Alzheimer's signal are the hard ones - N3 and slow-wave activity, and
+      slow-oscillation-spindle coupling, which degrades stepwise from unimpaired to MCI to dementia and
+      predicts accelerated two-year decline. The features consumer devices measure reliably are rest-activity
+      and fragmentation metrics, and those carry hazard ratios of only about 1.2 to 1.4 per standard
+      deviation for incident AD - real, but far too weak to screen on. Meanwhile a head-to-head of 11
+      consumer trackers against polysomnography in 75 participants across 349,114 epochs found macro-F1 for
+      sleep staging ranging from 0.69 at best down to 0.26 (PMID 37917155). Hypothesis - the bottleneck for
+      a cheap sleep-based detection channel is that device accuracy is worst exactly where the signal lives,
+      so progress requires either validated home EEG rather than wrist actigraphy, or a feature that is both
+      informative and robustly measurable, which nobody has identified.
+    novelty: >-
+      Names a specific and checkable mismatch between where the signal sits and what cheap hardware can
+      measure, instead of the usual generic complaint that consumer devices are imprecise.
+    against: >-
+      Consumer staging accuracy is improving, and the comparison cited is a snapshot across heterogeneous
+      devices rather than a ceiling. Multi-night averaging can recover precision that single-night accuracy
+      understates, which is an advantage home devices have over one laboratory night. And a weak per-night
+      feature measured for months may beat a strong feature measured once, which this framing understates.
+    falsify: >-
+      Show that a consumer-measurable feature, averaged over many nights, predicts biomarker status or
+      future decline as well as a laboratory slow-wave or coupling measure. If multi-night averaging closes
+      the gap, the mismatch does not matter. Conversely, if validated home EEG reproduces the coupling
+      findings at consumer-adjacent cost, the route opens and this idea's pessimism is misplaced.
+    evidence: observational
+    safety: "An appraisal of published device-validation and cohort figures; no participant-level data and no device recommendation. Not medical advice."
+    next: "Check whether any study reports multi-night averaged consumer-device features against a biomarker or decline endpoint; that is the specific comparison this idea turns on."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/37917155/"
+      - "https://pubmed.ncbi.nlm.nih.gov/34179863/"
+    history:
+      - date: 2026-12-28
+        note: "Created on the inversion night. Device-validation figures (macro-F1 0.69 to 0.26 across 11 trackers) and circadian hazard ratios verified by us. Note the honest counterweight recorded in against - multi-night averaging is the one route that could dissolve this objection, and it has not been tested against a biomarker endpoint."
+
+  - id: surrogate-gate-bypassability-score
+    title: "Score a surrogate on how easily it can be moved WITHOUT moving the disease, not on correlation"
+    created: 2026-12-28
+    lens: inversion
+    goal: understand
+    status: new
+    mechanism: >-
+      The catalogue holds a trial-design idea - use a surrogate as a go/no-go GATE rather than an endpoint,
+      so target engagement must be proven before paying for a cognitive sub-study. Tonight's model
+      (scripts/surrogate_gate_bypass_2026_12_28.py) asks what makes such a gate worth having, and the
+      answer is not what the field usually measures. A gate is evaluated on INTERVENTIONS, not on people,
+      so the decisive property is bypassability - whether a candidate can move the surrogate without
+      touching the disease. With no bypass route the gate works well, with positive predictive values
+      around 40-68%. Once a meaningful share of candidates can bypass, it collapses, and at a 30% bypass
+      share with weak reporting the gate scores 12% against a 15% base rate - worse than not gating at all,
+      because it actively selects for the candidates it was meant to screen out. Critically, making the
+      surrogate a better reporter of disease does NOT rescue it, since signal and bypass pass together.
+      Hypothesis - every candidate surrogate should carry an explicit bypassability score before adoption,
+      obtained by naming the cheapest intervention that would move it without plausibly touching disease.
+    novelty: >-
+      Replaces the usual surrogate-validation criterion (correlation with disease) with one matched to how
+      a gate is actually used, and shows the failure can go below base rate rather than merely to zero.
+    against: >-
+      Bypassability is a judgement, not a measurement, and scoring it requires imagining the candidate pool
+      in advance - exactly what nobody knows. The model also treats bypass as a category when it is a matter
+      of degree, and assumes fixed pool shares. A gate that is weak on these grounds may still be worth
+      running if the alternative is no screening at all and the cognitive sub-study is cheap.
+    falsify: >-
+      Take a surrogate with a track record and check retrospectively whether the interventions that moved it
+      also moved disease. If surrogate-movers reliably moved disease, bypass is rare in practice and this
+      worry is overstated. Applied to sleep - if a hypnotic were shown to move a sleep gate AND the disease,
+      the bypass example this idea leans on is wrong.
+    evidence: in-silico
+    safety: "A synthetic decision-analysis over illustrative candidate pools; no participant-level data, no intervention. Not medical advice."
+    next: "Apply the score to the surrogates the catalogue already proposes gating on - myelin imaging, synaptic density, sleep architecture - and record which are easily bypassed."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/30688979/"
+      - "https://pubmed.ncbi.nlm.nih.gov/37917155/"
+    history:
+      - date: 2026-12-28
+        note: "Created and modelled on the inversion night, starting from sleep as the most bypassable surrogate available - any sedative reshapes sleep architecture without touching pathology. The below-base-rate result was the surprise; a weak gate is not merely uninformative but actively prefers the wrong candidates."

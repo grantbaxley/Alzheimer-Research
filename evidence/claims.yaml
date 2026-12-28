@@ -554,3 +554,20 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/42951976/]
     checked: 2026-12-27
     verified_by_us: true
+  - id: wake-promoting-nuclei-degenerate-early-in-ad
+    claim: The wake-promoting nuclei lose neurons in Alzheimer's specifically, and locus coeruleus integrity tracks objective sleep
+    grade: C
+    effect: Post-mortem stereology found the locus coeruleus, the histaminergic tuberomammillary nucleus and the orexinergic lateral hypothalamus all accumulate tau in Alzheimer's, PSP and CBD, but substantial neuronal LOSS occurs only in Alzheimer's (PMID 31416793). Two 2026 studies using 7T imaging in cognitively unimpaired older adults linked locus coeruleus microstructure and activity to objectively measured sleep duration, fragmentation and stage composition, with associations strongest at high plasma p-tau217 and GFAP. In mice, tau in locus coeruleus noradrenergic neurons drives hyperexcitability and fragmented NREM, and optogenetic suppression reverses both sleep and memory deficits.
+    implication: Supports reading disrupted sleep as an OUTPUT of subcortical wake-system degeneration rather than a cause - consistent with this project's earlier finding that sleep fails as a therapeutic lever. Graded C deliberately. The two in-vivo human studies are cross-sectional, small (n=39 and n=55) and probably share a cohort, so they are roughly one dataset; the clinicopathological correlations rest on n=19 with coefficients that are near-certainly inflated; and the causal arrow is mouse-only in an overexpression model. The open experiment is repeated polysomnography bracketing a measured within-person biomarker transition, which nobody has done.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/31416793/, https://pubmed.ncbi.nlm.nih.gov/42982755/, https://pubmed.ncbi.nlm.nih.gov/43224505/, https://pubmed.ncbi.nlm.nih.gov/42981191/]
+    checked: 2026-12-28
+    verified_by_us: true
+
+  - id: circadian-decline-accelerates-after-ad-diagnosis
+    claim: Circadian rest-activity rhythms deteriorate faster after diagnosis, and predict incident disease only weakly
+    grade: B
+    effect: In a cohort of 1,401 participants followed with annual actigraphy for up to 15 years, circadian amplitude and interdaily stability fell and intradaily variability rose with age, and the annual rate of change roughly doubled after MCI diagnosis and doubled again after dementia diagnosis; the authors conclude the relationship is bidirectional or reflects a shared upstream cause. As a predictor the effect sizes are modest - incident Alzheimer's hazard ratio 1.39 (95% CI 1.19-1.62) per standard deviation lower amplitude, and 1.22 (1.04-1.43) per standard deviation higher intradaily variability.
+    implication: The acceleration after diagnosis is the more informative half - it is what a readout of ongoing degeneration should look like, and it is hard to reconcile with sleep disruption being primarily an upstream cause. The prediction effect sizes are real but far too weak to screen on, which constrains any cheap-monitoring ambition built on wrist actigraphy.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/34179863/]
+    checked: 2026-12-28
+    verified_by_us: true
