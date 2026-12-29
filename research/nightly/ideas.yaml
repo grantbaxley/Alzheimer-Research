@@ -3259,7 +3259,7 @@ ideas:
     created: 2026-11-11
     lens: combination-timing
     goal: slow
-    status: new
+    status: parked
     mechanism: >-
       In the donanemab ARIA risk model, higher mean arterial pressure independently raised ARIA-E risk
       and baseline antihypertensive use independently LOWERED it (Zimmer 2025, 10.1001/jamaneurol.2025.0065).
@@ -3289,6 +3289,23 @@ ideas:
     history:
       - date: 2026-11-11
         note: "Created on the combination-timing / engineer night; the one protect-then-clear lever with real (if observational) human support and a registered RCT."
+      - date: 2026-12-29
+        note: "CORRECTION and downgrade to parked. This entry asserted that a registered RCT of intensive
+          systolic BP control versus usual care during anti-amyloid therapy exists, and named it as the
+          falsification test. IT DOES NOT EXIST. Eight ClinicalTrials.gov query formulations returned
+          nothing, and we confirmed directly that donanemab combined with blood pressure returns zero
+          studies. The nearest registered trial is NCT05331144 (IPAT, intensive systolic lowering versus
+          usual care, brain perfusion/amyloid/tau endpoints, n=180, active not recruiting, completion
+          2028) - but NO anti-amyloid antibody is co-administered, so it cannot test this idea. The
+          supporting source is verified and its two directions hold - elevated mean arterial pressure
+          independently raised ARIA-E risk and baseline antihypertensive use independently lowered it
+          (Zimmer 2025, PMID 40063015, verified by us) - but it is weaker than recorded - the analyses are
+          exploratory, 18 of 20 authors are employees or shareholders of the sponsor, and antihypertensive
+          use is a baseline non-randomised variable with confounding by indication unexcluded and running
+          in the obvious direction. Tonight's model adds that even a working brake only changes the
+          decision inside a narrow band of assumed ARIA harm. Parked - revive if a trial co-administering
+          BP control with an antibody is actually registered."
+
   - id: factorial-synergy-not-backbone-addon
     title: "Measure combination synergy with a 2x2 factorial, not another add-on to an anti-amyloid backbone"
     created: 2026-11-11
@@ -9066,3 +9083,124 @@ ideas:
     history:
       - date: 2026-12-28
         note: "Created and modelled on the inversion night, starting from sleep as the most bypassable surrogate available - any sedative reshapes sleep architecture without touching pathology. The below-base-rate result was the surprise; a weak gate is not merely uninformative but actively prefers the wrong candidates."
+
+  - id: bp-lowering-raises-not-lowers-cerebral-perfusion
+    title: "Intensive blood-pressure control RAISED cerebral blood flow - the hypoperfusion premise is wrong"
+    created: 2026-12-29
+    lens: repurposing
+    goal: understand
+    status: new
+    mechanism: >-
+      A premise this catalogue has been carrying implicitly - and which I used tonight to propose a test -
+      is that intensive blood-pressure lowering reduces cerebral perfusion, so that perfusion-raising
+      drugs (nitrates, PDE inhibitors) and blood-pressure lowering make opposite predictions under a
+      chronic-hypoperfusion account of Alzheimer's. The only randomised trial that actually MEASURED it
+      found the opposite. In the SPRINT MIND arterial-spin-labelling substudy, whole-brain cerebral blood
+      flow ROSE in the intensive arm and fell slightly in the standard arm, a between-group difference of
+      +2.30 mL/100 g/min (95% CI 0.30-4.30, P=.02) favouring intensive treatment, with grey, white and
+      periventricular white matter behaving the same way; the authors state it increased rather than
+      decreased perfusion (PMID 35254390). Hypothesis - blood-pressure lowering and vasodilators are both
+      plausibly perfusion-neutral-to-raising, so they are not an opposing pair, and any argument that
+      rests on BP lowering starving the brain needs retiring.
+    novelty: >-
+      Corrects a premise rather than adding a bet, and does it with the one randomised measurement that
+      exists; the assumption is widely repeated and rarely checked against the trial that tested it.
+    against: >-
+      All SPRINT MIND imaging findings are secondary analyses of a trial designed for cardiovascular
+      endpoints, with substantial attrition in the MRI substudy (547 with baseline falling to 315 with
+      follow-up), and SPRINT excluded diabetes and prior stroke, limiting generalisability to a
+      vascular-dementia population. A group-mean perfusion rise is also compatible with harm in a
+      susceptible minority - the same trial reported slightly GREATER hippocampal volume loss in the
+      intensive arm. And perfusion measured by arterial spin labelling is a coarse proxy.
+    falsify: >-
+      Measure perfusion directly in a trial powered for it, or stratify the existing substudy by baseline
+      vascular burden. If intensive lowering reduces perfusion in a high-stenosis or high-white-matter-
+      lesion subgroup, the premise is salvageable in exactly the population that matters. If the rise
+      replicates, the chronic-hypoperfusion framing of BP interventions should be dropped outright.
+    evidence: RCT
+    safety: "An appraisal of published randomised imaging substudy results; no participant-level data and no treatment recommendation. Not medical advice."
+    next: "Record this as a standing correction so future nights do not rebuild arguments on the hypoperfusion premise; check whether any analysis stratifies the perfusion result by baseline vascular burden."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/35254390/"
+      - "https://pubmed.ncbi.nlm.nih.gov/33683313/"
+    history:
+      - date: 2026-12-29
+        note: "Created on the repurposing / blood-vessel night. Verified by us (PMID 35254390). Recorded as a CORRECTION - tonight I proposed comparing perfusion-raising against perfusion-lowering drugs as an opposing pair that would adjudicate the hypoperfusion account. The premise is false, so that test does not exist as framed, and the idea it would have generated was dropped rather than written up."
+
+  - id: ismn-vascular-cognition-signal-unreplicated
+    title: "Isosorbide mononitrate has the best uncovered vascular cognition signal - and it is very fragile"
+    created: 2026-12-29
+    lens: repurposing
+    goal: slow
+    status: new
+    mechanism: >-
+      Searching for an approved, cheap, vascular-rationale drug this catalogue has not already covered,
+      the strongest find is isosorbide mononitrate. In LACI-2, a 2x2 factorial trial in 363 patients with
+      lacunar stroke across 26 UK centres, isosorbide mononitrate alone was associated with less "any
+      cognitive impairment" (adjusted odds ratio 0.55, 95% CI 0.36-0.86, P=.008) and fewer recurrent
+      strokes (0.23, 0.07-0.74), while cilostazol alone did not reduce the composite; the combination
+      reduced the composite and cognitive impairment in just 153 patients (PMID 37222252). Hypothesis -
+      a nitric-oxide-donor route acting on small-vessel endothelial function is a genuinely under-explored
+      cheap repurposing candidate, and worth tracking.
+    novelty: >-
+      Not previously in this catalogue, which has covered sildenafil, metformin, statins and
+      antihypertensives but not nitrate donors; and it comes with a randomised rather than claims-data
+      signal, which is the credibility tier the catalogue's repurposing gates demand.
+    against: >-
+      The fragility is severe and should be stated first. LACI-2's PRIMARY outcome was recruitment
+      feasibility, not efficacy, so every cognitive result is a secondary outcome in a trial not powered
+      for it, with many comparisons and wide confidence intervals, and the design was open-label. The
+      population is lacunar stroke, not Alzheimer's. No phase 3 is registered - the trial the authors
+      called for does not exist. And the companion arm is cautionary - cilostazol, with the same vascular
+      rationale, was null here and null in a dedicated MCI trial.
+    falsify: >-
+      A properly powered trial with a prespecified cognitive primary endpoint. Absent that, the cheapest
+      check is whether the LACI-2 cognitive effect survives correction for the number of secondary
+      comparisons made. If it does not, this is noise in a feasibility study and should be dropped.
+    evidence: RCT
+    safety: "An appraisal of published randomised trial results in a non-Alzheimer's population; no participant-level data, and nothing here recommends a nitrate to anyone. Not medical advice."
+    next: "Check whether a phase 3 appears; and apply the catalogue's own repurposing credibility gate to the LACI-2 secondary outcomes before promoting this above new."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/37222252/"
+      - "https://pubmed.ncbi.nlm.nih.gov/38048134/"
+    history:
+      - date: 2026-12-29
+        note: "Created on the repurposing / blood-vessel night. LACI-2 PMID 37222252 and the null cilostazol MCI trial PMID 38048134 verified by us. Logged at new, deliberately not higher - a secondary outcome in a feasibility-primary trial is exactly what this catalogue's repurposing gates exist to discount."
+
+  - id: aria-brake-needs-a-stated-harm-parameter
+    title: "An ARIA brake only changes a decision inside a narrow band - so state the harm parameter first"
+    created: 2026-12-29
+    lens: repurposing
+    goal: understand
+    status: new
+    mechanism: >-
+      Tonight's model (scripts/aria_brake_window_2026_12_29.py) asks what a brake on ARIA would buy, with
+      harm expressed in units of the treatment's own benefit (h = how many treatment-benefits one ARIA
+      event costs), so net benefit for a stratum with ARIA incidence p is 1 - p*h. The answer is narrow.
+      The low-risk stratum stays net-positive at every harm value tried with or without a brake, so it was
+      never the constraint. The entire value sits in the high-risk stratum and only over a middle band -
+      at h=3 that stratum is already marginally positive, at h=6 it is clearly negative and a 50% brake
+      just flips it, and at h=10 even a 50% brake leaves it negative. Hypothesis - any proposal to brake
+      ARIA should state and defend h before anything else, because the two plausible readings both
+      undercut it - most ARIA is radiographic and asymptomatic (low h, brake unnecessary) while the
+      serious minority implies a high h (brake too weak to rescue the stratum).
+    novelty: >-
+      Makes explicit a value parameter that ARIA-mitigation proposals leave implicit, and shows the
+      decision is insensitive to the brake outside a narrow band rather than monotonically improved by it.
+    against: >-
+      A one-line decision rule with no dosing, no time dimension, and ARIA treated as a single event type
+      rather than a severity distribution - splitting asymptomatic from serious ARIA might restore a wide
+      band where a brake helps. The incidence bands are illustrative published-order values. And the model
+      assumes the brake does not blunt efficacy, which is the underlying idea's own open question.
+    falsify: >-
+      Elicit h from people who actually make the treatment decision. If their implied h clusters in the
+      middle band, the brake is decision-relevant and this caution is misplaced. If it clusters low or
+      high, a brake trial would not change practice whatever it found.
+    evidence: in-silico
+    safety: "A synthetic decision-analysis over illustrative incidences; no participant-level data and no treatment recommendation. Not medical advice."
+    next: "Apply the same harm-equivalent framing to other safety-mitigation proposals in the catalogue, where the implicit value parameter is similarly unstated."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/40063015/"
+    history:
+      - date: 2026-12-29
+        note: "Created and modelled on the repurposing / blood-vessel night, alongside a correction to the ARIA-brake idea it analyses."

@@ -571,3 +571,20 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/34179863/]
     checked: 2026-12-28
     verified_by_us: true
+  - id: intensive-bp-control-raises-cerebral-blood-flow
+    claim: Intensive blood-pressure lowering raised rather than lowered cerebral blood flow
+    grade: B
+    effect: In the SPRINT MIND arterial-spin-labelling substudy (547 with baseline imaging, 315 with four-year follow-up), whole-brain cerebral blood flow rose in the intensive arm and fell slightly in the standard arm, a between-group difference of +2.30 mL/100 g/min (95% CI 0.30-4.30, P=.02) favouring intensive treatment, with grey, white and periventricular white matter behaving the same way. The authors state intensive control increased rather than decreased cerebral perfusion. A companion analysis found slightly greater hippocampal volume loss in the intensive arm and no difference in Alzheimer's-signature atrophy.
+    implication: Retires a premise that is widely repeated and rarely checked - that lowering blood pressure starves the brain of perfusion. Consequently blood-pressure lowering and vasodilator drugs are not an opposing pair on perfusion, and any argument built on that contrast needs rebuilding. Caveats - secondary analysis of a cardiovascular-endpoint trial, substantial MRI-substudy attrition, and a population excluding diabetes and prior stroke, so a susceptible subgroup could still behave differently.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/35254390/, https://pubmed.ncbi.nlm.nih.gov/33683313/]
+    checked: 2026-12-29
+    verified_by_us: true
+
+  - id: cilostazol-null-in-mild-cognitive-impairment
+    claim: Cilostazol did not slow cognitive decline in mild cognitive impairment
+    grade: B
+    effect: A double-blind placebo-controlled phase 2 trial randomised 166 participants with mild cognitive impairment across 15 Japanese sites to cilostazol 50 mg twice daily or placebo for up to 96 weeks (full analysis set 159). No significant difference on the primary endpoint of change in MMSE, with point estimates numerically favouring placebo - 96-week least-squares mean change -1.8 (SE 0.4) for cilostazol versus -1.3 (0.4) for placebo. The authors conclude it did not prevent cognitive decline. Funded by the drug's originator, and several authors including the senior author hold cilostazol patents.
+    implication: A clean negative for a vascular-rationale repurposing candidate whose proposed mechanism - promoting perivascular drainage of amyloid - is exactly the blood-brain-barrier logic such candidates are nominated on. Underpowered at n=159 with a blunt primary, so it does not exclude a small effect, but it is the dedicated test and it failed. Relevant when weighing the nitrate-donor signal from a separate trial where cilostazol was again null.
+    sources: [https://pubmed.ncbi.nlm.nih.gov/38048134/, https://pubmed.ncbi.nlm.nih.gov/37222252/]
+    checked: 2026-12-29
+    verified_by_us: true
