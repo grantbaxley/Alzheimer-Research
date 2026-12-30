@@ -362,7 +362,7 @@ ideas:
     created: 2026-10-21
     lens: red-team
     goal: slow
-    status: investigating
+    status: parked
     mechanism: >-
       The dominant neurovascular event in the clinic is iatrogenic ARIA, driven by cerebral
       amyloid angiopathy and vessel-wall fragility as anti-amyloid antibodies clear vascular
@@ -427,6 +427,12 @@ ideas:
           hemodynamic predictors and no fluid marker, and reports no headline AUC - group stratification
           is good, individual discrimination poor. Modelled the rate-vs-dose control logic in
           scripts/aria_titration_control_2026_11_11.py."
+      - date: 2026-12-30
+        note: "PARKED as MERGED. Combined with reserve-indexed-titration-rate into
+          reserve-indexed-exposure-merged under the combine-two-ideas constraint. Not killed and not
+          deleted - the dose-stratification hypothesis is retained inside the merged idea. The merge is
+          reversible - if dose and slope turn out to interact with DIFFERENT reserve readouts, both parents
+          should be restored as separate ideas, which is recorded as the merged entry's kill condition."
 
   - id: fn1-clearance-restore
     title: "Lower excess blood-brain-barrier fibronectin to phenocopy the FN1 resilience variant in APOE4 carriers"
@@ -3222,7 +3228,7 @@ ideas:
     created: 2026-11-11
     lens: combination-timing
     goal: slow
-    status: new
+    status: parked
     mechanism: >-
       ARIA is governed by the clearance RATE, not the total dose: a gentler titration cut donanemab
       ARIA-E 24% -> ~14% at equal cumulative exposure and equal amyloid/p-tau217 lowering
@@ -3254,6 +3260,14 @@ ideas:
     history:
       - date: 2026-11-11
         note: "Created on the combination-timing / engineer night; the biomarker-free, microbleed-indexed version of vascular-reserve-aria-dosing after that idea's fluid-marker form was downgraded."
+      - date: 2026-12-30
+        note: "PARKED as MERGED. Combined with vascular-reserve-aria-dosing into
+          reserve-indexed-exposure-merged under the combine-two-ideas constraint. Not killed and not
+          deleted - the slope hypothesis is retained inside the merged idea, which treats dose level and
+          escalation slope as two knobs on one quantity (cumulative exposure over time) and carries this
+          idea's titration-by-reserve interaction test forward as part of a joint falsification. Follow the
+          merged entry."
+
   - id: bp-cotreatment-aria-brake
     title: "Intensive blood-pressure control during anti-amyloid therapy as a co-treatment ARIA brake"
     created: 2026-11-11
@@ -9204,3 +9218,131 @@ ideas:
     history:
       - date: 2026-12-29
         note: "Created and modelled on the repurposing / blood-vessel night, alongside a correction to the ARIA-brake idea it analyses."
+
+  - id: reserve-indexed-exposure-merged
+    title: "Reserve-indexed anti-amyloid EXPOSURE - one idea covering both dose level and escalation slope"
+    created: 2026-12-30
+    lens: trial-design
+    goal: slow
+    status: investigating
+    mechanism: >-
+      A merge, made under tonight's constraint to combine two catalogue ideas into one. The catalogue held
+      two near-duplicates - `vascular-reserve-aria-dosing` (stratify anti-amyloid DOSE by a pre-treatment
+      vascular-integrity readout) and `reserve-indexed-titration-rate` (set the escalation SLOPE from
+      baseline microbleed burden, siderosis and APOE4). They are the same hypothesis applied to two knobs
+      on the same quantity, which is cumulative exposure over time, and holding them separately split the
+      evidence and the design thinking. Merged claim - ARIA is governed by how fast amyloid is cleared
+      relative to a patient's vascular reserve, so both the target dose and the rate of approach to it
+      should be indexed to a cheap baseline reserve readout. The anchoring evidence is that modified
+      titration of donanemab reduced ARIA risk while MAINTAINING amyloid reduction (Alzheimer's and
+      Dementia 2025, DOI 10.1002/alz.70062, verified), which establishes that rate and benefit are
+      separable - the precondition for the whole idea. Tonight's model adds the design requirement, and
+      last night's work adds the value requirement - any proposal of this kind must state the ARIA harm
+      equivalent explicitly, because the decision is insensitive to mitigation outside a narrow band.
+    novelty: >-
+      Not a new bet but a consolidation that changes what the idea demands - treating dose and slope as one
+      exposure variable makes the testable claim sharper (the OPTIMUM shifts with reserve, not merely the
+      ranking) and imports two requirements the parents lacked.
+    against: >-
+      Merging can hide a real distinction - dose level and escalation rate could have different mechanisms,
+      with level driving total vascular amyloid mobilised and rate driving the transient gradient, in which
+      case one readout will not index both. The evidence that rate matters is a single randomised dosing
+      comparison from the sponsor. And indexing to reserve assumes the reserve readout is reliable enough
+      to stratify on, which microbleed counting across readers may not be.
+    falsify: >-
+      The parents' tests, now stated jointly - in banked or future trial data, look for a titration-by-
+      reserve INTERACTION, not a main effect. If modified titration reduces ARIA no more in high-microbleed
+      than in low-microbleed patients, the reserve-indexing rationale fails for slope; if dose stratified
+      by the same readout shows no interaction either, it fails for level and the merge should be killed
+      rather than retained. If dose and slope show interactions with DIFFERENT readouts, the merge is wrong
+      and the parents should be restored as separate ideas.
+    evidence: RCT
+    safety: "A trial-design hypothesis built on published randomised dosing results; no participant-level data and no dosing recommendation for anyone. Not medical advice."
+    next: "State the ARIA harm equivalent before designing anything; then specify a within-stratum multi-arm rate design per tonight's model rather than a two-arm comparison."
+    sources:
+      - "https://doi.org/10.1002/alz.70062"
+      - "https://pubmed.ncbi.nlm.nih.gov/40063015/"
+    history:
+      - date: 2026-12-30
+        note: "Created as the MERGE of vascular-reserve-aria-dosing and reserve-indexed-titration-rate under the combine-two-ideas constraint. Both parents are parked and point here; neither is deleted. The TRAILBLAZER-ALZ6 modified-titration result was verified by us via Crossref this session, and the dosing-regimen trial NCT05738486 is active not recruiting. The merge adds two requirements the parents lacked - a stated harm equivalent, and a multi-arm rather than two-arm rate design."
+
+  - id: non-monotone-dose-response-missed-by-two-arm-designs
+    title: "If harm accelerates faster than efficacy saturates, a two-arm trial is underpowered in a way more participants cannot fix"
+    created: 2026-12-30
+    lens: trial-design
+    goal: understand
+    status: new
+    mechanism: >-
+      A general design point that tonight's model makes quantitative
+      (scripts/titration_rate_arms_2026_12_30.py). When efficacy rises and saturates with an exposure
+      variable while harm rises super-linearly with it, net benefit over that variable is an inverted U
+      with an INTERIOR optimum. A two-arm trial samples two points on that curve. Across the harm values
+      tried, two arms spanning the range captured 86%, 52% and - at the highest harm value - ZERO of the
+      achievable net benefit, because both endpoints are then net-negative and the entire benefit lies
+      strictly between them. Three arms recovered 96-100%. Hypothesis - for any exposure variable where
+      harm plausibly accelerates (dose, titration rate, treatment duration), a two-arm design can establish
+      that one arm beats another while missing most of what is available, and the fix is more ARMS rather
+      than more participants per arm.
+    novelty: >-
+      States the failure in terms of what extra sample size cannot buy, and gives the arm count at which
+      the returns stop, rather than the usual general warning that dose-response may be non-monotone.
+    against: >-
+      The curve shapes are assumed, and the saturation and super-linearity parameters do all the work - if
+      harm is roughly linear in exposure the optimum moves to an endpoint and two arms are sufficient. Real
+      trials also cannot freely add arms; each one costs recruitment and multiplicity. And a two-arm trial
+      answering a narrower question (is the gentler schedule safer at equal benefit) may be the right trial
+      even if it cannot locate an optimum.
+    falsify: >-
+      Estimate the harm and efficacy curves from existing dosing data rather than assuming them. If harm is
+      close to linear in the exposure variable over the feasible range, the interior optimum disappears and
+      this concern does not apply. If a published multi-arm dosing study shows a monotone net-benefit
+      curve, the inverted-U premise is wrong for that agent.
+    evidence: in-silico
+    safety: "A synthetic design-analysis over assumed curve shapes; no participant-level data, no dosing recommendation. Not medical advice."
+    next: "Apply to the catalogue's other exposure-variable proposals and check which are implicitly assuming a monotone response; the merged reserve-indexed idea is the first."
+    sources:
+      - "https://doi.org/10.1002/alz.70062"
+    history:
+      - date: 2026-12-30
+        note: "Created and modelled on the trial-design night. The zero-capture cell at the highest harm value was the surprise - a two-arm design there is not merely inefficient but recovers none of the available benefit, because both sampled endpoints are net-negative."
+
+  - id: report-effect-as-pathology-tolerated
+    title: "Report a treatment effect as extra pathology tolerated before impairment, to separate protection from removal"
+    created: 2026-12-30
+    lens: trial-design
+    goal: understand
+    status: new
+    mechanism: >-
+      Trials report cognitive change at a fixed time, which blends two different things a drug might do -
+      REMOVE pathology, or raise how much pathology a person tolerates before becoming impaired. The
+      proposal is a complementary readout - express the effect as a shift in the fragility curve, meaning
+      the extra pathology burden tolerated at an equal level of impairment. An anti-amyloid agent that only
+      clears should shift people LEFT along a fixed curve (less pathology, same tolerance), while an agent
+      that protects should shift the CURVE itself (same pathology, less impairment). Hypothesis - the two
+      are distinguishable in trials that already measure both pathology and cognition, and separating them
+      would say whether a given agent is removing or protecting, which current endpoints cannot.
+    novelty: >-
+      Reframes the endpoint rather than the intervention, and connects this catalogue's resilience thread
+      (tolerance versus resistance) to its trial-design thread; the readout is computable from data trials
+      already collect.
+    against: >-
+      Needs pathology and cognition measured in the same people at enough points to estimate a curve, and
+      the curve is estimated across people rather than within them, so it inherits the collider problem
+      this catalogue logged for symptomatic cohorts - conditioning on impairment distorts the relationship.
+      A treatment could also shift both at once, which the decomposition would misattribute. And tau rather
+      than amyloid is the pathology that tracks cognition, so the readout may only work for tau-targeting
+      agents.
+    falsify: >-
+      Compute it on an existing trial with paired pathology and cognition data. If treated and placebo arms
+      lie on the SAME fragility curve at different positions, the agent is removing not protecting; if the
+      curves differ, it is protecting. If the curves cannot be estimated with usable precision from trial
+      sample sizes, the readout is not practical and the idea fails on feasibility rather than on logic.
+    evidence: observational
+    safety: "An endpoint proposal computed from published-style trial data; no participant-level data handled here. Not medical advice."
+    next: "Check whether any published trial reports paired pathology and cognition at enough timepoints to estimate a fragility curve per arm."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/34180956/"
+      - "https://pubmed.ncbi.nlm.nih.gov/30421454/"
+    history:
+      - date: 2026-12-30
+        note: "Created on the trial-design night from the lens question about reporting effects as extra pathology tolerated. Deliberately logged with the collider caveat attached, since this catalogue established on 2026-12-26 that curves estimated in symptomatic cohorts are distorted by conditioning on impairment."

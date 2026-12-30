@@ -588,3 +588,11 @@ claims:
     sources: [https://pubmed.ncbi.nlm.nih.gov/38048134/, https://pubmed.ncbi.nlm.nih.gov/37222252/]
     checked: 2026-12-29
     verified_by_us: true
+  - id: modified-titration-cuts-aria-at-equal-amyloid-lowering
+    claim: A gentler donanemab titration reduced ARIA risk while maintaining amyloid reduction
+    grade: B
+    effect: A randomised comparison of donanemab dosing regimens reported that modified titration reduced ARIA risk while maintaining amyloid reduction (Alzheimer's and Dementia 2025, DOI 10.1002/alz.70062, verified by us via Crossref). The associated dosing-regimen trial NCT05738486 is active and not recruiting. The important structural point is that clearance RATE and clinical benefit are separable - ARIA tracks how fast amyloid is mobilised rather than how much is ultimately removed.
+    implication: The precondition for any reserve-indexed exposure strategy, since it establishes that the safety knob and the efficacy knob are not the same knob. Caveats - a single sponsor-run dosing comparison, and it compared two schedules, so it shows the net-benefit curve over escalation rate SLOPES but cannot locate an optimum on it. Our own model suggests that with harm accelerating faster than efficacy saturates, a two-arm comparison can capture little or none of the available benefit, so this result should not be read as showing the modified schedule is optimal.
+    sources: [https://doi.org/10.1002/alz.70062, https://pubmed.ncbi.nlm.nih.gov/40063015/]
+    checked: 2026-12-30
+    verified_by_us: true
