@@ -3493,7 +3493,7 @@ ideas:
     created: 2026-11-12
     lens: earliest-signal
     goal: slow
-    status: new
+    status: parked
     mechanism: >-
       An ecologist's reading of the blood-pressure trials: in a degraded habitat, removing one
       stressor does not restore function, and the intervention can become a stressor itself. Heavy
@@ -3529,6 +3529,22 @@ ideas:
     history:
       - date: 2026-11-12
         note: "Spun out of the parked wmh-enriched-prevention-trial on the earliest-signal / ecologist night."
+      - date: 2026-12-31
+        note: "Revisited on the prevention-population night and DOWNGRADED to parked, on two grounds that
+          are both internal. (1) The MECHANISM is contradicted by the same trial. This idea says intensive
+          lowering risks UNDER-PERFUSION below an autoregulation floor; SPRINT's own arterial-spin-labelling
+          substudy found intensive lowering RAISED whole-brain cerebral blood flow by +2.30 mL/100 g/min
+          (95% CI 0.30-4.30), which this catalogue recorded as a verified grade-B claim on 2026-12-29. A
+          group-mean rise does not exclude a susceptible minority, and the substudy is a different
+          subsample, so this demands the mechanism be defended rather than refuting it - but it cannot be
+          left unaddressed. (2) The EVIDENCE is weaker than recorded. The supporting analysis is post-hoc,
+          n=759, splits a continuous moderator at its median, and its interaction p-value is 0.09 - not
+          significant (PMID 40586237, verified by us this session). Tonight's model shows that at that
+          design, power for even an equal-sized interaction is about 25% after the median-split penalty,
+          so a borderline p-value there barely moves the prior. Note also the median split is exactly what
+          this catalogue argued against on 2026-12-23 on continua-not-labels grounds. Revive if the
+          perfusion substudy is stratified by lesion burden and flow falls in the high-lesion stratum."
+
   - id: hypnotic-plasma-ptau-bias
     title: "Sleep drugs may shift plasma p-tau against the brain signal and misclassify people near a cutoff"
     created: 2026-11-13
@@ -9346,3 +9362,131 @@ ideas:
     history:
       - date: 2026-12-30
         note: "Created on the trial-design night from the lens question about reporting effects as extra pathology tolerated. Deliberately logged with the collider caveat attached, since this catalogue established on 2026-12-26 that curves estimated in symptomatic cohorts are distorted by conditioning on impairment."
+
+  - id: interaction-claims-need-power-not-p-values
+    title: "A borderline interaction p-value is not weak evidence of effect modification - it is almost none"
+    created: 2026-12-31
+    lens: prevention-population
+    goal: understand
+    status: new
+    mechanism: >-
+      This catalogue repeatedly meets claims of the form "the treatment helped, or harmed, the subgroup
+      with more of X", resting on an interaction test that did not reach significance. Two statistical
+      facts make such claims far weaker than they look, and they compound. An interaction is a difference
+      of differences, so its standard error is roughly twice that of a main effect and detecting an
+      interaction of the SAME size as the main effect needs about four times the sample; interactions are
+      usually smaller than main effects, not equal. Then dichotomising a continuous moderator at its median
+      retains only about 2/pi of its variance, costing roughly another third of effective information.
+      Tonight's model (scripts/interaction_power_penalty_2026_12_31.py) puts numbers on it - in a trial
+      powered 90% for its main effect at n=759, power for an equal-sized interaction is 37%, falling to
+      13% for a half-sized one, and with a median split to 25% and 10%. The posterior table is the
+      practical point - at those power levels a borderline interaction barely moves the prior, because an
+      underpowered test produces false positives almost as often as true ones. Hypothesis - subgroup-gated
+      ideas in this catalogue should state the interaction's power before resting on it, and should prefer
+      a continuous moderator to a median split.
+    novelty: >-
+      Converts a familiar statistical caution into a posterior the catalogue can apply directly when
+      reading its own sources, and ties the dichotomisation penalty to the continua-not-labels principle
+      this project adopted on separate grounds.
+    against: >-
+      Normal-approximation power arithmetic with an assumed reference design, and the posterior treats a
+      borderline result as a single fixed-power test rather than integrating over plausible effect sizes.
+      Some interactions are genuinely large (APOE4 and ARIA is the obvious case), where power is adequate
+      and the caution does not apply. And prespecified interactions with a mechanistic rationale deserve a
+      higher prior than the table's lowest row.
+    falsify: >-
+      Collect published AD subgroup interactions reported at borderline significance and check how often
+      they replicated in a later, larger study. If most replicated, real effect modification is common
+      enough that the low-prior row is the wrong one to use and the caution is overstated.
+    evidence: in-silico
+    safety: "Standard power arithmetic on simulated designs; no participant-level data, no clinical claim. Not medical advice."
+    next: "Apply the check to the catalogue's existing subgroup-gated ideas and record, for each, the interaction's approximate power; start with the ones gating treatment on a vascular-burden split."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/40586237/"
+    history:
+      - date: 2026-12-31
+        note: "Created and modelled on the prevention-population night, prompted by the revisit resting on an interaction p-value of 0.09 in a post-hoc median-split analysis of n=759 (PMID 40586237, verified by us)."
+
+  - id: wmh-harm-mechanism-contradicted-by-own-trial
+    title: "The under-perfusion explanation for harm in high-lesion patients is contradicted by the same trial"
+    created: 2026-12-31
+    lens: prevention-population
+    goal: understand
+    status: new
+    mechanism: >-
+      The catalogue's autoregulation-gated idea proposes that intensive blood-pressure lowering helps only
+      while the brain can still regulate its own blood flow, and that below that floor - marked by heavy
+      white-matter damage - intensive lowering risks UNDER-PERFUSION. The supporting observation is a
+      post-hoc SPRINT analysis splitting 759 participants at the median lesion volume (PMID 40586237,
+      verified). The problem is internal - the proposed mechanism is contradicted by the same trial's own
+      perfusion measurement. SPRINT's arterial-spin-labelling substudy found intensive lowering RAISED
+      whole-brain cerebral blood flow, a between-group difference of +2.30 mL/100 g/min (95% CI 0.30-4.30),
+      with the authors stating it increased rather than decreased perfusion (recorded in this catalogue on
+      2026-12-29 as a verified grade-B claim). Hypothesis - if any excess risk in high-lesion patients is
+      real, under-perfusion is the wrong explanation for it, and the search should move to vessel-wall or
+      barrier mechanisms that do not require a flow deficit.
+    novelty: >-
+      An internally sourced contradiction - the catalogue's own verified claim from two nights earlier
+      undercuts a mechanism it had recorded a month before, which no external source pointed out.
+    against: >-
+      Group-mean perfusion rising is compatible with a susceptible minority whose flow falls, and the
+      perfusion substudy is a different subsample from the lesion analysis, so the two are not strictly
+      comparable. Arterial spin labelling is also a coarse proxy and was not measured in the high-lesion
+      stratum specifically. The contradiction is therefore strong enough to demand the mechanism be
+      defended, not strong enough to refute it outright.
+    falsify: >-
+      Stratify the perfusion substudy by baseline lesion burden. If cerebral blood flow falls under
+      intensive treatment in the high-lesion stratum while rising overall, the under-perfusion mechanism is
+      rescued in exactly the group that matters and this objection dissolves. If flow rises in both strata,
+      the mechanism should be abandoned regardless of whether the outcome signal is real.
+    evidence: RCT
+    safety: "An appraisal of published randomised substudy results; no participant-level data, no treatment recommendation. Not medical advice."
+    next: "Look for any published stratification of the SPRINT perfusion substudy by lesion burden; that single analysis decides the question."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/40586237/"
+      - "https://pubmed.ncbi.nlm.nih.gov/35254390/"
+    history:
+      - date: 2026-12-31
+        note: "Created on the prevention-population night as an internal red-team. Both sources verified by us - the lesion-split post-hoc analysis this session, and the perfusion substudy on 2026-12-29."
+
+  - id: lesion-burden-as-marker-not-modifiable-target
+    title: "Enriching prevention trials on white-matter lesions may select the people least able to benefit"
+    created: 2026-12-31
+    lens: prevention-population
+    goal: understand
+    status: new
+    mechanism: >-
+      Applying tonight's cause-versus-marker constraint at population scale. The catalogue holds an idea
+      that prevention trials should enrich on white-matter lesion burden, on the reasoning that lesions
+      mark modifiable vascular damage and so concentrate treatable risk. The ecosystem reading inverts
+      that. If lesion burden is largely a downstream MARKER of an already-degraded cerebrovascular
+      ecosystem rather than the modifiable cause, then enriching on it selects people in whom removing one
+      stressor will not restore function - high event rates, low modifiability. That predicts a specific
+      and testable pattern - enrichment should raise the event rate (making trials cheaper) while lowering
+      the relative treatment effect, so the two gains partly cancel and the net efficiency gain is smaller
+      than enrichment calculations assume. Hypothesis - lesion burden is a prognostic marker that is being
+      used as if it were a predictive one, and the two have opposite implications for whom to enrol.
+    novelty: >-
+      Turns the standard enrichment argument on its head using the cause-versus-marker distinction, and
+      makes a quantitative prediction (event rate up, relative effect down) that existing trial data could
+      check, rather than asserting that confounding exists.
+    against: >-
+      Lesion burden plainly has some causal component - it reflects real small-vessel disease, not only
+      correlated damage - so treating it as purely a marker overstates the case. Enrichment can be
+      worthwhile on event rate alone even if the relative effect shrinks somewhat. And the prognostic
+      versus predictive distinction may simply not have been tested, in which case this is an open
+      question rather than an error.
+    falsify: >-
+      In trials reporting outcomes by baseline lesion burden, check whether the RELATIVE treatment effect
+      shrinks as burden rises. If the relative effect is flat across burden strata, lesion burden is purely
+      prognostic and enrichment is efficient after all, which is this idea being wrong in a useful way. If
+      it shrinks, enrichment calculations based on event rates alone are overstating their gains.
+    evidence: observational
+    safety: "A trial-design argument from published aggregate results; no participant-level data. Not medical advice."
+    next: "Check whether any prevention trial reports relative treatment effects by baseline lesion stratum, and note the power caveat from tonight's sibling idea before believing any such interaction."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/40586237/"
+      - "https://pubmed.ncbi.nlm.nih.gov/33683313/"
+    history:
+      - date: 2026-12-31
+        note: "Created on the prevention-population night under the ecosystem cause-versus-marker constraint. Deliberately framed as a challenge to this catalogue's own wmh-enriched-prevention-trial idea rather than as a new bet, and it carries tonight's interaction-power caveat - any test of it is itself a subgroup interaction and will be underpowered."
