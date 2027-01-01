@@ -1588,6 +1588,18 @@ ideas:
           timescales (Wu & Gollo 2025, 10.1038/s42003-025-07517-x) and preclinical-model mice show
           less behavioural variability (Ehret 2023, 10.1016/j.biopsych.2023.04.009). See
           early-warning-direction-test.
+      - date: 2027-01-01
+        note: "Revisited on the combination-timing night under the assume-amyloid-is-wrong constraint, and
+          it SURVIVES the counterfactual better than most of the catalogue - which is the point worth
+          recording. This idea estimates how close a person is to their own tipping point by fusing
+          network reserve with the RATE of pathology accumulation. It is deliberately agnostic about which
+          pathology, so if amyloid is not the operative driver the signal is re-pointed rather than
+          invalidated - substitute the accumulation rate of whatever is driving, and the construction is
+          unchanged. Contrast with tonight's three new ideas, all of which are about things that break if
+          amyloid is wrong. Status left at new rather than promoted, because surviving a counterfactual is
+          not evidence - the idea still has no empirical test behind it, and its falsification (does a
+          reserve-times-rate composite predict conversion better than either alone) remains unrun. Noted
+          as a candidate for the internal-consistency slot flagged on 2026-12-31."
 
   - id: passive-circadian-early-signal
     title: "A passive wearable sleep-regularity signal, validated against the intrinsic circadian-period marker"
@@ -9490,3 +9502,132 @@ ideas:
     history:
       - date: 2026-12-31
         note: "Created on the prevention-population night under the ecosystem cause-versus-marker constraint. Deliberately framed as a challenge to this catalogue's own wmh-enriched-prevention-trial idea rather than as a new bet, and it carries tonight's interaction-power caveat - any test of it is itself a subgroup interaction and will be underpowered."
+
+  - id: artefact-share-reprices-the-aria-decision
+    title: "A benefit that is partly artefact reprices every ARIA decision - the harm equivalent is a ratio"
+    created: 2027-01-01
+    lens: combination-timing
+    goal: understand
+    status: new
+    mechanism: >-
+      Two of this catalogue's own prior results compose in a way neither night noticed. On 2026-11-26 we
+      estimated that roughly a quarter of the measured antibody benefit could be functional unblinding,
+      with a censored analysis shrinking one agent's benefit by about 28%. On 2026-12-29 we framed the
+      ARIA decision with a harm equivalent h, the number of treatment-benefits one ARIA event costs, so a
+      stratum with ARIA incidence p has net benefit 1 - p*h. The composition follows because h is
+      DENOMINATED in benefit-units - if part of the measured benefit is artefact, the real benefit is
+      smaller and each ARIA event costs proportionally more of it, so h_effective = h_nominal / (1 - u)
+      where u is the artefact share. Tonight's model
+      (scripts/amyloid_wrong_accounting_2027_01_01.py) shows the crossing points. At a nominal h of 6 the
+      high-risk stratum is net-harmful before any artefact is assumed, and the middle stratum crosses once
+      about a tenth of the benefit is artefact - well inside our own estimate. Hypothesis - any
+      benefit-risk statement about anti-amyloid therapy is implicitly a statement about the artefact
+      share, and leaving that unstated hides most of the uncertainty.
+    novelty: >-
+      Neither parent night saw the coupling; the harm-equivalent framing and the unblinding estimate were
+      produced for different questions. Making h a ratio rather than a constant is what turns an unrelated
+      methodological caution into a clinical-decision parameter.
+    against: >-
+      The composition assumes the artefact share applies uniformly across strata, which is doubtful and -
+      importantly - doubtful in the unfavourable direction. ARIA is simultaneously the harm being priced
+      AND a plausible route to unblinding, so the high-risk stratum plausibly has MORE artefact, making
+      these figures optimistic rather than pessimistic. The unblinding estimate itself is ours, built on a
+      censored analysis reported at second hand, and the incidence bands are illustrative.
+    falsify: >-
+      Obtain the censored (ARIA-excluded) benefit estimates directly from regulatory documents rather than
+      at second hand, and recompute. If the censored benefit is close to the headline, the artefact share
+      is small, h barely moves and this repricing is a non-issue. If the artefact share differs by
+      genotype stratum, the uniform assumption fails and the model needs replacing rather than rescaling.
+    evidence: in-silico
+    safety: "Decision arithmetic composing two of this project's own prior estimates; no participant-level data, no treatment recommendation, and no claim that the benefit IS artefact. Not medical advice."
+    next: "Find the regulatory censored-analysis figures first-hand; they are the single input that decides whether this repricing matters."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/37459141/"
+      - "https://pubmed.ncbi.nlm.nih.gov/40063015/"
+    history:
+      - date: 2027-01-01
+        note: "Created and modelled on the combination-timing night under the assume-amyloid-is-wrong constraint. Built entirely from this catalogue's own prior nights (2026-11-26 unblinding share, 2026-12-29 harm equivalent) rather than new literature - the contribution is the composition, not new evidence."
+
+  - id: anti-amyloid-backbone-inflates-every-add-on-comparison
+    title: "If the backbone's real benefit is smaller than measured, every combination add-on is judged against an inflated comparator"
+    created: 2027-01-01
+    lens: combination-timing
+    goal: understand
+    status: new
+    mechanism: >-
+      Taking tonight's constraint seriously for combination design. Current combination thinking adds
+      agents onto an anti-amyloid backbone, and judges the add-on against backbone-alone. If part of the
+      backbone's measured benefit is artefact - unblinding, or a non-amyloid mechanism being
+      misattributed - then backbone-alone is an inflated comparator, and three things follow. The add-on's
+      incremental effect is understated against it. A 2x2 factorial that assumes the backbone works will
+      misattribute shared variance to the backbone arm. And the sequencing logic (clear, then protect,
+      then repair) presumes the first step does what it is thought to do, so an add-on timed to follow
+      clearance may be timed against an event that is not the operative one. Hypothesis - combination
+      trials should be designed to estimate the backbone's effect rather than assume it, which argues for
+      a genuine 2x2 factorial with a no-backbone arm over the standard add-on-to-backbone design.
+    novelty: >-
+      Applies the artefact question to combination ARCHITECTURE rather than to the headline benefit, and
+      identifies a specific design consequence (keep the no-backbone arm) that the usual add-on design
+      deliberately drops for efficiency.
+    against: >-
+      A no-backbone arm may be unethical where the backbone is approved and standard of care, which is the
+      usual and legitimate reason add-on designs are chosen - this idea may be proposing a trial that
+      cannot be run. The argument also only bites if the artefact share is substantial; at a small share
+      the inflation is second-order. And a combination can be worth running even against an imperfectly
+      characterised comparator if the add-on's effect is large.
+    falsify: >-
+      Check whether any completed AD combination trial included a no-backbone arm and whether the
+      backbone's estimated effect in that trial matched its monotherapy estimate. If the two agree, the
+      comparator is not inflated and this concern is theoretical. If no such trial exists, that absence is
+      itself the finding and the idea stands as an untested design critique.
+    evidence: observational
+    safety: "A trial-design argument; no participant-level data, no treatment recommendation. Not medical advice."
+    next: "Search for completed or registered AD combination trials with a true factorial design including a no-backbone arm; our prior nights suggest such designs are rare."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/37459141/"
+      - "https://pubmed.ncbi.nlm.nih.gov/36449413/"
+    history:
+      - date: 2027-01-01
+        note: "Created on the combination-timing night under the assume-amyloid-is-wrong constraint. Follows directly from the sibling repricing idea - if the denominator is uncertain, so is every comparison that uses the backbone as its reference."
+
+  - id: enrol-on-the-marker-the-mechanism-implies
+    title: "If amyloid is not the operative mechanism, enrolling prevention trials on amyloid positivity selects the wrong axis"
+    created: 2027-01-01
+    lens: combination-timing
+    goal: understand
+    status: new
+    mechanism: >-
+      The counterfactual's clearest implication for timing. Prevention and early-treatment trials
+      increasingly enrol on amyloid positivity, which is coherent only if amyloid is the operative
+      mechanism. If it is not - if amyloid is a permission step, a correlate, or one of two separable
+      signals, all readings this catalogue has recorded - then enrolling on amyloid selects people
+      positioned on the wrong axis, and the enrolment criterion and the mechanism come apart. This
+      catalogue's own claims sharpen the point - tau is the better prognostic marker, and amyloid
+      uncouples from synaptic loss once clinical disease begins. Hypothesis - enrolment should be indexed
+      to whatever the trial's mechanism actually operates on, and where a trial enrols on one marker while
+      targeting another, that mismatch should be stated as a design assumption rather than left implicit.
+    novelty: >-
+      Turns a familiar framing argument into an explicit design audit - name the enrolment marker, name
+      the mechanism, and require that they match - and notes that the mismatch is currently invisible
+      because amyloid positivity doubles as an eligibility convenience and a mechanistic claim.
+    against: >-
+      Amyloid positivity is also simply a good enrichment marker for FUTURE decline regardless of
+      mechanism, so enrolling on it can be defensible on prognostic grounds alone even if the mechanism is
+      elsewhere - the same prognostic-versus-predictive distinction this catalogue raised on 2026-12-31,
+      now cutting the other way. Amyloid PET is also far more available than tau PET, so the criterion is
+      partly logistical. And in dominantly inherited and Down syndrome populations the amyloid case is
+      much stronger, so this does not generalise everywhere.
+    falsify: >-
+      In trials that measured both, compare treatment effect stratified by baseline amyloid versus by
+      baseline tau. If effects track amyloid status more closely than tau status, amyloid is the operative
+      enrolment axis after all and this is wrong. Note the power caveat from 2026-12-31 - that comparison
+      is itself an interaction test and will be underpowered.
+    evidence: observational
+    safety: "A trial-design argument from published aggregate results; no participant-level data. Not medical advice."
+    next: "List the enrolment marker and the claimed mechanism for each major ongoing prevention trial and mark where they diverge."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/34180956/"
+      - "https://pubmed.ncbi.nlm.nih.gov/33402201/"
+    history:
+      - date: 2027-01-01
+        note: "Created on the combination-timing night under the assume-amyloid-is-wrong constraint. Deliberately logged with the counter-argument that amyloid positivity may be defensible on purely prognostic grounds, which is the same distinction this catalogue drew on 2026-12-31 applied in the opposite direction."
