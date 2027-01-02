@@ -3410,6 +3410,20 @@ ideas:
     history:
       - date: 2026-11-12
         note: "Created on the earliest-signal / ecologist night; the ecologist's recovery-rate measure applied to at-home burst cognition, with the model's small-kick weakness recorded as the main argument against."
+      - date: 2027-01-02
+        note: "Revisited on the earliest-signal / ecologist night, and tonight's model STRENGTHENS it
+          relative to its siblings. The forcing objection (scripts/forcing_mimics_slowing_2027_01_02.py)
+          shows passive variance monitoring cannot distinguish lost resilience from a noisier life -
+          growing forcing produced a LARGER variance rise (8.1x) than genuine slowing (2.3x). This idea
+          sidesteps that confound by construction, because it conditions on an OBSERVED disturbance
+          (worst-decile sleep nights, ill days) and measures the return from it, so the kick is known
+          rather than assumed constant. That is the ecologist's actual recovery-rate measure rather than
+          a proxy, and it is the methodologically strongest member of this catalogue's early-warning
+          family. Status left at new - the argument is about robustness of DESIGN, not evidence, and its
+          own falsification (does recovery half-life differ by p-tau217 status, and add 0.02 AUC) remains
+          unrun. Its previously recorded weakness also stands - spontaneous disturbances are small kicks,
+          so the recovery signal may be too faint to estimate at achievable sampling density."
+
   - id: surgery-recovery-curve-stress-test
     title: "Read elective surgery as a standard stress test: the shape of cognitive recovery, not delirium yes/no"
     created: 2026-11-12
@@ -3500,6 +3514,20 @@ ideas:
           the critical-slowing-down sign nor the opposite sign shows up; with 65 people this is
           "no detectable direction", not proof of none. Limits: symptomatic, single site, and the
           broadband window is dominated by activity below 2 Hz. Status new -> investigating.
+      - date: 2027-01-02
+        note: "ABSORBED the duplicate critical-slowing-down-sign-test (created 2026-12-17), which asked
+          the same sign question on a different substrate. This entry now covers BOTH arms - resting EEG
+          intrinsic timescales, and dense passive behavioural data over about 12 months - and the two are
+          worth running together, because if the substrates disagree that is itself informative about
+          whether the sign is a property of the system or of the measurement. Also AMENDED by tonight's
+          model (scripts/forcing_mimics_slowing_2027_01_02.py) with a requirement neither parent carried -
+          rising VARIANCE must not be accepted as evidence, because growing external forcing produces a
+          larger variance rise (8.1x) than genuine slowing does (2.3x), so a variance detector fires
+          harder on the false case. The test must rest on lag-1 AUTOCORRELATION and must measure or
+          adjust for forcing (sleep, illness, medication changes). Honest limit carried with it -
+          autocorrelation only discriminates against near-white forcing; correlated or seasonal forcing
+          would inflate it too."
+
   - id: autoregulation-gated-bp-lowering
     title: "Blood-pressure lowering may help cognition only while the brain can still regulate its own blood flow"
     created: 2026-11-12
@@ -7373,7 +7401,7 @@ ideas:
     created: 2026-12-17
     lens: earliest-signal
     goal: detect
-    status: new
+    status: parked
     mechanism: >-
       Dynamical-systems theory predicts that a system approaching a tipping point shows RISING variance
       and autocorrelation (critical slowing down; the Scheffer early-warning family), while the opposing
@@ -7413,6 +7441,16 @@ ideas:
     history:
       - date: 2026-12-17
         note: "Created on the earliest-signal / 12-month-testable night. The decisive finding (verified by a dedicated scan) is that the SIGN of critical slowing down has never been measured in densely-sampled human behavioral AD - a genuine open gap. Adjacent neural-timescale evidence (Lee 2024 PMID 38658167; Han 2018 PMID 29358749) and preclinical actigraphy (Ju/Holtzman 2018 PMID 29379963) are verified; the behavioral early-warning measurement is the novel, cheap, falsifiable bet."
+      - date: 2027-01-02
+        note: "PARKED as a DUPLICATE, merged into early-warning-direction-test. This entry was created on
+          2026-12-17 asking exactly the question early-warning-direction-test had already been asking
+          since 2026-11-12 - does persistence RISE (critical slowing down) or FALL (lost neurons,
+          shortened timescales)? The two differ only in substrate, this one proposing dense passive
+          behavioural data and the older one resting EEG, which are two tests of one question rather than
+          two questions. Not deleted - the behavioural-substrate arm and its 12-month design are carried
+          into the older entry. This is the SECOND duplicate pair found in four nights (the first on
+          2026-12-30), and both arose the same way - a night created an entry without checking whether the
+          catalogue already held the question. Recorded as a process finding in tonight's log."
 
   - id: resilient-nonprogressor-earliest-signal
     title: "Find the signal that predicts who will NOT progress despite being amyloid-positive"
@@ -9631,3 +9669,131 @@ ideas:
     history:
       - date: 2027-01-01
         note: "Created on the combination-timing night under the assume-amyloid-is-wrong constraint. Deliberately logged with the counter-argument that amyloid positivity may be defensible on purely prognostic grounds, which is the same distinction this catalogue drew on 2026-12-31 applied in the opposite direction."
+
+  - id: forcing-mimics-slowing-variance-is-not-enough
+    title: "Rising variance is not evidence of lost resilience - growing external forcing produces it too, and harder"
+    created: 2027-01-02
+    lens: earliest-signal
+    goal: detect
+    status: new
+    mechanism: >-
+      This catalogue now holds a family of early-warning ideas resting on critical slowing down - as a
+      system nears a tipping point it recovers more slowly, so variance and lag-1 autocorrelation rise.
+      Ecology supplies that theory and also supplies the standard objection, which we had not recorded.
+      Those indicators assume a system relaxing toward equilibrium between perturbations of roughly
+      constant size. A brain is continuously FORCED - sleep loss, illness, circadian and seasonal cycles,
+      medication changes - and that forcing is not constant across years of ageing. Tonight's model
+      (scripts/forcing_mimics_slowing_2027_01_02.py) compares two worlds - one losing resilience with
+      fixed forcing, one with intact resilience and growing forcing. Variance rose in BOTH, and worse in
+      the wrong one - 8.1-fold under pure forcing against 2.3-fold under genuine slowing - so a
+      variance-based detector would fire HARDER on the false case. Lag-1 autocorrelation separated them
+      cleanly, climbing +0.37 under real slowing and staying flat at -0.00 under forcing, because it
+      tracks the relaxation timescale rather than the driving amplitude. Hypothesis - any early-warning
+      design here must require the autocorrelation signature and must measure or adjust for the forcing,
+      rather than treating a person's disturbances as fixed background.
+    novelty: >-
+      Imports the standard ecological objection to early-warning indicators, which this catalogue's
+      early-warning family had not addressed, and identifies which statistic survives it rather than
+      simply cautioning that confounding exists.
+    against: >-
+      The discrimination is fragile in a way the model itself exposes. Real forcing is not white noise of
+      slowly growing amplitude; correlated or seasonal forcing would inflate autocorrelation too and break
+      the separation. So autocorrelation is not a general solution, only a defence against
+      close-to-white forcing. A linear Ornstein-Uhlenbeck toy also cannot represent a genuine
+      saddle-node approach, where the relationship between the two statistics may differ.
+    falsify: >-
+      In any densely sampled human series, regress the candidate early-warning statistic on measured
+      forcing (sleep quality, illness days, medication changes) and see whether the trend survives. If
+      rising variance disappears once forcing is covaried out, it was never a resilience signal. If
+      autocorrelation also tracks forcing in real data, the discriminating statistic identified here does
+      not work and the whole early-warning family needs a different defence.
+    evidence: in-silico
+    safety: "A synthetic dynamical-systems demonstration; no participant-level data and no clinical claim. Not medical advice."
+    next: "Amend the catalogue's early-warning entries to require the autocorrelation signature plus a forcing adjustment, rather than accepting rising variance; the merged sign-test idea is the first to carry this."
+    sources:
+      - "https://doi.org/10.1073/pnas.1810630115"
+    history:
+      - date: 2027-01-02
+        note: "Created and modelled on the earliest-signal / ecologist night. The forcing objection is standard in ecology and was absent from this catalogue's early-warning ideas; the useful part is that variance fails worse than it looks (8.1x versus 2.3x, in the wrong direction) while autocorrelation discriminates - but only against near-white forcing, which is recorded as the idea's own weakness."
+
+  - id: earliest-is-not-most-prognostic
+    title: "Optimising an early-warning programme for EARLIEST detection optimises the wrong objective"
+    created: 2027-01-02
+    lens: earliest-signal
+    goal: detect
+    status: new
+    mechanism: >-
+      The lens asks for the first measurable change, and the catalogue has largely pursued that. But
+      earliest and most-prognostic are different markers, and this project's own claims say so - amyloid
+      moves early yet predicts weakly and uncouples from synaptic loss once clinical disease begins, while
+      tau moves later and is the stronger prognostic marker. If the two come apart, an early-warning
+      programme that maximises LEAD TIME is maximising the wrong quantity, because a very early marker
+      with weak prognostic value identifies a large group of whom most will not progress. Hypothesis - the
+      objective should be expected decisions changed, which is lead time multiplied by predictive value
+      multiplied by whether anything can be done at that stage, and under that objective a later, stronger
+      marker can beat an earlier, weaker one.
+    novelty: >-
+      Names an objective-function error rather than proposing another marker, and follows directly from
+      two claims this catalogue already holds but had not combined.
+    against: >-
+      Lead time has real value even at modest predictive value if the intervention is cheap and safe,
+      which is exactly the regime prevention operates in - so maximising earliness is not obviously wrong.
+      The framing also assumes markers can be ranked on one axis when in practice they are combined, and
+      a weak early marker can be genuinely useful as the first gate of a sequential screen.
+    falsify: >-
+      Compute the composite objective for candidate markers using published lead times and predictive
+      values. If the earliest marker also wins on the composite, earliness and prognosis do not come apart
+      enough to matter and this idea is wrong in a useful way. If sequential screening with a weak early
+      gate dominates both, the single-marker framing is the error rather than the earliness objective.
+    evidence: observational
+    safety: "An argument about objective functions using published aggregate marker performance; no participant-level data. Not medical advice."
+    next: "Assemble published lead times and predictive values for the main candidate markers and compute the composite; the comparison is arithmetic on already-published numbers."
+    sources:
+      - "https://pubmed.ncbi.nlm.nih.gov/34180956/"
+      - "https://pubmed.ncbi.nlm.nih.gov/33402201/"
+    history:
+      - date: 2027-01-02
+        note: "Created on the earliest-signal night from the lens question asking whether earliest and most-prognostic are the same marker. Built from this catalogue's existing tau-prognostic and amyloid-uncoupling claims rather than new literature."
+
+  - id: noise-induced-transitions-have-no-early-warning
+    title: "If the transition is noise-induced rather than a bifurcation, there is no early-warning signature to find"
+    created: 2027-01-02
+    lens: earliest-signal
+    goal: detect
+    status: new
+    mechanism: >-
+      A second standard ecological caveat this catalogue's early-warning family has not recorded, and it
+      is more fundamental than the forcing problem. Critical slowing down appears when a system approaches
+      a BIFURCATION - the stable state it sits in is flattening and about to vanish, so recovery slows
+      measurably beforehand. But ecosystems also shift by a different route - a NOISE-INDUCED transition,
+      where the basin remains perfectly stable and a large enough disturbance simply throws the system
+      across the boundary. Noise-induced transitions show NO critical slowing down, because nothing about
+      the basin changed until the moment it was left. Hypothesis - if conversion in Alzheimer's is
+      noise-induced (a large perturbation such as illness, delirium, surgery or bereavement pushing a
+      still-stable system across), then the entire early-warning programme is searching for a signature
+      that does not exist, and the detectable precursor is not a slowing system but a rising RATE OR SIZE
+      of disturbances.
+    novelty: >-
+      Distinguishes two transition mechanisms that this catalogue has been treating as one, and converts
+      the distinction into different detection strategies - monitor the system's recovery for one,
+      monitor the disturbance distribution for the other.
+    against: >-
+      The two mechanisms are not exclusive - a basin can shallow gradually AND be crossed by a large kick,
+      in which case partial early warning exists and the programme is weakened rather than void. There is
+      also suggestive evidence for a bifurcation-like picture in the catalogue's existing tipping-point
+      ideas. And a noise-induced account makes the strong prediction that conversion should cluster after
+      identifiable large disturbances, which is checkable and may simply be false.
+    falsify: >-
+      Test whether cognitive conversion clusters in time after large identifiable disturbances
+      (hospitalisation, delirium, surgery, bereavement) more than chance allows. Strong clustering favours
+      the noise-induced account and predicts early-warning statistics will fail; no clustering favours the
+      bifurcation account and keeps the early-warning programme alive. Either result redirects the
+      catalogue's detection work, which is why it is worth running before more detector design.
+    evidence: observational
+    safety: "A dynamical-systems framing applied to published epidemiology; no participant-level data, and nothing here is a statement about any person's risk. Not medical advice."
+    next: "Look for published analyses of conversion timing relative to hospitalisation or delirium; the clustering question may be answerable from existing cohort papers."
+    sources:
+      - "https://doi.org/10.1073/pnas.1810630115"
+    history:
+      - date: 2027-01-02
+        note: "Created on the earliest-signal / ecologist night alongside the forcing model. The two caveats are independent - forcing corrupts the indicator, whereas a noise-induced transition means there is no indicator to corrupt. Recorded because the catalogue's early-warning family had assumed a bifurcation without saying so."
